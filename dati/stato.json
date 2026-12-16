@@ -2,17 +2,12 @@
 "ifop-2026-12-16": {
 "hash": "28b97c235da4133a43dfda602c164c8f53827f48",
 "res": {
-"1|1": {
+"1|3": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
 "docs": []
 },
 "2|6": {
-"esito": "in attesa",
-"motivo": "scheda non ancora pubblicata",
-"docs": []
-},
-"1|3": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
 "docs": []
@@ -27,7 +22,7 @@
 "motivo": "scheda non ancora pubblicata",
 "docs": []
 },
-"2|5": {
+"1|1": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
 "docs": []
@@ -38,6 +33,11 @@
 "docs": []
 },
 "1|2": {
+"esito": "in attesa",
+"motivo": "scheda non ancora pubblicata",
+"docs": []
+},
+"2|5": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
 "docs": []
@@ -305,88 +305,75 @@
 "hash": "f643fc6e8c9f2a6da846dc721ca642138aadfaea",
 "res": {
 "1|1": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
-"https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+"esito": "verificato",
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"win": [
+264,
+284
 ],
 "base": 929
 },
-"2|6": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
-"https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+"1|2": {
+"esito": "verificato",
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"win": [
+399,
+411
 ],
-"base": 841
+"base": 881
 },
 "1|3": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
-"https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+"esito": "verificato",
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"win": [
+465,
+477
 ],
 "base": 889
 },
+"2|4": {
+"esito": "verificato",
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"win": [
+102,
+102
+],
+"base": 770
+},
+"2|6": {
+"esito": "verificato",
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"win": [
+102,
+102
+],
+"base": 841
+},
 "2|7": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
+"esito": "esclusa",
+"motivo": "ipotesi assente dai documenti ufficiali",
 "docs": [
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+"https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
 "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
 ],
 "base": 868
 },
 "2|5": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
+"esito": "esclusa",
+"motivo": "ipotesi assente dai documenti ufficiali",
 "docs": [
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+"https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
 "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
 ],
 "base": 774
-},
-"1|2": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
-"https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
-],
-"base": 881
-},
-"2|4": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
-"https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
-],
-"base": 770
 }
 }
 },
@@ -2066,6 +2053,24 @@
 "odoxa-2026-10-07": {
 "hash": "038f7117aa2cb125fad2155c5b33b18923421edd",
 "res": {
+"1|1": {
+"esito": "verificato",
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
+"win": [
+275,
+294
+],
+"base": 7599
+},
+"1|2": {
+"esito": "verificato",
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
+"win": [
+557,
+575
+],
+"base": 7374
+},
 "2|3": {
 "esito": "da controllare",
 "motivo": "punteggi non trovati nei documenti",
@@ -2076,23 +2081,11 @@
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
+"https://www.odoxa.fr/wp-content/uploads/2026/10/Syntheses-IV-14-octobre-2026.pdf",
+"https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
 "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
 ],
 "base": 6634
-},
-"1|1": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2325",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2316",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2335",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
-"https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
-],
-"base": 7599
 },
 "2|4": {
 "esito": "da controllare",
@@ -2104,20 +2097,8 @@
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
-"https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
-],
-"base": 7374
-},
-"1|2": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2325",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2316",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2335",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
+"https://www.odoxa.fr/wp-content/uploads/2026/10/Syntheses-IV-14-octobre-2026.pdf",
+"https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
 "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
 ],
 "base": 7374
@@ -3873,20 +3854,22 @@
 "hash": "ce3e375c0a3a370efe468fb1bfcd7018e59ec7be",
 "res": {
 "1|1": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2190",
-"https://www.odoxa.fr/sondage/philippe-seffondre-melenchon-decolle-bardella-simpose/"
-]
+"esito": "verificato",
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/05/Barometre-Politique-Odoxa-_-Mai-2026.pdf",
+"win": [
+647,
+665
+],
+"base": null
 },
 "2|2": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2190",
-"https://www.odoxa.fr/sondage/philippe-seffondre-melenchon-decolle-bardella-simpose/"
-]
+"esito": "verificato",
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/05/Barometre-Politique-Odoxa-_-Mai-2026.pdf",
+"win": [
+88,
+88
+],
+"base": null
 }
 }
 },
@@ -4092,27 +4075,30 @@
 "odoxa-2026-03-26": {
 "hash": "52f8bf5c39831c6d6df06cb69b821abb55e7000a",
 "res": {
+"1|1": {
+"esito": "verificato",
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/03/Barometre-Politique-Odoxa-Mars-2026.pdf",
+"win": [
+787,
+805
+],
+"base": null
+},
+"1|2": {
+"esito": "verificato",
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/03/Barometre-Politique-Odoxa-Mars-2026.pdf",
+"win": [
+860,
+878
+],
+"base": null
+},
 "2|3": {
 "esito": "da controllare",
 "motivo": "punteggi non trovati nei documenti",
 "docs": [
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2167",
-"https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/"
-]
-},
-"1|1": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2167",
-"https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/"
-]
-},
-"1|2": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2167",
+"https://www.odoxa.fr/wp-content/uploads/2026/03/Barometre-Politique-Odoxa-Mars-2026.pdf",
 "https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/"
 ]
 }
