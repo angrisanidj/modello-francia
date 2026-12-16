@@ -1,0 +1,60 @@
+name: Aggiorna sondaggi
+on:
+  schedule:
+    - cron: '17 7 * * *'
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: write
+  issues: write
+concurrency: sondaggi
+jobs:
+  aggiorna:
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.comment.user.login == github.repository_owner &&
+       contains(github.event.issue.labels.*.name, 'sondaggi'))
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          pip install -q pdfplumber==0.11.*
+      - name: Registra le risposte
+        if: github.event_name == 'issue_comment'
+        env:
+          COMMENTO: ${{ github.event.comment.body }}
+        run: python3 scripts/applica.py | tee /tmp/esito.md
+      - run: python3 scripts/aggiorna.py
+      - run: python3 scripts/avviso.py
+      - name: Salva i dati
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A dati avvisi
+          git diff --cached --quiet || { git commit -qm "Sondaggi: aggiornamento $(date +%F)"; git push -q; }
+      - name: Conferma la risposta
+        if: github.event_name == 'issue_comment'
+        env:
+          N: ${{ github.event.issue.number }}
+        run: gh issue comment "$N" --body-file /tmp/esito.md
+      - name: Avviso
+        run: |
+          gh label create sondaggi --color 1f6feb 2>/dev/null || true
+          N=$(gh issue list --label sondaggi --state open --json number -q '.[0].number')
+          if [ ! -f avvisi/avviso.md ]; then
+            [ -z "$N" ] || gh issue close "$N" --comment 'Tutti i casi sono risolti.'
+            exit 0
+          fi
+          OGGI=$(date +%F)
+          # una volta a settimana, il lunedi'; ogni giorno dal 18 marzo al 2 maggio 2027
+          if [ -n "$N" ]; then
+            gh issue edit "$N" --body-file avvisi/avviso.md
+          elif [ "$(date +%u)" = 1 ] || [ "${{ github.event_name }}" = workflow_dispatch ] || { [[ ! "$OGGI" < 2027-03-18 ]] && [[ ! "$OGGI" > 2027-05-02 ]]; }; then
+            gh issue create --label sondaggi --assignee "${{ github.repository_owner }}" --title "Sondaggi da controllare ($OGGI)" --body-file avvisi/avviso.md
+          fi

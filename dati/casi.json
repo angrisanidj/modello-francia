@@ -1,0 +1,407 @@
+[
+ {
+  "id": "odoxa-2026-12-03",
+  "ipotesi": "1|1",
+  "istituto": "Odoxa",
+  "dal": "2026-12-02",
+  "al": "2026-12-03",
+  "campione": "1302",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "le-pen": 30.5,
+   "melenchon": 19.5,
+   "lisnard": 17.5,
+   "glucksmann": 11.5,
+   "philippe": 9.0,
+   "zemmour": 3.5,
+   "riner": 3.0,
+   "tondelier": 2.0,
+   "dupont-aignan": 2.0,
+   "roussel": 1.0,
+   "arthaud": 0.5
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+   "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-12-03",
+  "ipotesi": "1|2",
+  "istituto": "Odoxa",
+  "dal": "2026-12-02",
+  "al": "2026-12-03",
+  "campione": "1302",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "le-pen": 37.0,
+   "melenchon": 21.0,
+   "philippe": 15.5,
+   "glucksmann": 13.0,
+   "zemmour": 5.0,
+   "riner": 3.0,
+   "dupont-aignan": 2.0,
+   "tondelier": 1.5,
+   "arthaud": 1.0,
+   "roussel": 1.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+   "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-12-03",
+  "ipotesi": "1|3",
+  "istituto": "Odoxa",
+  "dal": "2026-12-02",
+  "al": "2026-12-03",
+  "campione": "1302",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "le-pen": 31.5,
+   "melenchon": 21.0,
+   "lisnard": 20.0,
+   "glucksmann": 14.0,
+   "zemmour": 4.5,
+   "riner": 3.5,
+   "dupont-aignan": 2.0,
+   "tondelier": 1.5,
+   "arthaud": 1.0,
+   "roussel": 1.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+   "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-12-03",
+  "ipotesi": "2|4",
+  "istituto": "Odoxa",
+  "dal": "2026-12-02",
+  "al": "2026-12-03",
+  "campione": "1302",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "le-pen": 64.0,
+   "melenchon": 36.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+   "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-12-03",
+  "ipotesi": "2|5",
+  "istituto": "Odoxa",
+  "dal": "2026-12-02",
+  "al": "2026-12-03",
+  "campione": "1302",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "lisnard": 53.0,
+   "le-pen": 47.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+   "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-12-03",
+  "ipotesi": "2|6",
+  "istituto": "Odoxa",
+  "dal": "2026-12-02",
+  "al": "2026-12-03",
+  "campione": "1302",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "le-pen": 53.5,
+   "philippe": 46.5
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+   "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-12-03",
+  "ipotesi": "2|7",
+  "istituto": "Odoxa",
+  "dal": "2026-12-02",
+  "al": "2026-12-03",
+  "campione": "1302",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "le-pen": 54.0,
+   "glucksmann": 46.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+   "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-10-07",
+  "ipotesi": "1|1",
+  "istituto": "Odoxa",
+  "dal": "2026-09-24",
+  "al": "2026-10-07",
+  "campione": "12005",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "le-pen": 37.0,
+   "melenchon": 18.0,
+   "philippe": 17.0,
+   "glucksmann": 9.5,
+   "retailleau": 6.5,
+   "zemmour": 4.5,
+   "tondelier": 3.0,
+   "roussel": 2.0,
+   "dupont-aignan": 2.0,
+   "arthaud": 0.5
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2325",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2316",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2335",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
+   "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-10-07",
+  "ipotesi": "1|2",
+  "istituto": "Odoxa",
+  "dal": "2026-09-24",
+  "al": "2026-10-07",
+  "campione": "12005",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "le-pen": 38.0,
+   "melenchon": 18.5,
+   "attal": 11.0,
+   "glucksmann": 10.5,
+   "retailleau": 9.0,
+   "zemmour": 4.5,
+   "tondelier": 3.5,
+   "roussel": 2.0,
+   "dupont-aignan": 2.0,
+   "arthaud": 1.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2325",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2316",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2335",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
+   "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-10-07",
+  "ipotesi": "2|3",
+  "istituto": "Odoxa",
+  "dal": "2026-09-24",
+  "al": "2026-10-07",
+  "campione": "12005",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "le-pen": 68.0,
+   "melenchon": 32.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2325",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2316",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2335",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
+   "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-10-07",
+  "ipotesi": "2|4",
+  "istituto": "Odoxa",
+  "dal": "2026-09-24",
+  "al": "2026-10-07",
+  "campione": "12005",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "le-pen": 53.0,
+   "philippe": 47.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2325",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2316",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2335",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
+   "https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
+  ]
+ },
+ {
+  "id": "opinionway-2026-09-09",
+  "ipotesi": "1|1",
+  "istituto": "OpinionWay",
+  "dal": "2026-09-08",
+  "al": "2026-09-09",
+  "campione": "1001",
+  "motivo": "nessuna tabella dei documenti riporta tutti i 11 punteggi (al massimo 10)",
+  "punteggi": {
+   "le-pen": 34.0,
+   "melenchon": 15.0,
+   "philippe": 15.0,
+   "glucksmann": 9.0,
+   "attal": 8.0,
+   "retailleau": 8.0,
+   "zemmour": 4.0,
+   "tondelier": 3.0,
+   "roussel": 2.0,
+   "dupont-aignan": 2.0,
+   "arthaud": 1.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10259-pres-presitrack-v2-opinionway-les-echos-10-septembre.pdf",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2273",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2270",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2277"
+  ]
+ },
+ {
+  "id": "odoxa-2026-05-21",
+  "ipotesi": "1|1",
+  "istituto": "Odoxa",
+  "dal": "2026-05-20",
+  "al": "2026-05-21",
+  "campione": "1005",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "bardella": 32.0,
+   "philippe": 17.0,
+   "melenchon": 16.0,
+   "glucksmann": 11.0,
+   "retailleau": 9.0,
+   "zemmour": 6.0,
+   "tondelier": 4.0,
+   "roussel": 2.5,
+   "dupont-aignan": 2.0,
+   "arthaud": 0.5
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2190",
+   "https://www.odoxa.fr/sondage/philippe-seffondre-melenchon-decolle-bardella-simpose/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-05-21",
+  "ipotesi": "2|2",
+  "istituto": "Odoxa",
+  "dal": "2026-05-20",
+  "al": "2026-05-21",
+  "campione": "1005",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "bardella": 52.0,
+   "philippe": 48.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2190",
+   "https://www.odoxa.fr/sondage/philippe-seffondre-melenchon-decolle-bardella-simpose/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-03-26",
+  "ipotesi": "1|1",
+  "istituto": "Odoxa",
+  "dal": "2026-03-25",
+  "al": "2026-03-26",
+  "campione": "1299",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "bardella": 34.0,
+   "philippe": 21.0,
+   "melenchon": 12.0,
+   "glucksmann": 10.0,
+   "retailleau": 8.0,
+   "tondelier": 5.0,
+   "knafo": 5.0,
+   "roussel": 2.0,
+   "dupont-aignan": 2.0,
+   "arthaud": 1.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2167",
+   "https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-03-26",
+  "ipotesi": "1|2",
+  "istituto": "Odoxa",
+  "dal": "2026-03-25",
+  "al": "2026-03-26",
+  "campione": "1299",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "bardella": 38.0,
+   "philippe": 25.0,
+   "melenchon": 13.0,
+   "glucksmann": 10.0,
+   "knafo": 5.0,
+   "tondelier": 4.0,
+   "roussel": 2.0,
+   "dupont-aignan": 2.0,
+   "arthaud": 1.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2167",
+   "https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-03-26",
+  "ipotesi": "2|3",
+  "istituto": "Odoxa",
+  "dal": "2026-03-25",
+  "al": "2026-03-26",
+  "campione": "1299",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "philippe": 52.0,
+   "bardella": 48.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2167",
+   "https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/"
+  ]
+ }
+]
