@@ -2,10 +2,14 @@
 """Aggiorna i sondaggi per le presidenziali francesi 2027.
 Sondax fornisce i dati; la scheda depositata alla Commission des sondages (o il rapporto
 dell'istituto) li conferma. Cio' che non si riesce a verificare resta fuori dal modello."""
-import argparse,collections as C,csv,datetime as dt,hashlib,html,json,os,re,statistics as st,subprocess,time,unicodedata
+import argparse,collections as C,csv,datetime as dt,difflib,hashlib,html,json,os,re,statistics as st,subprocess,sys,time,unicodedata
+from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import quote
 Q=Path(__file__).resolve().parent.parent;D=Q/'dati';K=Q/'cache';COM='https://www.commission-des-sondages.fr'
+for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')   # su Windows il terminale non usa UTF-8
 SONDAX='https://sondax.fr/donnees/sondages-presidentielle-2027.csv'
+WIKI="https://fr.wikipedia.org/w/api.php?action=parse&prop=text%7Crevid&redirects=1&format=json&formatversion=2&page="+quote("Liste de sondages sur l'élection présidentielle française de 2027")
 GIORNI_ATTESA=7
 NOMI={'le-pen':'le pen','dupont-aignan':'aignan','rn-generico':'bardella','le-maire':'le maire'}
 N=r'(\d{1,2}[ ]\d{3}|\d{3,5})'
@@ -19,22 +23,30 @@ nums=lambda s:[float(x.replace(',','.')) for x in re.findall(r'(?<![\d,.])\d{1,2
 # ---------- rete ----------
 def curl(url,dest):
     dest.parent.mkdir(exist_ok=True,parents=True)
-    r=subprocess.run(['curl','-sSL','-m','60','-o',str(dest),'-w','%{http_code}',url],capture_output=True,text=True)
+    r=subprocess.run(['curl','-sSL','-m','60','-o',str(dest),'-w','%{http_code}',url],capture_output=True,text=True,encoding='utf-8',errors='replace')
     time.sleep(.3);return r.stdout.strip()=='200'
+def poppler():
+    """pdftotext di Poppler: Git per Windows ne contiene un altro (Xpdf), che dispone il testo in modo diverso"""
+    if not hasattr(poppler,'exe'):
+        for d in os.environ.get('PATH','').split(os.pathsep):
+            e=Path(d.strip('"') or '.')/('pdftotext.exe' if os.name=='nt' else 'pdftotext')
+            if d and e.is_file() and b'poppler' in subprocess.run([str(e),'-v'],capture_output=True).stderr.lower():poppler.exe=str(e);break
+        else:raise SystemExit('pdftotext di Poppler non trovato: dati lasciati invariati')
+    return poppler.exe
 def testo(url):
     """(righe, pdf) di un documento PDF; [] se non si scarica o non e' un PDF"""
     f=K/(hashlib.sha1(url.encode()).hexdigest()[:16]+'.pdf');t=f.with_suffix('.txt')
     if not t.exists():
         if not(f.exists() or curl(url,f)) or f.read_bytes()[:4]!=b'%PDF':
             f.unlink(missing_ok=True);return [],None
-        subprocess.run(['pdftotext','-layout',str(f),str(t)],stderr=subprocess.DEVNULL)
-    return [na(l) for l in t.read_text(errors='replace').replace('\f','\n').split('\n')],f
+        subprocess.run([poppler(),'-layout','-enc','UTF-8',str(f),str(t)],stderr=subprocess.DEVNULL)
+    return [na(l) for l in t.read_text(encoding='utf-8',errors='replace').replace('\f','\n').split('\n')],f
 def indice(anni):
     out={}
     for u in [COM+'/notices/']+[f'{COM}/notices/year/{a}' for a in anni]:
         f=K/'indice.html'
         if not curl(u,f):continue
-        for a,b in re.findall(r'<a[^>]+href="([^"]*fichiers/add/\d+)"[^>]*>(.*?)</a>',f.read_text(errors='replace'),re.S):
+        for a,b in re.findall(r'<a[^>]+href="([^"]*fichiers/add/\d+)"[^>]*>(.*?)</a>',f.read_text(encoding='utf-8',errors='replace'),re.S):
             t=na(html.unescape(re.sub(r'\s+',' ',re.sub('<[^>]+>','',b))).strip())
             m=re.search(r'(\d{1,2})(?:er)? ('+'|'.join(MESI)+r')\s*$',t);n=re.match(r'(\d+)',t)
             if ' mun ' not in f' {t} ' and m:out[COM+'/medias/fichiers/add/'+a.split('/')[-1]]=(t,int(m[1]),MESI[m[2]])
@@ -44,7 +56,7 @@ def rapporto(url):
     if url.lower().endswith('.pdf'):return [url]
     f=K/(hashlib.sha1(url.encode()).hexdigest()[:16]+'.html')
     if not f.exists() and not curl(url,f):return []
-    return list(dict.fromkeys(re.findall(r'https?://[^"\'\s<>?]+?\.pdf',html.unescape(f.read_text(errors='replace')))))[:4]
+    return list(dict.fromkeys(re.findall(r'https?://[^"\'\s<>?]+?\.pdf',html.unescape(f.read_text(encoding='utf-8',errors='replace')))))[:4]
 
 # ---------- lettura dei punteggi ----------
 def valore(L,i,nome,cl):
@@ -227,6 +239,131 @@ def verifica(sid,conf,ind,oggi,log):
                 if b:res[k]['base']=b;break
     return res
 
+# ---------- controllo incrociato con Wikipedia ----------
+# Segnala soltanto: Sondax deriva da Wikipedia, quindi l'accordo non e' una prova e la differenza non cambia lo stato.
+class Tabelle(HTMLParser):
+    """tabelle della pagina, ognuna con i titoli delle sezioni che la contengono; le note a pie' di pagina si saltano"""
+    def __init__(s):super().__init__();s.titoli={};s.tab=[];s.cella=s.titolo=None;s.nota=0
+    def handle_starttag(s,t,a):
+        a=dict(a)
+        if re.fullmatch('h[2-6]',t):s.titolo=[int(t[1]),'']
+        elif t=='table':s.tab.append((list(s.titoli.values()),[]))
+        elif t=='tr' and s.tab:s.tab[-1][1].append([])
+        elif t in('td','th') and s.tab and s.tab[-1][1]:
+            s.cella=dict(th=t=='th',x='',rs=int(a.get('rowspan') or 1),cs=int(a.get('colspan') or 1),url='');s.tab[-1][1][-1].append(s.cella)
+        elif t=='sup':s.nota+=1
+        elif t=='br' and s.cella:s.cella['x']+='|'
+        elif t=='a' and s.cella and a.get('href','').startswith('http'):s.cella['url']=s.cella['url'] or a['href']
+    def handle_endtag(s,t):
+        if t=='sup':s.nota-=1
+        elif s.titolo and re.fullmatch('h[2-6]',t):
+            n,x=s.titolo;s.titoli={k:v for k,v in s.titoli.items() if k<n};s.titoli[n]=x;s.titolo=None
+        elif t in('td','th'):s.cella=None
+    def handle_data(s,d):
+        if s.titolo:s.titolo[1]+=d
+        elif s.cella and not s.nota:s.cella['x']+=d
+def griglia(righe):
+    """righe con rowspan e colspan sciolti: la stessa cella occupa tutte le sue posizioni"""
+    G=[];sosp={}
+    for r in righe:
+        g=[];c=iter(r);j=0
+        while True:
+            if j in sosp:
+                x,n=sosp.pop(j);g.append(x);j+=1
+                if n>1:sosp[j-1]=(x,n-1)
+                continue
+            x=next(c,None)
+            if x is None:
+                if not any(k>j for k in sosp):break
+                g.append(None);j+=1;continue
+            for _ in range(x['cs']):
+                g.append(x)
+                if x['rs']>1:sosp[j]=(x,x['rs']-1)
+                j+=1
+        G.append(g)
+    return G
+def ident(nome):
+    """nome in Wikipedia -> candidat_id"""
+    n=re.sub(r'\([^)]*\)','',na(nome)).strip()
+    if 'bardella' in n and 'le pen' in n:return 'rn-generico'
+    return re.sub(r"[^a-z]+",'-',n).strip('-')
+def date_wiki(x,anno):
+    """'26 novembre - 3 decembre 2026' -> (inizio, fine)"""
+    m=re.fullmatch(r'(\d{1,2})(?:er)?(?: ([a-z]+))?(?: (\d{4}))?(?: ?[-–—] ?(\d{1,2})(?:er)? ([a-z]+)(?: (\d{4}))?| ([a-z]+)(?: (\d{4}))?)?',re.sub(r'\s+',' ',na(x)).strip())
+    if not m:return None
+    g1,m1,a1,g2,m2,a2,*_=m.groups()
+    if not g2:g2,m2,a2=g1,m1,a1
+    a2=int(a2 or anno or 0);m1=m1 or m2
+    if not a2 or m1 not in MESI or m2 not in MESI:return None
+    try:return dt.date(int(a1 or a2-(MESI[m1]>MESI[m2])),MESI[m1],int(g1)),dt.date(a2,MESI[m2],int(g2))
+    except ValueError:return None
+def wikipedia(istituti):
+    """ipotesi pubblicate su Wikipedia; None se la pagina non si scarica o non si riconosce"""
+    f=K/'wikipedia.json'
+    if not curl(WIKI,f):return None
+    try:d=json.loads(f.read_text(encoding='utf-8'))['parse']
+    except(ValueError,KeyError):return None
+    p=Tabelle();p.feed(d['text']);out=[];visti=set();chiavi={re.sub(r'\W','',na(i)):i for i in istituti}
+    for titoli,righe in p.tab:
+        tour='1' if 'premier tour' in titoli[0] else '2' if 'second tour' in titoli[0] else None
+        if not tour:continue
+        anno=next((m[1] for x in titoli for m in [re.search(r'Année (\d{4})',x)] if m),None);testa={}
+        for g in griglia(righe):
+            if all(c is None or c['th'] for c in g):
+                for j,c in enumerate(g):
+                    n=[x for x in c['x'].split('|') if x.strip() and not x.strip().startswith('(')] if c else []
+                    if n:testa[j]=' '.join(n)
+                continue
+            if len(g)<5 or g[0] is g[1] or not(g[0] and g[1]) or g[0]['th']:continue   # avvenimenti e colori dei partiti
+            q=date_wiki(g[1]['x'],anno);i=re.sub(r'\W','',na(g[0]['x'].split('|')[0]))
+            if not q:
+                if i:print('Wikipedia: data non letta:',g[0]['x'],g[1]['x'])
+                continue
+            vicino=difflib.get_close_matches(i,chiavi,1,.85);P={};prec=None   # refusi come "OpinonWay"
+            for j,c in enumerate(g[3:],3):
+                if c is None or c is prec:continue
+                prec=c;x=na(c['x']).replace('|',' ')
+                for v,n in re.findall(r'(<? ?\d+(?:[.,]\d+)?) ?%?([^\d<]*)',x):
+                    P[ident(n) or ident(testa.get(j,''))]=.5 if '<' in v else float(v.replace(',','.'))
+            fir=(i,q,tour,tuple(sorted(P.items())))
+            if not P or fir in visti:continue
+            visti.add(fir);n=re.sub(r'\D','',g[2]['x'])
+            out.append(dict(istituto=chiavi[vicino[0]] if vicino else g[0]['x'].split('|')[0].strip(),dal=q[0],al=q[1],campione=int(n or 0),tour=tour,punti=P,url=g[0]['url'],rev=d['revid']))
+    return out if len(out)>=300 else None
+def confronta(righe,W):
+    """(differenze, ipotesi abbinate, ipotesi totali) tra i dati finali e Wikipedia"""
+    H=C.OrderedDict()
+    for r in righe:H.setdefault((r['sondage_id'],r['_k']),[]).append(r)
+    P={k:{r['candidat_id']:float(r['score']) for r in g} for k,g in H.items()};inizio=min(dt.date.fromisoformat(g[0]['terrain_fin']) for g in H.values());prove=[]
+    W=[w for w in W if w['al']>=inizio]                                   # Sondax parte da febbraio 2026
+    for k,g in H.items():
+        r=g[0];a,b=dt.date.fromisoformat(r['terrain_debut']),dt.date.fromisoformat(r['terrain_fin'])
+        for j,w in enumerate(W):
+            gg=abs((w['al']-b).days)+abs((w['dal']-a).days)
+            if w['istituto']!=r['institut'] or w['tour']!=k[1][0] or abs((w['al']-b).days)>3:continue
+            x,y=P[k],w['punti'];com=set(x)&set(y)
+            if len(com)<(2 if k[1][0]=='2' else .6*max(len(x),len(y))):continue
+            prove.append((sum(abs(x.get(c,-3)-y.get(c,-3)) for c in set(x)|set(y))+2*gg+(w['campione']!=int(r['echantillon'])),k,j))
+    coppie={};presi=set()                                                 # prima gli abbinamenti piu' vicini
+    for _,k,j in sorted(prove,key=lambda z:z[0]):
+        if k not in coppie and j not in presi:coppie[k]=j;presi.add(j)
+    out=[];gen=C.OrderedDict()
+    def nota(sid,ip,stato,tipo,cand,noi,loro,esito,w):out.append(dict(sondage_id=sid,ipotesi=ip,stato=stato,tipo=tipo,candidato=cand,nostro=noi,wikipedia=loro,esito=esito,fonte_wikipedia=w['url'] if w else '',revisione=W[0]['rev']))
+    for k,g in H.items():
+        r=g[0];ip='|'.join(k[1]);w=W[coppie[k]] if k in coppie else None
+        if not w:nota(k[0],ip,r['stato'],'ipotesi assente da Wikipedia','',' '.join(f'{c}={v:g}' for c,v in P[k].items()),'',{'verificato':'vale il documento','esclusa':"gia' esclusa"}.get(r['stato'],'da controllare'),None);continue
+        x,y=P[k],w['punti']
+        # vale il documento solo se lo ha letto lo script: non vede i candidati che ci mancano ne' gli errori nelle righe approvate a mano
+        doc=r['stato']=='verificato' and 'correzione:' not in r['nota'];scambi={x[c] for c in x if c not in y}
+        for c in list(x)+[c for c in y if c not in x]:
+            if x.get(c)!=y.get(c):nota(k[0],ip,r['stato'],'punteggio' if c in x and c in y else 'candidato',c,f'{x[c]:g}' if c in x else 'assente',f'{y[c]:g}' if c in y else 'assente','vale il documento' if doc and(c in x or y[c] in scambi) else 'da controllare',w)
+        for tipo,noi,loro in(('date',r['terrain_debut']+' / '+r['terrain_fin'],f"{w['dal']} / {w['al']}"),('campione',r['echantillon'],str(w['campione']))):
+            if noi!=loro:gen.setdefault((k[0],tipo,noi,loro),[]).append((ip,r['stato'],w))
+    for (sid,tipo,noi,loro),v in gen.items():nota(sid,' '.join(i for i,*_ in v),v[0][1],tipo,'',noi,loro,'da controllare',v[0][2])   # la verifica riguarda i punteggi, non date e campione
+    for j,w in enumerate(W):
+        if j not in presi:nota(f"{na(w['istituto'])}-{w['al']}",w['tour'],'','ipotesi assente dai nostri dati','',f"rilevazione {w['dal']} / {w['al']}, campione {w['campione']}",' '.join(f'{c}={v:g}' for c,v in w['punti'].items()),'da controllare',w)
+    return out,len(coppie),len(H)
+
 def carica_correzioni():
     f=D/'correzioni.csv';out=C.defaultdict(list)
     if f.exists():
@@ -242,7 +379,7 @@ def main():
     if len(R)<3000 or 'score' not in R[0]:raise SystemExit('File Sondax anomalo: dati lasciati invariati')
     P=C.OrderedDict()
     for r in R:P.setdefault(r['sondage_id'],C.OrderedDict()).setdefault((r['tour'],r['configuration']),[]).append(r)
-    sf=D/'stato.json';S={} if a.da_zero or not sf.exists() else json.loads(sf.read_text())
+    sf=D/'stato.json';S={} if a.da_zero or not sf.exists() else json.loads(sf.read_text(encoding='utf-8'))
     ind=indice(sorted({r['terrain_fin'][:4] for r in R}));cor=carica_correzioni();log=[];righe=[];casi=[]
     for sid,conf in P.items():
         visti={};attivi=C.OrderedDict()
@@ -282,6 +419,12 @@ def main():
             if es=='esclusa':log.append((sid,'|'.join(k),'esclusa: '+v.get('motivo','')))
             if es=='da controllare':casi.append(dict(id=sid,ipotesi='|'.join(k),istituto=g[0]['institut'],dal=g[0]['terrain_debut'],al=g[0]['terrain_fin'],campione=g[0]['echantillon'],motivo=v.get('motivo',''),punteggi={r['candidat_id']:float(r['score']) for r in g},documenti=v.get('docs',[])))
             for r in g:righe.append(dict(r,_k=k,_b=v.get('base'),stato=es,doc=v.get('doc',''),nota='; '.join(note)))
+    W=wikipedia({r['institut'] for r in R})
+    if W is None:print('Wikipedia non raggiungibile o cambiata: confronto lasciato invariato')
+    else:
+        diff,ab,tot=confronta(righe,W);print(f'Wikipedia: {ab} ipotesi abbinate su {tot} | differenze',dict(C.Counter(x['tipo'] for x in diff)))
+        with (D/'wikipedia.csv').open('w',newline='',encoding='utf-8') as fo:
+            w=csv.DictWriter(fo,['sondage_id','ipotesi','stato','tipo','candidato','nostro','wikipedia','esito','fonte_wikipedia','revisione']);w.writeheader();w.writerows(diff)
     # basi mancanti: rapporto mediano dell'istituto
     rap=C.defaultdict(list)
     for r in righe:
@@ -295,6 +438,6 @@ def main():
             r['documento']=r['doc'] or r['url_source'];w.writerow(r)
     with (D/'registro.csv').open('w',newline='',encoding='utf-8') as fo:
         w=csv.writer(fo);w.writerow(['sondage_id','ipotesi','intervento']);w.writerows(log)
-    sf.write_text(json.dumps(S,indent=0,ensure_ascii=False));(D/'casi.json').write_text(json.dumps(casi,indent=1,ensure_ascii=False))
+    sf.write_text(json.dumps(S,indent=0,ensure_ascii=False),encoding='utf-8',newline='\n');(D/'casi.json').write_text(json.dumps(casi,indent=1,ensure_ascii=False),encoding='utf-8',newline='\n')
     e=C.Counter((r['sondage_id'],r['_k'],r['stato']) for r in righe);print('sondaggi',len(P),'| ipotesi',dict(C.Counter(k[2] for k in e)),'| interventi',len(log),'| casi',len(casi))
 if __name__=='__main__':main()

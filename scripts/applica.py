@@ -3,6 +3,7 @@
 import csv,datetime as dt,json,os,re,sys
 from pathlib import Path
 Q=Path(__file__).resolve().parent.parent;F=Q/'dati/correzioni.csv'
+for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')
 COL=['sondage_id','tour','configuration','azione','candidato','valore','nota','data']
 def leggi(t,casi):
     ok,no=[],[];V={(c['id'],c['ipotesi']):c for c in casi}
@@ -24,7 +25,7 @@ def leggi(t,casi):
         ok.append(r)
     return ok,no
 if __name__=='__main__':
-    ok,no=leggi(os.environ.get('COMMENTO',''),json.loads((Q/'dati/casi.json').read_text()))
+    ok,no=leggi(os.environ.get('COMMENTO',''),json.loads((Q/'dati/casi.json').read_text(encoding='utf-8')))
     nuovo=not F.exists()
     if ok:
         with F.open('a',newline='',encoding='utf-8') as f:

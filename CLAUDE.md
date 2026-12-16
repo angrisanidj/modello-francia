@@ -2,8 +2,8 @@
 Modello previsionale per le elezioni francesi 2027. Autore: Daniele Angrisani. Testi e commenti in italiano.
 
 ## Stato
-- Pronto: raccolta e verifica dei sondaggi (`scripts/`, `.github/workflows/sondaggi.yml`), pagina provvisoria (`index.html`).
-- Da fare, in quest'ordine: 1) controllo incrociato con Wikipedia in `aggiorna.py`; 2) media dei sondaggi con effetto istituto; 3) simulazione del primo turno e coppie al ballottaggio; 4) secondo turno; 5) test retrospettivo; 6) pagina definitiva; 7) modulo legislative (577 collegi).
+- Pronto: raccolta e verifica dei sondaggi (`scripts/`, `.github/workflows/sondaggi.yml`), controllo incrociato con Wikipedia (punto 1: in `aggiorna.py`, differenze in `dati/wikipedia.csv`), pagina provvisoria (`index.html`).
+- Da fare, in quest'ordine: 2) media dei sondaggi con effetto istituto; 3) simulazione del primo turno e coppie al ballottaggio; 4) secondo turno; 5) test retrospettivo; 6) pagina definitiva; 7) modulo legislative (577 collegi).
 
 ## Regole sui dati
 - Sondax segnala, la scheda della Commission des sondages (o il rapporto dell'istituto) decide. L'accordo tra Sondax e Wikipedia non e' una prova: il primo deriva dalla seconda.
@@ -20,5 +20,6 @@ Modello previsionale per le elezioni francesi 2027. Autore: Daniele Angrisani. T
 - Nessuna probabilita' va pubblicata prima del test retrospettivo (2017, 2022 e, per le legislative, 2024). Ogni modifica ai calcoli deve superarlo.
 
 ## Prove
+Su Windows: `python` al posto di `python3`, e serve il `pdftotext` di Poppler (quello incluso in Git e' Xpdf: lo script lo rifiuta).
 `python3 scripts/aggiorna.py --da-zero` ricalcola tutto da capo (qualche minuto). Al 16 dicembre 2026: 67 sondaggi, 427 ipotesi, 402 verificate da un ambiente senza accesso a odoxa.fr (su GitHub di piu').
 Dati derivati da Sondax/Wikipedia: CC BY-SA 4.0, citare "Sondax, d'apres Wikipedia".

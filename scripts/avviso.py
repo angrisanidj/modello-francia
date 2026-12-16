@@ -3,6 +3,7 @@
 import collections as C,datetime as dt,json,sys
 from pathlib import Path
 Q=Path(__file__).resolve().parent.parent
+for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')
 ISTR='''Devi risolvere alcuni casi dubbi nei sondaggi per le presidenziali francesi 2027. Per ogni caso ti do i punteggi raccolti da Sondax e i documenti ufficiali in cui cercarli.
 
 Regole
@@ -44,6 +45,6 @@ def crea(casi):
 {ISTR}{dati}```
 '''
 if __name__=='__main__':
-    casi=json.loads((Q/'dati/casi.json').read_text());f=Q/'avvisi/avviso.md'
+    casi=json.loads((Q/'dati/casi.json').read_text(encoding='utf-8'));f=Q/'avvisi/avviso.md'
     if not casi:f.unlink(missing_ok=True);print('nessun caso');sys.exit()
-    f.parent.mkdir(exist_ok=True);f.write_text(crea(casi));print(f'{len(casi)} casi, {f.stat().st_size} byte')
+    f.parent.mkdir(exist_ok=True);f.write_text(crea(casi),encoding='utf-8',newline='\n');print(f'{len(casi)} casi, {f.stat().st_size} byte')
