@@ -1,7 +1,8 @@
-Sondaggi da controllare: 3 (4 ipotesi). Nel frattempo restano fuori dal modello.
+Sondaggi da controllare: 4 (6 ipotesi). Nel frattempo restano fuori dal modello.
 
+- **odoxa-2026-12-03**: 2 ipotesi. Punteggi non trovati nei documenti.
 - **odoxa-2026-10-07**: 2 ipotesi. Punteggi non trovati nei documenti.
-- **opinionway-2026-09-09**: 1 ipotesi. Nessuna tabella dei documenti riporta tutti i 11 punteggi (al massimo 10).
+- **opinionway-2026-09-09**: 1 ipotesi. Nessuna tabella dei documenti riporta 11 punteggi su 11 (al massimo 10).
 - **odoxa-2026-03-26**: 1 ipotesi. Punteggi non trovati nei documenti.
 
 ### Come si risolvono
@@ -31,6 +32,20 @@ Scrivi ID, ipotesi e nomi dei candidati esattamente come nei dati qui sotto. Se 
 
 Casi
 
+## odoxa-2026-12-03
+Istituto: Odoxa | rilevazione: 2026-12-02 - 2026-12-03 | campione dichiarato: 1302
+Documenti:
+- https://www.commission-des-sondages.fr/medias/fichiers/add/2447
+- https://www.commission-des-sondages.fr/medias/fichiers/add/2438
+- https://www.commission-des-sondages.fr/medias/fichiers/add/2452
+- https://www.commission-des-sondages.fr/medias/fichiers/add/2461
+- https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf
+- https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/
+Ipotesi 2|5 (turno|numero) - punteggi non trovati nei documenti
+  lisnard=53, le-pen=47
+Ipotesi 2|7 (turno|numero) - punteggi non trovati nei documenti
+  le-pen=54, glucksmann=46
+
 ## odoxa-2026-10-07
 Istituto: Odoxa | rilevazione: 2026-09-24 - 2026-10-07 | campione dichiarato: 12005
 Documenti:
@@ -55,7 +70,7 @@ Documenti:
 - https://www.commission-des-sondages.fr/medias/fichiers/add/2273
 - https://www.commission-des-sondages.fr/medias/fichiers/add/2270
 - https://www.commission-des-sondages.fr/medias/fichiers/add/2277
-Ipotesi 1|1 (turno|numero) - nessuna tabella dei documenti riporta tutti i 11 punteggi (al massimo 10)
+Ipotesi 1|1 (turno|numero) - nessuna tabella dei documenti riporta 11 punteggi su 11 (al massimo 10)
   le-pen=34, melenchon=15, philippe=15, glucksmann=9, attal=8, retailleau=8, zemmour=4, tondelier=3, roussel=2, dupont-aignan=2, arthaud=1
 
 ## odoxa-2026-03-26

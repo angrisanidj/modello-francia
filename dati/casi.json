@@ -1,5 +1,47 @@
 [
  {
+  "id": "odoxa-2026-12-03",
+  "ipotesi": "2|5",
+  "istituto": "Odoxa",
+  "dal": "2026-12-02",
+  "al": "2026-12-03",
+  "campione": "1302",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "lisnard": 53.0,
+   "le-pen": 47.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+   "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+   "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+  ]
+ },
+ {
+  "id": "odoxa-2026-12-03",
+  "ipotesi": "2|7",
+  "istituto": "Odoxa",
+  "dal": "2026-12-02",
+  "al": "2026-12-03",
+  "campione": "1302",
+  "motivo": "punteggi non trovati nei documenti",
+  "punteggi": {
+   "le-pen": 54.0,
+   "glucksmann": 46.0
+  },
+  "documenti": [
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+   "https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+   "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+   "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+  ]
+ },
+ {
   "id": "odoxa-2026-10-07",
   "ipotesi": "2|3",
   "istituto": "Odoxa",
@@ -54,7 +96,7 @@
   "dal": "2026-09-08",
   "al": "2026-09-09",
   "campione": "1001",
-  "motivo": "nessuna tabella dei documenti riporta tutti i 11 punteggi (al massimo 10)",
+  "motivo": "nessuna tabella dei documenti riporta 11 punteggi su 11 (al massimo 10)",
   "punteggi": {
    "le-pen": 34.0,
    "melenchon": 15.0,
