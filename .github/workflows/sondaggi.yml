@@ -36,6 +36,7 @@ jobs:
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          mkdir -p avvisi && touch avvisi/.gitkeep   # senza casi aperti la cartella non esiste e git add fallisce
           git add -A dati avvisi
           git diff --cached --quiet || { git commit -qm "Sondaggi: aggiornamento $(date +%F)"; git push -q; }
       - name: Conferma la risposta
