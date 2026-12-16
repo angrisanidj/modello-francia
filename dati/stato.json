@@ -2,7 +2,12 @@
 "ifop-2026-12-16": {
 "hash": "28b97c235da4133a43dfda602c164c8f53827f48",
 "res": {
-"1|4": {
+"1|1": {
+"esito": "in attesa",
+"motivo": "scheda non ancora pubblicata",
+"docs": []
+},
+"2|6": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
 "docs": []
@@ -17,16 +22,6 @@
 "motivo": "scheda non ancora pubblicata",
 "docs": []
 },
-"2|6": {
-"esito": "in attesa",
-"motivo": "scheda non ancora pubblicata",
-"docs": []
-},
-"1|2": {
-"esito": "in attesa",
-"motivo": "scheda non ancora pubblicata",
-"docs": []
-},
 "2|5": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
@@ -37,7 +32,12 @@
 "motivo": "scheda non ancora pubblicata",
 "docs": []
 },
-"1|1": {
+"1|4": {
+"esito": "in attesa",
+"motivo": "scheda non ancora pubblicata",
+"docs": []
+},
+"1|2": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
 "docs": []
@@ -4084,19 +4084,6 @@
 ],
 "base": 841
 },
-"2|7": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
-"https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
-"https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
-],
-"base": 868
-},
 "2|5": {
 "esito": "da controllare",
 "motivo": "punteggi non trovati nei documenti",
@@ -4109,6 +4096,19 @@
 "https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
 ],
 "base": 774
+},
+"2|7": {
+"esito": "da controllare",
+"motivo": "punteggi non trovati nei documenti",
+"docs": [
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+"https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+],
+"base": 868
 }
 }
 },
