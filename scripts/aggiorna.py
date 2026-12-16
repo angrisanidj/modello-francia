@@ -37,7 +37,7 @@ def indice(anni):
         for a,b in re.findall(r'<a[^>]+href="([^"]*fichiers/add/\d+)"[^>]*>(.*?)</a>',f.read_text(errors='replace'),re.S):
             t=na(html.unescape(re.sub(r'\s+',' ',re.sub('<[^>]+>','',b))).strip())
             m=re.search(r'(\d{1,2})(?:er)? ('+'|'.join(MESI)+r')\s*$',t);n=re.match(r'(\d+)',t)
-            if ' pres ' in f' {t} ' and m:out[COM+'/medias/fichiers/add/'+a.split('/')[-1]]=(t,int(m[1]),MESI[m[2]])
+            if ' mun ' not in f' {t} ' and m:out[COM+'/medias/fichiers/add/'+a.split('/')[-1]]=(t,int(m[1]),MESI[m[2]])
     return out
 def rapporto(url):
     """PDF collegati alla pagina dell'istituto (es. Odoxa)"""
@@ -128,6 +128,9 @@ def base(L,inst,win,ids,tour,ordine):
             h=[(intero(a),{n.replace(' ','-') for n in NM if n in b}) for a,b in re.findall(N+r" \(hypothese ([^)]*)\)",z)]
             h=[(a,x) for a,x in h if x<=ids]
             if h:return max(h,key=lambda q:len(q[1]))[0]
+            alt=re.findall(N+r" individus au "+('1 ?er' if tour=='1' else '2 ?nd')+r" tour pour l'hypothese (?:\d \()?([^.)]*)",seg)
+            h=[(intero(a),{n.replace(' ','-') for n in NM if n in b}) for a,b in alt];h=[(a,x) for a,x in h if x and x<=ids]
+            if h:return max(h,key=lambda q:len(q[1]))[0]
             m=re.search(N+' individus',seg if tour=='1' else z)
             if m and 'hypothese' not in seg:return intero(m[1])
         return None
@@ -213,8 +216,8 @@ def verifica(sid,conf,ind,oggi,log):
         pari=[x for x in res if x[0]==k[0] and res[x]['esito']=='verificato']
         cand=[(NOMI.get(r['candidat_id'],r['candidat_id']),float(r['score'])) for r in conf[k]]
         q=max([parziale(testo(x)[0],cand,tol) for x in docs] or [(0,[])],key=lambda z:z[0])
-        if len(cand)>=5 and q[0]>=.7*len(cand):res[k]=dict(esito='da controllare',motivo=f'nessuna tabella dei documenti riporta tutti i {len(cand)} punteggi (al massimo {q[0]})')
-        elif len(pari)>=2:res[k]=dict(esito='esclusa',motivo='ipotesi assente dai documenti ufficiali')
+        if len(cand)>=5 and q[0]>=.7*len(cand):res[k]=dict(esito='da controllare',motivo=f'nessuna tabella dei documenti riporta {len(cand)} punteggi su {len(cand)} (al massimo {q[0]})')
+        elif len(pari)>=2 and len(cand)>=5:res[k]=dict(esito='esclusa',motivo='ipotesi assente dai documenti ufficiali')
         elif (oggi-fine).days<=GIORNI_ATTESA:res[k]=dict(esito='in attesa',motivo='scheda non ancora pubblicata')
         else:res[k]=dict(esito='da controllare',motivo='punteggi non trovati nei documenti' if docs else 'nessun documento ufficiale trovato')
         res[k]['docs']=docs+([u] if u and u not in docs else [])

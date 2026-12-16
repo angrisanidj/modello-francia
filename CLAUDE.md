@@ -10,6 +10,7 @@ Modello previsionale per le elezioni francesi 2027. Autore: Daniele Angrisani. T
 - Nel modello entrano solo le righe con `stato = verificato`. Chi non ha la scheda resta "in attesa".
 - Il peso di un sondaggio usa `base_reale`, mai `echantillon`. Le basi `stimata` e `calcolata` sono meno affidabili.
 - "<1%" e' registrato come 0,5 (convenzione): normalizzare a 100 nel modello.
+- Un ballottaggio non trovato nei documenti non si scarta mai in automatico: va in "da controllare".
 - Le ipotesi di uno stesso sondaggio condividono il campione: non contarle come sondaggi indipendenti.
 - `dati/correzioni.csv` contiene decisioni di Daniele: non modificarlo senza che lo chieda.
 
@@ -19,5 +20,5 @@ Modello previsionale per le elezioni francesi 2027. Autore: Daniele Angrisani. T
 - Nessuna probabilita' va pubblicata prima del test retrospettivo (2017, 2022 e, per le legislative, 2024). Ogni modifica ai calcoli deve superarlo.
 
 ## Prove
-`python3 scripts/aggiorna.py --da-zero` ricalcola tutto da capo (qualche minuto). Al 16 dicembre 2026: 67 sondaggi, 427 ipotesi, 402 verificate senza accesso al sito di Odoxa.
+`python3 scripts/aggiorna.py --da-zero` ricalcola tutto da capo (qualche minuto). Al 16 dicembre 2026: 67 sondaggi, 427 ipotesi, 402 verificate da un ambiente senza accesso a odoxa.fr (su GitHub di piu').
 Dati derivati da Sondax/Wikipedia: CC BY-SA 4.0, citare "Sondax, d'apres Wikipedia".
