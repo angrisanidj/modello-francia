@@ -1,646 +1,256 @@
 {
-"ifop-2026-12-16": {
-"hash": "28b97c235da4133a43dfda602c164c8f53827f48",
+"cluster-17-2026-10-22": {
+"hash": "9fb6d7e09b62104d8cc105d456bd2a58e4782fa2",
 "res": {
 "1|1": {
+"base": 1920,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10339-pres-iv-cluster17-politico-26-octobre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
 "win": [
-72,
-85
-],
-"base": null
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
-"win": [
-109,
-118
-],
-"base": null
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
-"win": [
-132,
-139
-],
-"base": null
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
-"win": [
-152,
-159
-],
-"base": null
-},
-"2|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
-"win": [
-176,
-177
-],
-"base": null
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
-"win": [
-195,
-196
-],
-"base": null
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
-"win": [
-212,
-213
-],
-"base": null
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
-"win": [
-230,
-231
-],
-"base": null
-}
-}
-},
-"opinionway-2026-12-15": {
-"hash": "0a4371ea122cd60b5f2bc92d1015cc15b2ff0ba5",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
-"win": [
-340,
-352
-],
-"base": 703,
-"minori": [
-"arthaud"
+332,
+341
 ]
 },
-"2|2": {
+"1|2": {
+"base": 1917,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10339-pres-iv-cluster17-politico-26-octobre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
 "win": [
-409,
-411
-],
-"base": 587
+374,
+384
+]
+},
+"1|3": {
+"base": 1889,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10339-pres-iv-cluster17-politico-26-octobre.pdf",
+"esito": "verificato",
+"win": [
+353,
+362
+]
+}
+}
+},
+"cluster17-2026-07-24": {
+"hash": "b74ddcde9e229c174b64312489d7089d49912827",
+"res": {
+"1|1": {
+"base": 1032,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
+"esito": "verificato",
+"win": [
+315,
+325
+]
+},
+"1|2": {
+"base": 1052,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
+"esito": "verificato",
+"win": [
+337,
+347
+]
 },
 "2|3": {
+"base": 939,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
 "win": [
-439,
-441
-],
-"base": 517
+395,
+397
+]
 },
 "2|4": {
+"base": 1001,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
 "win": [
-379,
-381
-],
-"base": 520
-}
-}
+371,
+373
+]
 },
-"elabe-2026-12-11": {
-"hash": "fdf9c6b2a1073ad3e75faed379696dbe1f787627",
-"res": {
-"1|1": {
+"2|5": {
+"base": 997,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
 "win": [
-268,
-282
-],
-"base": 1109
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
-"win": [
-304,
-312
-],
-"base": 1093
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
-"win": [
-327,
-335
-],
-"base": 1082
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
-"win": [
-347,
-354
-],
-"base": 1078
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
-"win": [
-368,
-375
-],
-"base": 1057
+360,
+362
+]
 },
 "2|6": {
+"base": 968,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
 "win": [
-387,
-388
-],
-"base": 876
+384,
+386
+]
 },
 "2|7": {
+"base": 771,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
 "win": [
-400,
-401
-],
-"base": 976
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
-"win": [
-413,
-414
-],
-"base": 936
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
-"win": [
-428,
-429
-],
-"base": 889
+408,
+410
+]
 }
 }
 },
-"opinionway-2026-12-09": {
-"hash": "705eac1006354391b91b8d48fa1a66dc6be06067",
+"cluster17-2026-09-01": {
+"hash": "d18594db6d5be54b3fd60c009ff72e67072a24a8",
 "res": {
 "1|1": {
+"base": 1150,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10251-pres-iv-cluster-17-le-point-5-septembre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
 "win": [
-367,
-380
-],
-"base": 614,
-"minori": [
-"riner"
+351,
+361
 ]
 },
 "1|2": {
+"base": 1131,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10251-pres-iv-cluster-17-le-point-5-septembre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
+"win": [
+372,
+382
+]
+},
+"1|3": {
+"base": 1211,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10251-pres-iv-cluster-17-le-point-5-septembre.pdf",
+"esito": "verificato",
+"win": [
+393,
+404
+]
+}
+}
+},
+"cluster17-2026-09-16": {
+"hash": "dfb6514d2a4dfa4ffcd0f98884502dba175dc8d9",
+"res": {
+"1|1": {
+"base": 1337,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10273-pres-iv-cluster17-politico-24-septembre.pdf",
+"esito": "verificato",
+"win": [
+228,
+237
+]
+},
+"1|2": {
+"base": 1342,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10273-pres-iv-cluster17-politico-24-septembre.pdf",
+"esito": "verificato",
+"win": [
+249,
+258
+]
+},
+"1|3": {
+"base": 1341,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10273-pres-iv-cluster17-politico-24-septembre.pdf",
+"esito": "verificato",
+"win": [
+270,
+279
+]
+}
+}
+},
+"cluster17-2026-10-15": {
+"hash": "24430f145b8d60cbf49ec866191bd624651a7c59",
+"res": {
+"1|1": {
+"base": 852,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+378,
+388
+]
+},
+"1|2": {
+"base": 828,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
+"esito": "verificato",
 "win": [
 401,
-413
-],
-"base": 598,
-"minori": [
-"riner"
+409
 ]
 },
 "1|3": {
+"base": 821,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
 "win": [
-434,
-444
-],
-"base": 614,
-"minori": [
-"riner"
-]
-}
-}
-},
-"ifop-2026-12-09": {
-"hash": "db2eb9b2f5b49b38f0860a4c7fa224e0aba3dbfc",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
-"win": [
-72,
-86
-],
-"base": 1197
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
-"win": [
-99,
-110
-],
-"base": 1196
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
-"win": [
-134,
-143
-],
-"base": 1178
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
-"win": [
-157,
-164
-],
-"base": 1137
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
-"win": [
-177,
-184
-],
-"base": 1155
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
-"win": [
-198,
-199
-],
-"base": 956
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
-"win": [
-212,
-213
-],
-"base": 1099
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
-"win": [
-227,
-228
-],
-"base": 982
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
-"win": [
-242,
-243
-],
-"base": 982
-}
-}
-},
-"ipsos-2026-12-03": {
-"hash": "4e9fc3a1bb1da792622800b5c3cbb60ea2806add",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2444",
-"win": [
-879,
-893
-],
-"base": 9376
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2444",
-"win": [
-879,
-893
-],
-"base": 9376
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2444",
-"win": [
-879,
-893
-],
-"base": 9376
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2444",
-"win": [
-879,
-893
-],
-"base": 9376
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2444",
-"win": [
-879,
-893
-],
-"base": 9376
-}
-}
-},
-"harris-2026-12-03": {
-"hash": "f9259ac98c15617aa2d225de5d2eef62ead87f98",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
-"win": [
-1014,
-1027
-],
-"base": 1414
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
-"win": [
-1165,
-1177
-],
-"base": 1414
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
-"win": [
-1014,
-1027
-],
-"base": 1402
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
-"win": [
-1346,
-1357
-],
-"base": 1402
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
-"win": [
-1014,
-1027
-],
-"base": 1393
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
-"win": [
-1535,
-1546
-],
-"base": 1393
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
-"win": [
-1683,
-1688
-],
-"base": 1175
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
-"win": [
-1683,
-1688
-],
-"base": 1169
-}
-}
-},
-"ifop-2026-11-30": {
-"hash": "748fceac96f95d6ad80348d63b0c877a7abac258",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-330,
-345
-],
-"base": 1089
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-386,
-398
-],
-"base": 1096
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-463,
-473
-],
-"base": 1086
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-515,
-522
-],
-"base": 1013
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-563,
-570
-],
-"base": 1036
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-612,
-619
-],
-"base": 1010
-},
-"1|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-661,
-668
-],
-"base": 1030
-},
-"2|10": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-793,
-794
-],
-"base": 959
-},
-"2|11": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-834,
-835
-],
-"base": 978
-},
-"2|12": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-875,
-876
-],
-"base": 870
-},
-"2|13": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-916,
-917
-],
-"base": 911
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-710,
-711
-],
-"base": 912
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
-"win": [
-751,
-752
-],
-"base": 1009
-}
-}
-},
-"opinionway-2026-11-26": {
-"hash": "e89d4c78455ee780905676dfa25650387f2ee145",
-"res": {
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf",
-"win": [
-281,
-294
-],
-"base": 578
-},
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2424",
-"win": [
-352,
-366
-],
-"base": 596,
-"minori": [
-"bouamrane"
+423,
+431
 ]
 },
-"2|2": {
+"1|4": {
+"base": 813,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2424",
 "win": [
-451,
+445,
 453
-],
-"base": 513
+]
 },
-"2|3": {
+"1|5": {
+"base": 821,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2424",
 "win": [
-481,
-483
-],
-"base": 451
+467,
+475
+]
+}
+}
 },
-"2|4": {
+"cluster17-2026-11-10": {
+"hash": "977fc6ee8e3ecc9882e3764d1adf4ea9063a5ee7",
+"res": {
+"1|1": {
+"base": 883,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2424",
 "win": [
-421,
-423
-],
-"base": 460
+292,
+302
+]
 },
-"2|5": {
+"1|2": {
+"base": 899,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2424",
 "win": [
-391,
-393
-],
-"base": 482
+248,
+258
+]
+},
+"1|3": {
+"base": 899,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
+"esito": "verificato",
+"win": [
+312,
+329
+]
+},
+"1|4": {
+"base": 888,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
+"esito": "verificato",
+"win": [
+270,
+280
+]
 }
 }
 },
@@ -648,49 +258,1312 @@
 "hash": "45fd1253dcbece6f289d1bf69c73a767ea875b56",
 "res": {
 "1|1": {
-"esito": "verificato",
+"base": 995,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf",
+"esito": "verificato",
 "win": [
 322,
 330
-],
-"base": 995
+]
 },
 "1|2": {
-"esito": "verificato",
+"base": 1014,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf",
+"esito": "verificato",
 "win": [
 343,
 351
-],
-"base": 1014
+]
 },
 "1|3": {
-"esito": "verificato",
+"base": 1092,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf",
+"esito": "verificato",
 "win": [
 252,
 267
-],
-"base": 1092
+]
 },
 "1|4": {
-"esito": "verificato",
+"base": 1031,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf",
+"esito": "verificato",
 "win": [
 300,
 309
-],
-"base": 1031
+]
 },
 "1|5": {
-"esito": "verificato",
+"base": 1065,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10404-pres-iv-cluster17-politico-30-novembre.pdf",
+"esito": "verificato",
 "win": [
 277,
 289
+]
+}
+}
+},
+"elabe-2026-03-27": {
+"hash": "a58d3afb6f943904f8dd3a65423e091de32d27ca",
+"res": {
+"1|1": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"win": [
+328,
+338
+]
+},
+"1|2": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"scambio": [
+"glucksmann",
+"hollande"
 ],
-"base": 1065
+"win": [
+341,
+351
+]
+},
+"1|3": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"win": [
+354,
+363
+]
+},
+"1|4": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"win": [
+366,
+376
+]
+},
+"1|5": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"win": [
+379,
+389
+]
+},
+"1|6": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"win": [
+392,
+402
+]
+},
+"2|10": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"win": [
+413,
+414
+]
+},
+"2|11": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"win": [
+421,
+422
+]
+},
+"2|12": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"win": [
+425,
+426
+]
+},
+"2|7": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"win": [
+433,
+434
+]
+},
+"2|8": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"win": [
+429,
+430
+]
+},
+"2|9": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
+"esito": "verificato",
+"win": [
+417,
+418
+]
+}
+}
+},
+"elabe-2026-07-10": {
+"hash": "738d33dba982c8b32fa89484a6b66336ecbe0bec",
+"res": {
+"1|1": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+"esito": "verificato",
+"win": [
+301,
+311
+]
+},
+"1|2": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+"esito": "verificato",
+"win": [
+318,
+328
+]
+},
+"1|3": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+"esito": "verificato",
+"win": [
+336,
+345
+]
+},
+"1|4": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+"esito": "verificato",
+"win": [
+357,
+366
+]
+},
+"1|5": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+"esito": "verificato",
+"win": [
+374,
+384
+]
+},
+"1|6": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+"esito": "verificato",
+"win": [
+392,
+402
+]
+},
+"2|10": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+"esito": "verificato",
+"win": [
+440,
+441
+]
+},
+"2|11": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+"esito": "verificato",
+"win": [
+449,
+450
+]
+},
+"2|7": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+"esito": "verificato",
+"win": [
+431,
+432
+]
+},
+"2|8": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+"esito": "verificato",
+"win": [
+422,
+423
+]
+},
+"2|9": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
+"esito": "verificato",
+"win": [
+414,
+415
+]
+}
+}
+},
+"elabe-2026-08-28": {
+"hash": "2572f020580c637c99e788466af27d12289d6930",
+"res": {
+"1|1": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+"esito": "verificato",
+"win": [
+302,
+312
+]
+},
+"1|2": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+"esito": "verificato",
+"win": [
+320,
+330
+]
+},
+"1|3": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+"esito": "verificato",
+"win": [
+338,
+348
+]
+},
+"1|4": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+"esito": "verificato",
+"win": [
+360,
+370
+]
+},
+"1|5": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+"esito": "verificato",
+"win": [
+378,
+388
+]
+},
+"1|6": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+"esito": "verificato",
+"win": [
+396,
+405
+]
+},
+"2|10": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+"esito": "verificato",
+"win": [
+444,
+445
+]
+},
+"2|7": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+"esito": "verificato",
+"win": [
+435,
+436
+]
+},
+"2|8": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+"esito": "verificato",
+"win": [
+426,
+427
+]
+},
+"2|9": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
+"esito": "verificato",
+"win": [
+417,
+418
+]
+}
+}
+},
+"elabe-2026-10-16": {
+"hash": "9660fbc128bd9d9dbc25c78bb32586ee76095a4b",
+"res": {
+"1|1": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+"esito": "verificato",
+"win": [
+297,
+307
+]
+},
+"1|2": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+"esito": "verificato",
+"win": [
+322,
+332
+]
+},
+"1|3": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+"esito": "verificato",
+"win": [
+340,
+350
+]
+},
+"1|4": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+"esito": "verificato",
+"win": [
+362,
+379
+]
+},
+"1|5": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+"esito": "verificato",
+"win": [
+379,
+389
+]
+},
+"1|6": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+"esito": "verificato",
+"win": [
+397,
+407
+]
+},
+"2|7": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+"esito": "verificato",
+"win": [
+428,
+429
+]
+},
+"2|8": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+"esito": "verificato",
+"win": [
+419,
+420
+]
+},
+"2|9": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
+"esito": "verificato",
+"win": [
+437,
+438
+]
+}
+}
+},
+"elabe-2026-11-13": {
+"hash": "79969e8ca02d4bc13828ea875782098b27b7e1e3",
+"res": {
+"1|1": {
+"base": 1050,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+"esito": "verificato",
+"win": [
+300,
+310
+]
+},
+"1|2": {
+"base": 1028,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+"esito": "verificato",
+"win": [
+333,
+343
+]
+},
+"1|3": {
+"base": 1046,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+"esito": "verificato",
+"win": [
+358,
+368
+]
+},
+"1|4": {
+"base": 1046,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+"esito": "verificato",
+"win": [
+381,
+391
+]
+},
+"1|5": {
+"base": 1048,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+"esito": "verificato",
+"win": [
+406,
+415
+]
+},
+"1|6": {
+"base": 1076,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+"esito": "verificato",
+"win": [
+428,
+441
+]
+},
+"2|7": {
+"base": 952,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+"esito": "verificato",
+"win": [
+469,
+470
+]
+},
+"2|8": {
+"base": 847,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+"esito": "verificato",
+"win": [
+456,
+457
+]
+},
+"2|9": {
+"base": 918,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
+"esito": "verificato",
+"win": [
+483,
+484
+]
+}
+}
+},
+"elabe-2026-12-11": {
+"hash": "fdf9c6b2a1073ad3e75faed379696dbe1f787627",
+"res": {
+"1|1": {
+"base": 1109,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
+"esito": "verificato",
+"win": [
+268,
+282
+]
+},
+"1|2": {
+"base": 1093,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
+"esito": "verificato",
+"win": [
+304,
+312
+]
+},
+"1|3": {
+"base": 1082,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
+"esito": "verificato",
+"win": [
+327,
+335
+]
+},
+"1|4": {
+"base": 1078,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
+"esito": "verificato",
+"win": [
+347,
+354
+]
+},
+"1|5": {
+"base": 1057,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
+"esito": "verificato",
+"win": [
+368,
+375
+]
+},
+"2|6": {
+"base": 876,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
+"esito": "verificato",
+"win": [
+387,
+388
+]
+},
+"2|7": {
+"base": 976,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
+"esito": "verificato",
+"win": [
+400,
+401
+]
+},
+"2|8": {
+"base": 936,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
+"esito": "verificato",
+"win": [
+413,
+414
+]
+},
+"2|9": {
+"base": 889,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2459",
+"esito": "verificato",
+"win": [
+428,
+429
+]
+}
+}
+},
+"harris-2026-03-22": {
+"hash": "391acd04d9c0cf8eee82aab830f8b9209f478c3a",
+"res": {
+"1|1": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10165-pres-toluna-harris-interactive-22-mars.pdf",
+"esito": "verificato",
+"win": [
+416,
+425
+]
+},
+"1|2": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10165-pres-toluna-harris-interactive-22-mars.pdf",
+"esito": "verificato",
+"win": [
+416,
+425
+]
+}
+}
+},
+"harris-2026-04-30": {
+"hash": "edaa9af382cc17799df8fb6c2f096250e0aae66d",
+"res": {
+"1|1": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10180-pres-toluna-harris-interactive-rtl-4-mai.pdf",
+"esito": "verificato",
+"win": [
+638,
+647
+]
+},
+"1|2": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10180-pres-toluna-harris-interactive-rtl-4-mai.pdf",
+"esito": "verificato",
+"win": [
+638,
+647
+]
+},
+"1|3": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10180-pres-toluna-harris-interactive-rtl-4-mai.pdf",
+"esito": "verificato",
+"win": [
+638,
+647
+]
+},
+"1|4": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10180-pres-toluna-harris-interactive-rtl-4-mai.pdf",
+"esito": "verificato",
+"win": [
+638,
+647
+]
+}
+}
+},
+"harris-2026-05-27": {
+"hash": "02012ae70a00cae04c6d8b5fc704f9bfec347b2c",
+"res": {
+"1|1": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+"esito": "verificato",
+"win": [
+898,
+908
+]
+},
+"1|2": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+"esito": "verificato",
+"win": [
+898,
+908
+]
+},
+"1|3": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+"esito": "verificato",
+"win": [
+898,
+908
+]
+},
+"1|4": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+"esito": "verificato",
+"win": [
+898,
+908
+]
+},
+"1|5": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+"esito": "verificato",
+"win": [
+898,
+908
+]
+},
+"2|10": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+"esito": "verificato",
+"win": [
+1315,
+1320
+]
+},
+"2|11": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+"esito": "verificato",
+"win": [
+1294,
+1297
+]
+},
+"2|6": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+"esito": "verificato",
+"win": [
+1580,
+1585
+]
+},
+"2|7": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+"esito": "verificato",
+"win": [
+1522,
+1527
+]
+},
+"2|8": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+"esito": "verificato",
+"win": [
+1501,
+1504
+]
+},
+"2|9": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
+"esito": "verificato",
+"win": [
+1374,
+1379
+]
+}
+}
+},
+"harris-2026-07-08": {
+"hash": "ea7bd493e9bd2c5998422f3a0a9b9e9029146cb7",
+"res": {
+"1|1": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+1101,
+1110
+]
+},
+"1|2": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+1044,
+1053
+]
+},
+"1|3": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+977,
+995
+]
+},
+"1|4": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+908,
+929
+]
+},
+"1|5": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+850,
+860
+]
+},
+"2|6": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+1300,
+1305
+]
+},
+"2|7": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+1238,
+1243
+]
+},
+"2|8": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+1214,
+1217
+]
+}
+}
+},
+"harris-2026-08-19": {
+"hash": "f9996de98f24a29aa97321a75462d1a1acd7364f",
+"res": {
+"1|1": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
+"esito": "verificato",
+"win": [
+829,
+840
+]
+},
+"1|2": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
+"esito": "verificato",
+"win": [
+829,
+840
+]
+},
+"1|3": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
+"esito": "verificato",
+"win": [
+1015,
+1024
+]
+},
+"1|4": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
+"esito": "verificato",
+"win": [
+922,
+931
+]
+},
+"1|5": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
+"esito": "verificato",
+"win": [
+829,
+840
+]
+},
+"2|6": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
+"esito": "verificato",
+"win": [
+1404,
+1409
+]
+},
+"2|7": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
+"esito": "verificato",
+"win": [
+1320,
+1325
+]
+},
+"2|8": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
+"esito": "verificato",
+"win": [
+1299,
+1302
+]
+}
+}
+},
+"harris-2026-09-10": {
+"hash": "651f4a25b982338e4a29ca17622aad35d219b629",
+"res": {
+"1|1": {
+"base": 1312,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
+"esito": "verificato",
+"win": [
+1231,
+1240
+]
+},
+"1|2": {
+"base": 1309,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
+"esito": "verificato",
+"win": [
+1140,
+1149
+]
+},
+"1|3": {
+"base": 1304,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
+"esito": "verificato",
+"win": [
+1044,
+1053
+]
+},
+"1|4": {
+"base": 1317,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
+"esito": "verificato",
+"win": [
+949,
+958
+]
+},
+"1|5": {
+"base": 1339,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
+"esito": "verificato",
+"win": [
+854,
+864
+]
+},
+"2|6": {
+"base": 1178,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
+"esito": "verificato",
+"win": [
+1486,
+1491
+]
+},
+"2|7": {
+"base": 1116,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
+"esito": "verificato",
+"win": [
+1401,
+1406
+]
+},
+"2|8": {
+"base": 1174,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
+"esito": "verificato",
+"win": [
+1380,
+1383
+]
+}
+}
+},
+"harris-2026-09-24": {
+"hash": "dbf8494353bdb7f96e8a0fd2aa5f0ecfd8867513",
+"res": {
+"1|1": {
+"base": 1223,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
+"esito": "verificato",
+"win": [
+1250,
+1259
+]
+},
+"1|2": {
+"base": 1219,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
+"esito": "verificato",
+"win": [
+1155,
+1164
+]
+},
+"1|3": {
+"base": 1216,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
+"esito": "verificato",
+"win": [
+1057,
+1066
+]
+},
+"1|4": {
+"base": 1227,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
+"esito": "verificato",
+"win": [
+958,
+967
+]
+},
+"1|5": {
+"base": 1242,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
+"esito": "verificato",
+"win": [
+861,
+871
+]
+},
+"2|6": {
+"base": 1055,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
+"esito": "verificato",
+"win": [
+1407,
+1412
+]
+},
+"2|7": {
+"base": 1125,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
+"esito": "verificato",
+"win": [
+1387,
+1390
+]
+}
+}
+},
+"harris-2026-10-08": {
+"hash": "8e49965f306331f379059578f61e4e6ca4ad9fad",
+"res": {
+"1|3": {
+"base": 1251,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
+"esito": "verificato",
+"win": [
+1235,
+1244
+]
+},
+"1|4": {
+"base": 1267,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
+"esito": "verificato",
+"win": [
+1139,
+1148
+]
+},
+"1|5": {
+"base": 1264,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
+"esito": "verificato",
+"win": [
+1040,
+1049
+]
+},
+"1|6": {
+"base": 1274,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
+"esito": "verificato",
+"win": [
+942,
+951
+]
+},
+"1|7": {
+"base": 1285,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
+"esito": "verificato",
+"win": [
+845,
+855
+]
+},
+"2|1": {
+"base": 1093,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
+"esito": "verificato",
+"win": [
+1405,
+1410
+]
+},
+"2|2": {
+"base": 1156,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
+"esito": "verificato",
+"win": [
+1385,
+1388
+]
+}
+}
+},
+"harris-2026-10-21": {
+"hash": "f0c70d72bdda1d7641ac741de63adc01f77da4d0",
+"res": {
+"1|1": {
+"base": 1372,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
+"esito": "verificato",
+"win": [
+864,
+875
+]
+},
+"1|2": {
+"base": 1357,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
+"esito": "verificato",
+"win": [
+926,
+937
+]
+},
+"1|3": {
+"base": 1360,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
+"esito": "verificato",
+"win": [
+988,
+998
+]
+},
+"1|4": {
+"base": 1223,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
+"esito": "verificato",
+"win": [
+1086,
+1095
+]
+},
+"1|5": {
+"base": 1323,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
+"esito": "verificato",
+"win": [
+1184,
+1193
+]
+},
+"2|6": {
+"base": 1239,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
+"esito": "verificato",
+"win": [
+1551,
+1556
+]
+},
+"2|7": {
+"base": 1127,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
+"esito": "verificato",
+"win": [
+1463,
+1468
+]
+},
+"2|8": {
+"base": 1223,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
+"esito": "verificato",
+"win": [
+1443,
+1446
+]
+}
+}
+},
+"harris-2026-11-05": {
+"hash": "7efe7863dd4506da5b0a8d69f914fd6c4b7ef280",
+"res": {
+"1|1": {
+"base": 1370,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+"esito": "verificato",
+"win": [
+872,
+884
+]
+},
+"1|2": {
+"base": 1367,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+"esito": "verificato",
+"win": [
+872,
+884
+]
+},
+"1|3": {
+"base": 1351,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+"esito": "verificato",
+"win": [
+1046,
+1056
+]
+},
+"1|4": {
+"base": 1211,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+"esito": "verificato",
+"win": [
+1146,
+1155
+]
+},
+"1|5": {
+"base": 1237,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+"esito": "verificato",
+"win": [
+1247,
+1256
+]
+},
+"2|6": {
+"base": 1237,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+"esito": "verificato",
+"win": [
+1566,
+1571
+]
+},
+"2|7": {
+"base": 1171,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+"esito": "verificato",
+"win": [
+1477,
+1482
+]
+},
+"2|8": {
+"base": 1211,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
+"esito": "verificato",
+"win": [
+1456,
+1459
+]
 }
 }
 },
@@ -698,135 +1571,919 @@
 "hash": "ae6efeaec8c5ac58149ee032f412be2ee6daca7a",
 "res": {
 "1|1": {
-"esito": "verificato",
+"base": 1460,
 "doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2417",
+"esito": "verificato",
 "win": [
 869,
 882
-],
-"base": 1460
+]
 },
 "1|2": {
-"esito": "verificato",
+"base": 1451,
 "doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2417",
+"esito": "verificato",
 "win": [
 869,
 882
-],
-"base": 1451
+]
 },
 "1|3": {
-"esito": "verificato",
+"base": 1453,
 "doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2417",
+"esito": "verificato",
 "win": [
 869,
 882
-],
-"base": 1453
+]
 },
 "2|4": {
-"esito": "verificato",
+"base": 1208,
 "doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2417",
+"esito": "verificato",
 "win": [
 1343,
 1348
-],
-"base": 1208
+]
 }
 }
 },
-"yougov-2026-11-17": {
-"hash": "2bdd84bfde4b0a7373a07fa3c68fd5d1393bda63",
+"harris-2026-12-03": {
+"hash": "f9259ac98c15617aa2d225de5d2eef62ead87f98",
 "res": {
 "1|1": {
+"base": 1414,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
 "win": [
-467,
-478
-],
-"base": 656
+1014,
+1027
+]
 },
 "1|2": {
+"base": 1414,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
 "win": [
-529,
-539
-],
-"base": 652
+1165,
+1177
+]
 },
 "1|3": {
+"base": 1402,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
 "win": [
-559,
-566
-],
-"base": 608
+1014,
+1027
+]
 },
 "1|4": {
+"base": 1402,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
 "win": [
-499,
-509
-],
-"base": 653
+1346,
+1357
+]
 },
 "1|5": {
+"base": 1393,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
 "win": [
-588,
-599
-],
-"base": 661
+1014,
+1027
+]
 },
-"2|10": {
+"1|6": {
+"base": 1393,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
 "win": [
-727,
-728
-],
-"base": 470
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
-"win": [
-692,
-693
-],
-"base": 561
+1535,
+1546
+]
 },
 "2|7": {
+"base": 1175,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
 "win": [
-655,
-656
-],
-"base": 581
+1683,
+1688
+]
 },
 "2|8": {
+"base": 1169,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2443",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
 "win": [
-692,
-693
-],
-"base": 561
+1683,
+1688
+]
+}
+}
+},
+"ifop-2026-02-27": {
+"hash": "60bca438212f93f585acdfbf64e2f25c0d4c39b5",
+"res": {
+"1|1": {
+"base": 784,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
+"esito": "verificato",
+"win": [
+317,
+337
+]
+},
+"1|10": {
+"base": 793,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
+"esito": "verificato",
+"win": [
+822,
+840
+]
+},
+"1|2": {
+"base": 793,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
+"esito": "verificato",
+"win": [
+374,
+394
+]
+},
+"1|3": {
+"base": 795,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
+"esito": "verificato",
+"win": [
+431,
+451
+]
+},
+"1|4": {
+"base": 780,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
+"esito": "verificato",
+"win": [
+488,
+508
+]
+},
+"1|5": {
+"base": 770,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
+"esito": "verificato",
+"win": [
+545,
+565
+]
+},
+"1|6": {
+"base": 771,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
+"esito": "verificato",
+"win": [
+602,
+622
+]
+},
+"1|7": {
+"base": 797,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
+"esito": "verificato",
+"win": [
+660,
+676
+]
+},
+"1|8": {
+"base": 758,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
+"esito": "verificato",
+"win": [
+714,
+730
+]
+},
+"1|9": {
+"base": 806,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
+"esito": "verificato",
+"win": [
+767,
+785
+]
+}
+}
+},
+"ifop-2026-05-28": {
+"hash": "ab5a96c470cf3c64c0dabb745663b208722787d4",
+"res": {
+"1|1": {
+"base": 825,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
+"esito": "verificato",
+"win": [
+309,
+319
+]
+},
+"1|10": {
+"base": 808,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
+"esito": "verificato",
+"win": [
+697,
+704
+]
+},
+"1|11": {
+"base": 822,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
+"esito": "verificato",
+"win": [
+737,
+744
+]
+},
+"1|2": {
+"base": 840,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
+"esito": "verificato",
+"win": [
+351,
+361
+]
+},
+"1|3": {
+"base": 824,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
+"esito": "verificato",
+"win": [
+394,
+404
+]
+},
+"1|4": {
+"base": 825,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
+"esito": "verificato",
+"win": [
+436,
+446
+]
+},
+"1|5": {
+"base": 827,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
+"esito": "verificato",
+"win": [
+477,
+487
+]
+},
+"1|6": {
+"base": 827,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
+"esito": "verificato",
+"win": [
+522,
+531
+]
+},
+"1|7": {
+"base": 809,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
+"esito": "verificato",
+"win": [
+566,
+575
+]
+},
+"1|8": {
+"base": 844,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
+"esito": "verificato",
+"win": [
+608,
+618
+]
+},
+"1|9": {
+"base": 817,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
+"esito": "verificato",
+"win": [
+653,
+662
+]
+}
+}
+},
+"ifop-2026-06-24": {
+"hash": "92ec36b702040ec9c190865d0560753cc32309bc",
+"res": {
+"1|1": {
+"base": 825,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
+"esito": "verificato",
+"win": [
+308,
+318
+]
+},
+"1|2": {
+"base": 823,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
+"esito": "verificato",
+"win": [
+348,
+361
+]
+},
+"1|3": {
+"base": 817,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
+"esito": "verificato",
+"win": [
+391,
+404
+]
+},
+"1|4": {
+"base": 802,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
+"esito": "verificato",
+"win": [
+434,
+447
+]
+},
+"1|5": {
+"base": 808,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
+"esito": "verificato",
+"win": [
+477,
+490
+]
+},
+"1|6": {
+"base": 810,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
+"esito": "verificato",
+"win": [
+521,
+530
+]
+},
+"1|7": {
+"base": 827,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
+"esito": "verificato",
+"win": [
+560,
+571
+]
+},
+"1|8": {
+"base": 840,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
+"esito": "verificato",
+"win": [
+601,
+615
+]
+}
+}
+},
+"ifop-2026-07-08": {
+"hash": "b05391720c077b8219c65ac4905b941b35e68c66",
+"res": {
+"1|1": {
+"base": 625,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+346,
+355
+]
+},
+"1|2": {
+"base": 624,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+301,
+310
+]
+},
+"2|3": {
+"base": 581,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+426,
+427
+]
+},
+"2|4": {
+"base": 498,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+464,
+465
+]
+},
+"2|5": {
+"base": 589,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
+"esito": "verificato",
+"win": [
+390,
+391
+]
+}
+}
+},
+"ifop-2026-08-25": {
+"hash": "9ea3df176a4163b58670e0577bbcd04f18b6d1a3",
+"res": {
+"1|1": {
+"base": 930,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+330,
+340
+]
+},
+"1|2": {
+"base": 920,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+382,
+391
+]
+},
+"1|3": {
+"base": 909,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+433,
+442
+]
+},
+"1|4": {
+"base": 925,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+484,
+491
+]
+},
+"1|5": {
+"base": 898,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+533,
+540
+]
+},
+"1|6": {
+"base": 889,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+583,
+590
+]
+},
+"1|7": {
+"base": 872,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+632,
+641
+]
+},
+"2|10": {
+"base": 870,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+855,
+856
+]
+},
+"2|11": {
+"base": 731,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+769,
+770
+]
+},
+"2|12": {
+"base": 883,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+683,
+684
+]
+},
+"2|13": {
+"base": 720,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+895,
+896
+]
+},
+"2|8": {
+"base": 850,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
+"esito": "verificato",
+"win": [
+726,
+727
+]
 },
 "2|9": {
+"base": 860,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
 "win": [
-655,
-656
-],
-"base": 581
+812,
+813
+]
+}
+}
+},
+"ifop-2026-09-11": {
+"hash": "939814f63a4b870d8d9c035533276bcab2ff792d",
+"res": {
+"1|1": {
+"base": 873,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10292-pres-vote-blanc-ifop-6-octobre.pdf",
+"esito": "verificato",
+"win": [
+369,
+379
+]
+}
+}
+},
+"ifop-2026-09-29": {
+"hash": "b950e38a2f6b8abb7058677907a6aa5779735ff9",
+"res": {
+"1|1": {
+"base": 837,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+"esito": "verificato",
+"win": [
+338,
+348
+]
+},
+"1|10": {
+"base": 827,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+"esito": "verificato",
+"win": [
+751,
+764
+]
+},
+"1|2": {
+"base": 817,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+"esito": "verificato",
+"win": [
+385,
+394
+]
+},
+"1|3": {
+"base": 792,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+"esito": "verificato",
+"win": [
+430,
+439
+]
+},
+"1|4": {
+"base": 785,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+"esito": "verificato",
+"win": [
+520,
+529
+]
+},
+"1|5": {
+"base": 763,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+"esito": "verificato",
+"win": [
+476,
+485
+]
+},
+"1|6": {
+"base": 796,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+"esito": "verificato",
+"win": [
+567,
+576
+]
+},
+"1|7": {
+"base": 795,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+"esito": "verificato",
+"win": [
+613,
+622
+]
+},
+"1|8": {
+"base": 799,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+"esito": "verificato",
+"win": [
+659,
+668
+]
+},
+"1|9": {
+"base": 809,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
+"esito": "verificato",
+"win": [
+705,
+714
+]
+}
+}
+},
+"ifop-2026-10-14": {
+"hash": "b3f8db52395b2d33a8a185360dbd35b6b65d49e1",
+"res": {
+"1|1": {
+"base": 858,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
+"esito": "verificato",
+"win": [
+459,
+472
+]
+},
+"1|2": {
+"base": 815,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
+"esito": "verificato",
+"win": [
+413,
+422
+]
+},
+"1|3": {
+"base": 834,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
+"esito": "verificato",
+"win": [
+368,
+377
+]
+},
+"1|4": {
+"base": 832,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
+"esito": "verificato",
+"win": [
+324,
+334
+]
+}
+}
+},
+"ifop-2026-10-19": {
+"hash": "e4f296aebf3cdac8f1c7847b592d14e52f21fbce",
+"res": {
+"1|1": {
+"base": 1159,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+339,
+349
+]
+},
+"1|2": {
+"base": 1145,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+377,
+386
+]
+},
+"1|3": {
+"base": 1129,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+415,
+424
+]
+},
+"1|4": {
+"base": 1138,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+459,
+466
+]
+},
+"1|5": {
+"base": 1101,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+501,
+509
+]
+},
+"1|6": {
+"base": 1179,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+543,
+556
+]
+},
+"1|7": {
+"base": 1158,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+591,
+601
+]
+},
+"1|8": {
+"base": 1164,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+636,
+648
+]
+},
+"2|10": {
+"base": 1095,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+719,
+720
+]
+},
+"2|11": {
+"base": 1063,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+755,
+756
+]
+},
+"2|12": {
+"base": 1044,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+791,
+792
+]
+},
+"2|13": {
+"base": 1061,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+827,
+828
+]
+},
+"2|9": {
+"base": 981,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
+"esito": "verificato",
+"win": [
+683,
+684
+]
+}
+}
+},
+"ifop-2026-10-29": {
+"hash": "2438596e053e19fca1c024b81d45bcc72c384710",
+"res": {
+"1|1": {
+"base": 956,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
+"esito": "verificato",
+"win": [
+344,
+355
+]
+},
+"1|2": {
+"base": 943,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
+"esito": "verificato",
+"win": [
+390,
+400
+]
+},
+"1|3": {
+"base": 944,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
+"esito": "verificato",
+"win": [
+434,
+443
+]
+},
+"1|4": {
+"base": 955,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
+"esito": "verificato",
+"win": [
+481,
+490
+]
+}
+}
+},
+"ifop-2026-11-04": {
+"hash": "b7cf1150fcbf32942eeaf168ab847bb3ad7cbd22",
+"res": {
+"1|1": {
+"base": 1115,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+"esito": "verificato",
+"win": [
+292,
+306
+]
+},
+"1|2": {
+"base": 1083,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+"esito": "verificato",
+"win": [
+341,
+355
+]
+},
+"1|3": {
+"base": 1080,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+"esito": "verificato",
+"win": [
+439,
+453
+]
+},
+"1|4": {
+"base": 1103,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
+"esito": "verificato",
+"win": [
+390,
+404
+]
 }
 }
 },
@@ -834,53 +2491,52 @@
 "hash": "3f6bdf3c02e9700317960a1797e745fa87db69de",
 "res": {
 "1|1": {
-"esito": "verificato",
+"base": 1078,
 "doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2406",
+"esito": "verificato",
 "win": [
 330,
 345
-],
-"base": 1078
+]
 },
 "1|2": {
-"esito": "verificato",
+"base": 1055,
 "doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2406",
+"esito": "verificato",
 "win": [
 382,
 393
-],
-"base": 1055
+]
 },
 "1|3": {
-"esito": "verificato",
+"base": 1049,
 "doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2406",
+"esito": "verificato",
 "win": [
 454,
 464
-],
-"base": 1049
+]
 },
 "1|4": {
-"esito": "verificato",
+"base": 1057,
 "doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2406",
+"esito": "verificato",
 "win": [
 500,
 510
-],
-"base": 1057
+]
 },
 "1|5": {
-"esito": "verificato",
+"base": 1051,
 "doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2406",
+"esito": "verificato",
 "win": [
 546,
 555
-],
-"base": 1051
+]
 },
 "1|6": {
-"esito": "esclusa",
-"motivo": "ipotesi assente dai documenti ufficiali",
+"base": 1078,
 "docs": [
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2406",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2416",
@@ -891,1603 +2547,428 @@
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2407",
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2409"
 ],
-"base": 1078
+"esito": "esclusa",
+"motivo": "ipotesi assente dai documenti ufficiali"
 }
 }
 },
-"elabe-2026-11-13": {
-"hash": "79969e8ca02d4bc13828ea875782098b27b7e1e3",
+"ifop-2026-11-30": {
+"hash": "748fceac96f95d6ad80348d63b0c877a7abac258",
 "res": {
 "1|1": {
+"base": 1089,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
 "win": [
-300,
-310
-],
-"base": 1050
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-"win": [
-333,
-343
-],
-"base": 1028
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-"win": [
-358,
-368
-],
-"base": 1046
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-"win": [
-381,
-391
-],
-"base": 1046
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-"win": [
-406,
-415
-],
-"base": 1048
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-"win": [
-428,
-441
-],
-"base": 1076
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-"win": [
-469,
-470
-],
-"base": 952
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-"win": [
-456,
-457
-],
-"base": 847
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10375-pres-iv-elabe-14-novembre.pdf",
-"win": [
-483,
-484
-],
-"base": 918
-}
-}
-},
-"opinionway-2026-11-12": {
-"hash": "26294b4a67f061871e2c85ecbd958ba425ad454a",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
-"win": [
-355,
-368
-],
-"base": 611,
-"minori": [
-"bouamrane"
+330,
+345
 ]
 },
 "1|2": {
+"base": 1096,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
 "win": [
-391,
-403
-],
-"base": 600
-},
-"2|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
-"win": [
-488,
-490
-],
-"base": 512
-},
-"2|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
-"win": [
-458,
-460
-],
-"base": 471
-},
-"2|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
-"win": [
-428,
-430
-],
-"base": 504
-}
-}
-},
-"opinionway-2026-11-10": {
-"hash": "0b1f7ae7d6b6461411510d60addbcb2c5549e06d",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10372-pres-presitrack-opinionway-13-novembre.pdf",
-"win": [
-370,
-381
-],
-"base": 680
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10372-pres-presitrack-opinionway-13-novembre.pdf",
-"win": [
-435,
-445
-],
-"base": 650
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10372-pres-presitrack-opinionway-13-novembre.pdf",
-"win": [
-402,
-412
-],
-"base": 657
-}
-}
-},
-"cluster17-2026-11-10": {
-"hash": "977fc6ee8e3ecc9882e3764d1adf4ea9063a5ee7",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
-"win": [
-292,
-302
-],
-"base": 883
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
-"win": [
-248,
-258
-],
-"base": 899
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
-"win": [
-312,
-329
-],
-"base": 899
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10368-pres-iv-cluster17-politico-11-novembre.pdf",
-"win": [
-270,
-280
-],
-"base": 888
-}
-}
-},
-"harris-2026-11-05": {
-"hash": "7efe7863dd4506da5b0a8d69f914fd6c4b7ef280",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-"win": [
-872,
-884
-],
-"base": 1370
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-"win": [
-872,
-884
-],
-"base": 1367
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-"win": [
-1046,
-1056
-],
-"base": 1351
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-"win": [
-1146,
-1155
-],
-"base": 1211
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-"win": [
-1247,
-1256
-],
-"base": 1237
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-"win": [
-1566,
-1571
-],
-"base": 1237
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-"win": [
-1477,
-1482
-],
-"base": 1171
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10362-pres-iv-toluna-harris-interactive-9-novembre.pdf",
-"win": [
-1456,
-1459
-],
-"base": 1211
-}
-}
-},
-"ifop-2026-11-04": {
-"hash": "b7cf1150fcbf32942eeaf168ab847bb3ad7cbd22",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
-"win": [
-292,
-306
-],
-"base": 1115
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
-"win": [
-341,
-355
-],
-"base": 1083
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
-"win": [
-439,
-453
-],
-"base": 1080
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf",
-"win": [
-390,
-404
-],
-"base": 1103
-}
-}
-},
-"ifop-2026-10-29": {
-"hash": "2438596e053e19fca1c024b81d45bcc72c384710",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
-"win": [
-344,
-355
-],
-"base": 956
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
-"win": [
-390,
-400
-],
-"base": 943
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
-"win": [
-434,
-443
-],
-"base": 944
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10352-pres-iv-ifop-lci-3-novembre.pdf",
-"win": [
-481,
-490
-],
-"base": 955
-}
-}
-},
-"opinionway-2026-10-22": {
-"hash": "7c86698ebde4fb7776bc00964f684b5eea766d7f",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
-"win": [
-340,
-352
-],
-"base": 680,
-"minori": [
-"arthaud",
-"bouamrane"
+386,
+398
 ]
 },
-"2|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
-"win": [
-437,
-439
-],
-"base": 603
-},
-"2|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
-"win": [
-377,
-379
-],
-"base": 518
-},
-"2|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
-"win": [
-407,
-409
-],
-"base": 574
-}
-}
-},
-"ipsos-2026-10-22": {
-"hash": "0dff6f1f861b030cb42c0e0439e7c7e0f9597306",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf",
-"win": [
-204,
-216
-],
-"base": 1057
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf",
-"win": [
-204,
-216
-],
-"base": 1057
-},
 "1|3": {
+"base": 1086,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf",
 "win": [
-204,
-216
-],
-"base": 1057
+463,
+473
+]
 },
 "1|4": {
+"base": 1013,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf",
 "win": [
-204,
-216
-],
-"base": 1057
-}
-}
-},
-"cluster-17-2026-10-22": {
-"hash": "9fb6d7e09b62104d8cc105d456bd2a58e4782fa2",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10339-pres-iv-cluster17-politico-26-octobre.pdf",
-"win": [
-332,
-341
-],
-"base": 1920
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10339-pres-iv-cluster17-politico-26-octobre.pdf",
-"win": [
-374,
-384
-],
-"base": 1917
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10339-pres-iv-cluster17-politico-26-octobre.pdf",
-"win": [
-353,
-362
-],
-"base": 1889
-}
-}
-},
-"harris-2026-10-21": {
-"hash": "f0c70d72bdda1d7641ac741de63adc01f77da4d0",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
-"win": [
-864,
-875
-],
-"base": 1372
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
-"win": [
-926,
-937
-],
-"base": 1357
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
-"win": [
-988,
-998
-],
-"base": 1360
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
-"win": [
-1086,
-1095
-],
-"base": 1223
+515,
+522
+]
 },
 "1|5": {
+"base": 1036,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
-"win": [
-1184,
-1193
-],
-"base": 1323
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
-"win": [
-1551,
-1556
-],
-"base": 1239
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
-"win": [
-1463,
-1468
-],
-"base": 1127
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10332-pres-iv-toluna-harris-interactive-23-octobre.pdf",
-"win": [
-1443,
-1446
-],
-"base": 1223
-}
-}
-},
-"ifop-2026-10-19": {
-"hash": "e4f296aebf3cdac8f1c7847b592d14e52f21fbce",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-339,
-349
-],
-"base": 1159
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-377,
-386
-],
-"base": 1145
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-415,
-424
-],
-"base": 1129
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-459,
-466
-],
-"base": 1138
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-501,
-509
-],
-"base": 1101
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-543,
-556
-],
-"base": 1179
-},
-"1|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-591,
-601
-],
-"base": 1158
-},
-"1|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-636,
-648
-],
-"base": 1164
-},
-"2|10": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-719,
-720
-],
-"base": 1095
-},
-"2|11": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-755,
-756
-],
-"base": 1063
-},
-"2|12": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-791,
-792
-],
-"base": 1044
-},
-"2|13": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-827,
-828
-],
-"base": 1061
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf",
-"win": [
-683,
-684
-],
-"base": 981
-}
-}
-},
-"elabe-2026-10-16": {
-"hash": "9660fbc128bd9d9dbc25c78bb32586ee76095a4b",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
-"win": [
-297,
-307
-],
-"base": null
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
-"win": [
-322,
-332
-],
-"base": null
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
-"win": [
-340,
-350
-],
-"base": null
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
-"win": [
-362,
-379
-],
-"base": null
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
-"win": [
-379,
-389
-],
-"base": null
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
-"win": [
-397,
-407
-],
-"base": null
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
-"win": [
-428,
-429
-],
-"base": null
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
-"win": [
-419,
-420
-],
-"base": null
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10324-pres-iv-elabe-17-octobre.pdf",
-"win": [
-437,
-438
-],
-"base": null
-}
-}
-},
-"yougov-2026-10-15": {
-"hash": "7895032a0f48c73c0087a3693f1c6a0acb2a5de0",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-"win": [
-471,
-481
-],
-"base": 689
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-"win": [
-503,
-512
-],
-"base": 680
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-"win": [
-533,
-542
-],
-"base": 683
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
 "win": [
 563,
-572
-],
-"base": 666
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-"win": [
-592,
-604
-],
-"base": 696
-},
-"2|10": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-"win": [
-661,
-662
-],
-"base": 616
-},
-"2|11": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-"win": [
-733,
-734
-],
-"base": 473
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-"win": [
-733,
-734
-],
-"base": 473
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-"win": [
-661,
-662
-],
-"base": 616
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-"win": [
-697,
-698
-],
-"base": 552
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
-"win": [
-697,
-698
-],
-"base": 552
-}
-}
-},
-"cluster17-2026-10-15": {
-"hash": "24430f145b8d60cbf49ec866191bd624651a7c59",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
-"win": [
-378,
-388
-],
-"base": 852
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
-"win": [
-401,
-409
-],
-"base": 828
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
-"win": [
-423,
-431
-],
-"base": 821
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
-"win": [
-445,
-453
-],
-"base": 813
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10325-pres-focus-droite-et-centre-cluster17-le-point-18-octobre.pdf",
-"win": [
-467,
-475
-],
-"base": 821
-}
-}
-},
-"opinionway-2026-10-14": {
-"hash": "8101886f8574e0ff98893c7f067e235da4aef8ef",
-"res": {
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
-"win": [
-335,
-347
-],
-"base": -669,
-"minori": [
-"bouamrane"
+570
 ]
 },
-"2|5": {
+"1|6": {
+"base": 1010,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
 "win": [
-426,
-428
-],
-"base": -585
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
-"win": [
-370,
-372
-],
-"base": -517
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
-"win": [
-398,
-400
-],
-"base": -570
-},
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2378",
-"win": [
-376,
-386
-],
-"base": -661,
-"minori": [
-"arthaud"
+612,
+619
 ]
 },
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2378",
-"win": [
-407,
-416
-],
-"base": -646
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2378",
-"win": [
-438,
-447
-],
-"base": -654
-}
-}
-},
-"ifop-2026-10-14": {
-"hash": "b3f8db52395b2d33a8a185360dbd35b6b65d49e1",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
-"win": [
-459,
-472
-],
-"base": 858
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
-"win": [
-413,
-422
-],
-"base": 815
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
-"win": [
-368,
-377
-],
-"base": 834
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10314-pres-climat-politique-post-primaire-ps-pp-ifop-lci-14-octobre.pdf",
-"win": [
-324,
-334
-],
-"base": 832
-}
-}
-},
-"harris-2026-10-08": {
-"hash": "8e49965f306331f379059578f61e4e6ca4ad9fad",
-"res": {
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
-"win": [
-1235,
-1244
-],
-"base": 1251
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
-"win": [
-1139,
-1148
-],
-"base": 1267
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
-"win": [
-1040,
-1049
-],
-"base": 1264
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
-"win": [
-942,
-951
-],
-"base": 1274
-},
 "1|7": {
+"base": 1030,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
 "win": [
-845,
-855
-],
-"base": 1285
-},
-"2|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
-"win": [
-1405,
-1410
-],
-"base": 1093
-},
-"2|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10305-pres-iv-toluna-harris-interactive-12-octobre.pdf",
-"win": [
-1385,
-1388
-],
-"base": 1156
-}
-}
-},
-"ifop-2026-09-29": {
-"hash": "b950e38a2f6b8abb7058677907a6aa5779735ff9",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
-"win": [
-338,
-348
-],
-"base": 837
-},
-"1|10": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
-"win": [
-751,
-764
-],
-"base": 827
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
-"win": [
-385,
-394
-],
-"base": 817
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
-"win": [
-430,
-439
-],
-"base": 792
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
-"win": [
-520,
-529
-],
-"base": 785
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
-"win": [
-476,
-485
-],
-"base": 763
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
-"win": [
-567,
-576
-],
-"base": 796
-},
-"1|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
-"win": [
-613,
-622
-],
-"base": 795
-},
-"1|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
-"win": [
-659,
+661,
 668
-],
-"base": 799
-},
-"1|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10284-pres-barometre-election-presidentielle-v6-ifop-le-figaro-30-septembre.pdf",
-"win": [
-705,
-714
-],
-"base": 809
-}
-}
-},
-"harris-2026-09-24": {
-"hash": "dbf8494353bdb7f96e8a0fd2aa5f0ecfd8867513",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
-"win": [
-1250,
-1259
-],
-"base": 1223
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
-"win": [
-1155,
-1164
-],
-"base": 1219
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
-"win": [
-1057,
-1066
-],
-"base": 1216
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
-"win": [
-958,
-967
-],
-"base": 1227
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
-"win": [
-861,
-871
-],
-"base": 1242
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
-"win": [
-1407,
-1412
-],
-"base": 1055
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10277-pres-toluna-harris-interactive-rtl-28-septembre.pdf",
-"win": [
-1387,
-1390
-],
-"base": 1125
-}
-}
-},
-"yougov-2026-09-21": {
-"hash": "340727e6321c0145f5a2584345ded22ab3267f74",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
-"win": [
-492,
-502
-],
-"base": 646
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
-"win": [
-524,
-534
-],
-"base": 653
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
-"win": [
-553,
-562
-],
-"base": 641
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
-"win": [
-583,
-591
-],
-"base": 636
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
-"win": [
-613,
-623
-],
-"base": 658
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
-"win": [
-641,
-653
-],
-"base": 669
+]
 },
 "2|10": {
+"base": 959,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
 "win": [
-746,
-747
-],
-"base": 572
+793,
+794
+]
 },
 "2|11": {
+"base": 978,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
 "win": [
-710,
-711
-],
-"base": 583
+834,
+835
+]
 },
 "2|12": {
+"base": 870,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
 "win": [
-782,
-783
-],
-"base": 480
+875,
+876
+]
 },
-"2|7": {
+"2|13": {
+"base": 911,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
 "win": [
-782,
-783
-],
-"base": 480
+916,
+917
+]
 },
 "2|8": {
+"base": 912,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
 "win": [
 710,
 711
-],
-"base": 583
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
-"win": [
-746,
-747
-],
-"base": 572
-}
-}
-},
-"cluster17-2026-09-16": {
-"hash": "dfb6514d2a4dfa4ffcd0f98884502dba175dc8d9",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10273-pres-iv-cluster17-politico-24-septembre.pdf",
-"win": [
-228,
-237
-],
-"base": 1337
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10273-pres-iv-cluster17-politico-24-septembre.pdf",
-"win": [
-249,
-258
-],
-"base": 1342
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10273-pres-iv-cluster17-politico-24-septembre.pdf",
-"win": [
-270,
-279
-],
-"base": 1341
-}
-}
-},
-"ifop-2026-09-11": {
-"hash": "939814f63a4b870d8d9c035533276bcab2ff792d",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10292-pres-vote-blanc-ifop-6-octobre.pdf",
-"win": [
-369,
-379
-],
-"base": 873
-}
-}
-},
-"opinionway-2026-09-10": {
-"hash": "cd0b341d4cb64b22a1b01f887598be60b78671a4",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
-"win": [
-339,
-351
-],
-"base": -631
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
-"win": [
-372,
-384
-],
-"base": -631
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
-"win": [
-405,
-417
-],
-"base": -639,
-"minori": [
-"arthaud",
-"bouamrane"
 ]
 },
-"2|4": {
+"2|9": {
+"base": 1009,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2431",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
 "win": [
-440,
-442
-],
-"base": -495
-},
-"2|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
-"win": [
-468,
-470
-],
-"base": -553
+751,
+752
+]
 }
 }
 },
-"harris-2026-09-10": {
-"hash": "651f4a25b982338e4a29ca17622aad35d219b629",
+"ifop-2026-12-09": {
+"hash": "db2eb9b2f5b49b38f0860a4c7fa224e0aba3dbfc",
 "res": {
 "1|1": {
+"base": 1197,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
 "win": [
-1231,
-1240
-],
-"base": 1312
+72,
+86
+]
 },
 "1|2": {
+"base": 1196,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
 "win": [
-1140,
-1149
-],
-"base": 1309
+99,
+110
+]
 },
 "1|3": {
+"base": 1178,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
 "win": [
-1044,
-1053
-],
-"base": 1304
+134,
+143
+]
 },
 "1|4": {
+"base": 1137,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
 "win": [
-949,
-958
-],
-"base": 1317
+157,
+164
+]
 },
 "1|5": {
+"base": 1155,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
 "win": [
-854,
-864
-],
-"base": 1339
+177,
+184
+]
 },
 "2|6": {
+"base": 956,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
 "win": [
-1486,
-1491
-],
-"base": 1178
+198,
+199
+]
 },
 "2|7": {
+"base": 1099,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
 "win": [
-1401,
-1406
-],
-"base": 1116
+212,
+213
+]
 },
 "2|8": {
+"base": 982,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10263-pres-iv-toluna-harris-interactive-rtl-14-septembre.pdf",
 "win": [
-1380,
-1383
-],
-"base": 1174
+227,
+228
+]
+},
+"2|9": {
+"base": 982,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2454",
+"esito": "verificato",
+"win": [
+242,
+243
+]
 }
 }
 },
-"opinionway-2026-09-09": {
-"hash": "425b86684d6512962e6ab91ac2320b24755aafc7",
+"ifop-2026-12-16": {
+"hash": "28b97c235da4133a43dfda602c164c8f53827f48",
 "res": {
-"1|2": {
+"1|1": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10259-pres-presitrack-v2-opinionway-les-echos-10-septembre.pdf",
 "win": [
-407,
-416
-],
-"base": -618
+72,
+85
+]
+},
+"1|2": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
+"esito": "verificato",
+"win": [
+109,
+118
+]
 },
 "1|3": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10259-pres-presitrack-v2-opinionway-les-echos-10-septembre.pdf",
 "win": [
-438,
-447
-],
-"base": -618
+132,
+139
+]
 },
+"1|4": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
+"esito": "verificato",
+"win": [
+152,
+159
+]
+},
+"2|5": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
+"esito": "verificato",
+"win": [
+176,
+177
+]
+},
+"2|6": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
+"esito": "verificato",
+"win": [
+195,
+196
+]
+},
+"2|7": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
+"esito": "verificato",
+"win": [
+212,
+213
+]
+},
+"2|8": {
+"base": null,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2467",
+"esito": "verificato",
+"win": [
+230,
+231
+]
+}
+}
+},
+"ipsos-2026-05-28": {
+"hash": "c22ca3bf8531f4e030bec18b840136f6bb5cacea",
+"res": {
 "1|1": {
-"esito": "da controllare",
-"motivo": "nessuna tabella dei documenti riporta 11 punteggi su 11 (al massimo 10)",
-"docs": [
-"https://www.commission-des-sondages.fr/files/notices/2026/septembre/10259-pres-presitrack-v2-opinionway-les-echos-10-septembre.pdf",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2273",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2270",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2277"
+"base": 1079,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
+"esito": "verificato",
+"win": [
+172,
+184
+]
+},
+"1|2": {
+"base": 1079,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
+"esito": "verificato",
+"win": [
+172,
+184
+]
+},
+"1|3": {
+"base": 1079,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
+"esito": "verificato",
+"win": [
+172,
+184
+]
+},
+"1|4": {
+"base": 1079,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
+"esito": "verificato",
+"win": [
+172,
+184
+]
+},
+"1|5": {
+"base": 1079,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
+"esito": "verificato",
+"win": [
+172,
+184
+]
+},
+"1|6": {
+"base": 1079,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
+"esito": "verificato",
+"win": [
+172,
+184
+]
+},
+"1|7": {
+"base": 1079,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
+"esito": "verificato",
+"win": [
+172,
+184
+]
+},
+"1|8": {
+"base": 1079,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
+"esito": "verificato",
+"win": [
+172,
+184
+]
+}
+}
+},
+"ipsos-2026-09-02": {
+"hash": "e223688ff3f082505dc643d546521efa228ce9a6",
+"res": {
+"1|1": {
+"base": 1020,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+"esito": "verificato",
+"win": [
+231,
+242
+]
+},
+"1|2": {
+"base": 1020,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+"esito": "verificato",
+"win": [
+231,
+242
+]
+},
+"1|3": {
+"base": 1020,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+"esito": "verificato",
+"win": [
+231,
+242
+]
+},
+"1|4": {
+"base": 1020,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+"esito": "verificato",
+"win": [
+231,
+242
+]
+},
+"1|5": {
+"base": 1020,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+"esito": "verificato",
+"win": [
+231,
+242
+]
+},
+"1|6": {
+"base": 1020,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
+"esito": "verificato",
+"win": [
+231,
+242
 ]
 }
 }
@@ -2496,1729 +2977,149 @@
 "hash": "3c9ec821f611ed926af50d7c7eefe540302bf9d8",
 "res": {
 "1|1": {
-"esito": "verificato",
+"base": 9445,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10262-pres-enquete-electorale-ipsos-bva-le-monde-13-septembre.pdf",
+"esito": "verificato",
 "win": [
 563,
 574
-],
-"base": 9445
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10262-pres-enquete-electorale-ipsos-bva-le-monde-13-septembre.pdf",
-"win": [
-563,
-574
-],
-"base": 9445
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10262-pres-enquete-electorale-ipsos-bva-le-monde-13-septembre.pdf",
-"win": [
-563,
-574
-],
-"base": 9445
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10262-pres-enquete-electorale-ipsos-bva-le-monde-13-septembre.pdf",
-"win": [
-563,
-574
-],
-"base": 9445
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10262-pres-enquete-electorale-ipsos-bva-le-monde-13-septembre.pdf",
-"win": [
-563,
-574
-],
-"base": 9445
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10262-pres-enquete-electorale-ipsos-bva-le-monde-13-septembre.pdf",
-"win": [
-563,
-574
-],
-"base": 9445
-}
-}
-},
-"opinionway-2026-09-04": {
-"hash": "2a8e51e79d675c8b03c0733ed665b80cc1b1275d",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10264-pres-opinionway-facebook-15-septembre.pdf",
-"win": [
-358,
-378
-],
-"base": -655
-}
-}
-},
-"opinionway-2026-09-03": {
-"hash": "62f895d6548fb468d69255996c95f0545009602a",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
-"win": [
-352,
-360
-],
-"base": -608
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
-"win": [
-385,
-393
-],
-"base": -622
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
-"win": [
-418,
-427
-],
-"base": -629
-},
-"2|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
-"win": [
-450,
-451
-],
-"base": -530
-},
-"2|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
-"win": [
-502,
-503
-],
-"base": -481
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
-"win": [
-476,
-477
-],
-"base": -545
-}
-}
-},
-"ipsos-2026-09-02": {
-"hash": "e223688ff3f082505dc643d546521efa228ce9a6",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
-"win": [
-231,
-242
-],
-"base": 1020
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
-"win": [
-231,
-242
-],
-"base": 1020
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
-"win": [
-231,
-242
-],
-"base": 1020
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
-"win": [
-231,
-242
-],
-"base": 1020
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
-"win": [
-231,
-242
-],
-"base": 1020
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10250-pres-iv-ipsos-bva-le-parisien-5-septembre.pdf",
-"win": [
-231,
-242
-],
-"base": 1020
-}
-}
-},
-"cluster17-2026-09-01": {
-"hash": "d18594db6d5be54b3fd60c009ff72e67072a24a8",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10251-pres-iv-cluster-17-le-point-5-septembre.pdf",
-"win": [
-351,
-361
-],
-"base": 1150
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10251-pres-iv-cluster-17-le-point-5-septembre.pdf",
-"win": [
-372,
-382
-],
-"base": 1131
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10251-pres-iv-cluster-17-le-point-5-septembre.pdf",
-"win": [
-393,
-404
-],
-"base": 1211
-}
-}
-},
-"elabe-2026-08-28": {
-"hash": "2572f020580c637c99e788466af27d12289d6930",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-"win": [
-302,
-312
-],
-"base": null
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-"win": [
-320,
-330
-],
-"base": null
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-"win": [
-338,
-348
-],
-"base": null
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-"win": [
-360,
-370
-],
-"base": null
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-"win": [
-378,
-388
-],
-"base": null
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-"win": [
-396,
-405
-],
-"base": null
-},
-"2|10": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-"win": [
-444,
-445
-],
-"base": null
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-"win": [
-435,
-436
-],
-"base": null
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-"win": [
-426,
-427
-],
-"base": null
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf",
-"win": [
-417,
-418
-],
-"base": null
-}
-}
-},
-"ifop-2026-08-25": {
-"hash": "9ea3df176a4163b58670e0577bbcd04f18b6d1a3",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-330,
-340
-],
-"base": 930
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-382,
-391
-],
-"base": 920
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-433,
-442
-],
-"base": 909
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-484,
-491
-],
-"base": 925
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-533,
-540
-],
-"base": 898
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-583,
-590
-],
-"base": 889
-},
-"1|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-632,
-641
-],
-"base": 872
-},
-"2|10": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-855,
-856
-],
-"base": 870
-},
-"2|11": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-769,
-770
-],
-"base": 731
-},
-"2|12": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-683,
-684
-],
-"base": 883
-},
-"2|13": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-895,
-896
-],
-"base": 720
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-726,
-727
-],
-"base": 850
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10242-pres-barometre-election-pres-iv-v5-ifop-26-aout.pdf",
-"win": [
-812,
-813
-],
-"base": 860
-}
-}
-},
-"harris-2026-08-19": {
-"hash": "f9996de98f24a29aa97321a75462d1a1acd7364f",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
-"win": [
-829,
-840
-],
-"base": null
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
-"win": [
-829,
-840
-],
-"base": null
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
-"win": [
-1015,
-1024
-],
-"base": null
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
-"win": [
-922,
-931
-],
-"base": null
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
-"win": [
-829,
-840
-],
-"base": null
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
-"win": [
-1404,
-1409
-],
-"base": null
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
-"win": [
-1320,
-1325
-],
-"base": null
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10239-pres-toluna-harris-interactive-rtl-24-aout.pdf",
-"win": [
-1299,
-1302
-],
-"base": null
-}
-}
-},
-"cluster17-2026-07-24": {
-"hash": "b74ddcde9e229c174b64312489d7089d49912827",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
-"win": [
-315,
-325
-],
-"base": 1032
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
-"win": [
-337,
-347
-],
-"base": 1052
-},
-"2|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
-"win": [
-395,
-397
-],
-"base": 939
-},
-"2|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
-"win": [
-371,
-373
-],
-"base": 1001
-},
-"2|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
-"win": [
-360,
-362
-],
-"base": 997
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
-"win": [
-384,
-386
-],
-"base": 968
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/aout/10246-pres-cluster17-le-grand-continent-31-aout.pdf",
-"win": [
-408,
-410
-],
-"base": 771
-}
-}
-},
-"verian-2026-07-10": {
-"hash": "dd02911121a2836273e6ad82cb96d20d8f6f01b7",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10225-pres-iv-1er-tour-verian-lhemicycle-10-juillet.pdf",
-"metodo": "posizioni",
-"base": 818
-}
-}
-},
-"elabe-2026-07-10": {
-"hash": "738d33dba982c8b32fa89484a6b66336ecbe0bec",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-"win": [
-301,
-311
-],
-"base": null
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-"win": [
-318,
-328
-],
-"base": null
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-"win": [
-336,
-345
-],
-"base": null
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-"win": [
-357,
-366
-],
-"base": null
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-"win": [
-374,
-384
-],
-"base": null
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-"win": [
-392,
-402
-],
-"base": null
-},
-"2|10": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-"win": [
-440,
-441
-],
-"base": null
-},
-"2|11": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-"win": [
-449,
-450
-],
-"base": null
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-"win": [
-431,
-432
-],
-"base": null
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-"win": [
-422,
-423
-],
-"base": null
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10226-pres-elabe-11-juillet.pdf",
-"win": [
-414,
-415
-],
-"base": null
-}
-}
-},
-"opinionway-2026-07-09": {
-"hash": "c7f533c73281009d753f85baa347757070da3feb",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10224-pres-presitrack-opinionway-les-echos-9-juillet.pdf",
-"win": [
-411,
-420
-],
-"base": -601,
-"minori": [
-"arthaud"
 ]
 },
 "1|2": {
+"base": 9445,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10262-pres-enquete-electorale-ipsos-bva-le-monde-13-septembre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10224-pres-presitrack-opinionway-les-echos-9-juillet.pdf",
 "win": [
-443,
-451
-],
-"base": -601
+563,
+574
+]
 },
 "1|3": {
+"base": 9445,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10262-pres-enquete-electorale-ipsos-bva-le-monde-13-septembre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10224-pres-presitrack-opinionway-les-echos-9-juillet.pdf",
 "win": [
-476,
-484
-],
-"base": -601
-}
-}
-},
-"ifop-2026-07-08": {
-"hash": "b05391720c077b8219c65ac4905b941b35e68c66",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
-"win": [
-346,
-355
-],
-"base": 625
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
-"win": [
-301,
-310
-],
-"base": 624
-},
-"2|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
-"win": [
-426,
-427
-],
-"base": 581
-},
-"2|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
-"win": [
-464,
-465
-],
-"base": 498
-},
-"2|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10222-pres-ifop-le-figaro-8-juillet.pdf",
-"win": [
-390,
-391
-],
-"base": 589
-}
-}
-},
-"harris-2026-07-08": {
-"hash": "ea7bd493e9bd2c5998422f3a0a9b9e9029146cb7",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
-"win": [
-1101,
-1110
-],
-"base": null
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
-"win": [
-1044,
-1053
-],
-"base": null
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
-"win": [
-977,
-995
-],
-"base": null
+563,
+574
+]
 },
 "1|4": {
+"base": 9445,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10262-pres-enquete-electorale-ipsos-bva-le-monde-13-septembre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
 "win": [
-908,
-929
-],
-"base": null
+563,
+574
+]
 },
 "1|5": {
+"base": 9445,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10262-pres-enquete-electorale-ipsos-bva-le-monde-13-septembre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
 "win": [
-850,
-860
-],
-"base": null
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
-"win": [
-1300,
-1305
-],
-"base": null
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
-"win": [
-1238,
-1243
-],
-"base": null
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10223-pres-iv-toluna-harris-interactive-rtl-8-juillet.pdf",
-"win": [
-1214,
-1217
-],
-"base": null
-}
-}
-},
-"ifop-2026-06-24": {
-"hash": "92ec36b702040ec9c190865d0560753cc32309bc",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
-"win": [
-308,
-318
-],
-"base": 825
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
-"win": [
-348,
-361
-],
-"base": 823
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
-"win": [
-391,
-404
-],
-"base": 817
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
-"win": [
-434,
-447
-],
-"base": 802
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
-"win": [
-477,
-490
-],
-"base": 808
+563,
+574
+]
 },
 "1|6": {
+"base": 9445,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10262-pres-enquete-electorale-ipsos-bva-le-monde-13-septembre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
 "win": [
-521,
-530
-],
-"base": 810
-},
-"1|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
-"win": [
-560,
-571
-],
-"base": 827
-},
-"1|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10211-pres-iv-ifop-le-figaro-25-juin.pdf",
-"win": [
-601,
-615
-],
-"base": 840
+563,
+574
+]
 }
 }
 },
-"opinionway-2026-06-11": {
-"hash": "5f8b38534db7dd1b4f28848206afdb9a8ec7a59a",
+"ipsos-2026-10-22": {
+"hash": "0dff6f1f861b030cb42c0e0439e7c7e0f9597306",
 "res": {
 "1|1": {
+"base": 1057,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10205-pres-iv-opinionway-jdd-13-juin.pdf",
 "win": [
-427,
-441
-],
-"base": -597,
-"rn": 1
+204,
+216
+]
 },
 "1|2": {
+"base": 1057,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10205-pres-iv-opinionway-jdd-13-juin.pdf",
 "win": [
-386,
-404
-],
-"base": -597,
-"rn": 1
+204,
+216
+]
 },
 "1|3": {
+"base": 1057,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10205-pres-iv-opinionway-jdd-13-juin.pdf",
 "win": [
-345,
-363
-],
-"base": -582,
-"rn": 1
-}
-}
-},
-"ipsos-2026-05-28": {
-"hash": "c22ca3bf8531f4e030bec18b840136f6bb5cacea",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
-"win": [
-172,
-184
-],
-"base": 1079
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
-"win": [
-172,
-184
-],
-"base": 1079
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
-"win": [
-172,
-184
-],
-"base": 1079
+204,
+216
+]
 },
 "1|4": {
+"base": 1057,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10338-pres-iv-ipsos-bva-le-parisien-24-octobre.pdf",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
 "win": [
-172,
-184
-],
-"base": 1079
+204,
+216
+]
+}
+}
+},
+"ipsos-2026-12-03": {
+"hash": "4e9fc3a1bb1da792622800b5c3cbb60ea2806add",
+"res": {
+"1|1": {
+"base": 9376,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2444",
+"esito": "verificato",
+"win": [
+879,
+893
+]
+},
+"1|2": {
+"base": 9376,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2444",
+"esito": "verificato",
+"win": [
+879,
+893
+]
+},
+"1|3": {
+"base": 9376,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2444",
+"esito": "verificato",
+"win": [
+879,
+893
+]
+},
+"1|4": {
+"base": 9376,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2444",
+"esito": "verificato",
+"win": [
+879,
+893
+]
 },
 "1|5": {
+"base": 9376,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2444",
 "esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
 "win": [
-172,
-184
-],
-"base": 1079
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
-"win": [
-172,
-184
-],
-"base": 1079
-},
-"1|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
-"win": [
-172,
-184
-],
-"base": 1079
-},
-"1|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10195-pres-ipsos-bva-le-parisien-1er-juin.pdf",
-"win": [
-172,
-184
-],
-"base": 1079
-}
-}
-},
-"ifop-2026-05-28": {
-"hash": "ab5a96c470cf3c64c0dabb745663b208722787d4",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
-"win": [
-309,
-319
-],
-"base": 825
-},
-"1|10": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
-"win": [
-697,
-704
-],
-"base": 808
-},
-"1|11": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
-"win": [
-737,
-744
-],
-"base": 822
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
-"win": [
-351,
-361
-],
-"base": 840
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
-"win": [
-394,
-404
-],
-"base": 824
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
-"win": [
-436,
-446
-],
-"base": 825
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
-"win": [
-477,
-487
-],
-"base": 827
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
-"win": [
-522,
-531
-],
-"base": 827
-},
-"1|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
-"win": [
-566,
-575
-],
-"base": 809
-},
-"1|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
-"win": [
-608,
-618
-],
-"base": 844
-},
-"1|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10193-pres-ifop-le-figaro-29-mai.pdf",
-"win": [
-653,
-662
-],
-"base": 817
-}
-}
-},
-"harris-2026-05-27": {
-"hash": "02012ae70a00cae04c6d8b5fc704f9bfec347b2c",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
-"win": [
-898,
-908
-],
-"base": null
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
-"win": [
-898,
-908
-],
-"base": null
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
-"win": [
-898,
-908
-],
-"base": null
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
-"win": [
-898,
-908
-],
-"base": null
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
-"win": [
-898,
-908
-],
-"base": null
-},
-"2|10": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
-"win": [
-1315,
-1320
-],
-"base": null
-},
-"2|11": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
-"win": [
-1294,
-1297
-],
-"base": null
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
-"win": [
-1580,
-1585
-],
-"base": null
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
-"win": [
-1522,
-1527
-],
-"base": null
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
-"win": [
-1501,
-1504
-],
-"base": null
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10192-pres-toluna-harris-interactive-29-mai.pdf",
-"win": [
-1374,
-1379
-],
-"base": null
-}
-}
-},
-"harris-2026-04-30": {
-"hash": "edaa9af382cc17799df8fb6c2f096250e0aae66d",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10180-pres-toluna-harris-interactive-rtl-4-mai.pdf",
-"win": [
-638,
-647
-],
-"base": null
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10180-pres-toluna-harris-interactive-rtl-4-mai.pdf",
-"win": [
-638,
-647
-],
-"base": null
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10180-pres-toluna-harris-interactive-rtl-4-mai.pdf",
-"win": [
-638,
-647
-],
-"base": null
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mai/10180-pres-toluna-harris-interactive-rtl-4-mai.pdf",
-"win": [
-638,
-647
-],
-"base": null
-}
-}
-},
-"elabe-2026-03-27": {
-"hash": "a58d3afb6f943904f8dd3a65423e091de32d27ca",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-328,
-338
-],
-"base": null
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-341,
-351
-],
-"scambio": [
-"glucksmann",
-"hollande"
-],
-"base": null
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-354,
-363
-],
-"base": null
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-366,
-376
-],
-"base": null
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-379,
-389
-],
-"base": null
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-392,
-402
-],
-"base": null
-},
-"2|10": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-413,
-414
-],
-"base": null
-},
-"2|11": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-421,
-422
-],
-"base": null
-},
-"2|12": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-425,
-426
-],
-"base": null
-},
-"2|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-433,
-434
-],
-"base": null
-},
-"2|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-429,
-430
-],
-"base": null
-},
-"2|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf",
-"win": [
-417,
-418
-],
-"base": null
-}
-}
-},
-"opinionway-2026-03-26": {
-"hash": "722a613ca10dc8d0378c53a4fa4d74adb9c19fb5",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2257",
-"win": [
-301,
-313
-],
-"base": -688
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2257",
-"win": [
-339,
-351
-],
-"base": -688
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2257",
-"win": [
-377,
-389
-],
-"base": -697
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2257",
-"win": [
-415,
-427
-],
-"base": -672
-}
-}
-},
-"harris-2026-03-22": {
-"hash": "391acd04d9c0cf8eee82aab830f8b9209f478c3a",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10165-pres-toluna-harris-interactive-22-mars.pdf",
-"win": [
-416,
-425
-],
-"base": null
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10165-pres-toluna-harris-interactive-22-mars.pdf",
-"win": [
-416,
-425
-],
-"base": null
-}
-}
-},
-"ifop-2026-02-27": {
-"hash": "60bca438212f93f585acdfbf64e2f25c0d4c39b5",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
-"win": [
-317,
-337
-],
-"base": 784
-},
-"1|10": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
-"win": [
-822,
-840
-],
-"base": 793
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
-"win": [
-374,
-394
-],
-"base": 793
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
-"win": [
-431,
-451
-],
-"base": 795
-},
-"1|4": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
-"win": [
-488,
-508
-],
-"base": 780
-},
-"1|5": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
-"win": [
-545,
-565
-],
-"base": 770
-},
-"1|6": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
-"win": [
-602,
-622
-],
-"base": 771
-},
-"1|7": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
-"win": [
-660,
-676
-],
-"base": 797
-},
-"1|8": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
-"win": [
-714,
-730
-],
-"base": 758
-},
-"1|9": {
-"esito": "verificato",
-"doc": "https://www.commission-des-sondages.fr/files/notices/2026/mars/10118-pres-ifop-le-figaro-4-mars.pdf",
-"win": [
-767,
-785
-],
-"base": 806
-}
-}
-},
-"odoxa-2026-12-03": {
-"hash": "f643fc6e8c9f2a6da846dc721ca642138aadfaea",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
-"win": [
-264,
-284
-],
-"base": 929
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
-"win": [
-399,
-411
-],
-"base": 881
-},
-"1|3": {
-"esito": "verificato",
-"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
-"win": [
-465,
-477
-],
-"base": 889
-},
-"2|4": {
-"esito": "verificato",
-"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
-"win": [
-102,
-102
-],
-"base": 770
-},
-"2|6": {
-"esito": "verificato",
-"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
-"win": [
-102,
-102
-],
-"base": 841
-},
-"2|7": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
-"https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
-"https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
-],
-"base": 868
-},
-"2|5": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
-"https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
-"https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
-],
-"base": 774
-}
-}
-},
-"odoxa-2026-10-07": {
-"hash": "038f7117aa2cb125fad2155c5b33b18923421edd",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
-"win": [
-275,
-294
-],
-"base": 7599
-},
-"1|2": {
-"esito": "verificato",
-"doc": "https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
-"win": [
-557,
-575
-],
-"base": 7374
-},
-"2|3": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2325",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2316",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2335",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
-"https://www.odoxa.fr/wp-content/uploads/2026/10/Syntheses-IV-14-octobre-2026.pdf",
-"https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
-"https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
-],
-"base": 6634
-},
-"2|4": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
-"docs": [
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2325",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2316",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2335",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
-"https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
-"https://www.odoxa.fr/wp-content/uploads/2026/10/Syntheses-IV-14-octobre-2026.pdf",
-"https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
-"https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
-],
-"base": 7374
-}
-}
-},
-"odoxa-2026-05-21": {
-"hash": "ce3e375c0a3a370efe468fb1bfcd7018e59ec7be",
-"res": {
-"1|1": {
-"esito": "verificato",
-"doc": "https://www.odoxa.fr/wp-content/uploads/2026/05/Barometre-Politique-Odoxa-_-Mai-2026.pdf",
-"win": [
-647,
-665
-],
-"base": 681
-},
-"2|2": {
-"esito": "verificato",
-"doc": "https://www.odoxa.fr/wp-content/uploads/2026/05/Barometre-Politique-Odoxa-_-Mai-2026.pdf",
-"win": [
-88,
-88
-],
-"base": 630
+879,
+893
+]
 }
 }
 },
@@ -4226,32 +3127,1131 @@
 "hash": "52f8bf5c39831c6d6df06cb69b821abb55e7000a",
 "res": {
 "1|1": {
-"esito": "verificato",
+"base": 853,
 "doc": "https://www.odoxa.fr/wp-content/uploads/2026/03/Barometre-Politique-Odoxa-Mars-2026.pdf",
+"esito": "verificato",
 "win": [
 787,
 805
-],
-"base": 853
+]
 },
 "1|2": {
-"esito": "verificato",
+"base": 847,
 "doc": "https://www.odoxa.fr/wp-content/uploads/2026/03/Barometre-Politique-Odoxa-Mars-2026.pdf",
+"esito": "verificato",
 "win": [
 860,
 878
-],
-"base": 847
+]
 },
 "2|3": {
-"esito": "da controllare",
-"motivo": "punteggi non trovati nei documenti",
+"base": 812,
 "docs": [
 "https://www.commission-des-sondages.fr/medias/fichiers/add/2167",
 "https://www.odoxa.fr/wp-content/uploads/2026/03/Barometre-Politique-Odoxa-Mars-2026.pdf",
 "https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/"
 ],
-"base": 812
+"esito": "da controllare",
+"motivo": "punteggi non trovati nei documenti"
+}
+}
+},
+"odoxa-2026-05-21": {
+"hash": "ce3e375c0a3a370efe468fb1bfcd7018e59ec7be",
+"res": {
+"1|1": {
+"base": 681,
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/05/Barometre-Politique-Odoxa-_-Mai-2026.pdf",
+"esito": "verificato",
+"win": [
+647,
+665
+]
+},
+"2|2": {
+"base": 630,
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/05/Barometre-Politique-Odoxa-_-Mai-2026.pdf",
+"esito": "verificato",
+"win": [
+88,
+88
+]
+}
+}
+},
+"odoxa-2026-10-07": {
+"hash": "038f7117aa2cb125fad2155c5b33b18923421edd",
+"res": {
+"1|1": {
+"base": 7599,
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
+"esito": "verificato",
+"win": [
+275,
+294
+]
+},
+"1|2": {
+"base": 7374,
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
+"esito": "verificato",
+"win": [
+557,
+575
+]
+},
+"2|3": {
+"base": 6634,
+"docs": [
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2325",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2316",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2335",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
+"https://www.odoxa.fr/wp-content/uploads/2026/10/Syntheses-IV-14-octobre-2026.pdf",
+"https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
+"https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
+],
+"esito": "da controllare",
+"motivo": "punteggi non trovati nei documenti"
+},
+"2|4": {
+"base": 7374,
+"docs": [
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2325",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2316",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2335",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2348",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2359",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2364",
+"https://www.odoxa.fr/wp-content/uploads/2026/10/Syntheses-IV-14-octobre-2026.pdf",
+"https://www.odoxa.fr/wp-content/uploads/2026/10/Odoxa-Backbone-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-IV-a-lelection-presidentielle-de-2027.pdf",
+"https://www.odoxa.fr/sondage/melenchon-est-passe-devant-philippe-au-premier-tour-marine-le-pen-est-plus-que-jamais-la-grande-favorite-pour-2027-a-la-fois-au-premier-et-au-second-tour/"
+],
+"esito": "da controllare",
+"motivo": "punteggi non trovati nei documenti"
+}
+}
+},
+"odoxa-2026-12-03": {
+"hash": "f643fc6e8c9f2a6da846dc721ca642138aadfaea",
+"res": {
+"1|1": {
+"base": 929,
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"esito": "verificato",
+"win": [
+264,
+284
+]
+},
+"1|2": {
+"base": 881,
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"esito": "verificato",
+"win": [
+399,
+411
+]
+},
+"1|3": {
+"base": 889,
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"esito": "verificato",
+"win": [
+465,
+477
+]
+},
+"2|4": {
+"base": 770,
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"esito": "verificato",
+"win": [
+102,
+102
+]
+},
+"2|5": {
+"base": 774,
+"docs": [
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+"https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+],
+"esito": "da controllare",
+"motivo": "punteggi non trovati nei documenti"
+},
+"2|6": {
+"base": 841,
+"doc": "https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"esito": "verificato",
+"win": [
+102,
+102
+]
+},
+"2|7": {
+"base": 868,
+"docs": [
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2447",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2438",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2452",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2461",
+"https://www.odoxa.fr/wp-content/uploads/2026/12/Odoxa-pour-la-Presse-Regionale-Public-Senat-et-le-Nouvel-Obs-Intentions-de-vote-a-lelection-presidentielle-de-2027.pdf",
+"https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/"
+],
+"esito": "da controllare",
+"motivo": "punteggi non trovati nei documenti"
+}
+}
+},
+"opinionway-2026-03-26": {
+"hash": "722a613ca10dc8d0378c53a4fa4d74adb9c19fb5",
+"res": {
+"1|1": {
+"base": -688,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2257",
+"esito": "verificato",
+"win": [
+301,
+313
+]
+},
+"1|2": {
+"base": -688,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2257",
+"esito": "verificato",
+"win": [
+339,
+351
+]
+},
+"1|3": {
+"base": -697,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2257",
+"esito": "verificato",
+"win": [
+377,
+389
+]
+},
+"1|4": {
+"base": -672,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2257",
+"esito": "verificato",
+"win": [
+415,
+427
+]
+}
+}
+},
+"opinionway-2026-06-11": {
+"hash": "5f8b38534db7dd1b4f28848206afdb9a8ec7a59a",
+"res": {
+"1|1": {
+"base": -597,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10205-pres-iv-opinionway-jdd-13-juin.pdf",
+"esito": "verificato",
+"rn": 1,
+"win": [
+427,
+441
+]
+},
+"1|2": {
+"base": -597,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10205-pres-iv-opinionway-jdd-13-juin.pdf",
+"esito": "verificato",
+"rn": 1,
+"win": [
+386,
+404
+]
+},
+"1|3": {
+"base": -582,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juin/10205-pres-iv-opinionway-jdd-13-juin.pdf",
+"esito": "verificato",
+"rn": 1,
+"win": [
+345,
+363
+]
+}
+}
+},
+"opinionway-2026-07-09": {
+"hash": "c7f533c73281009d753f85baa347757070da3feb",
+"res": {
+"1|1": {
+"base": -601,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10224-pres-presitrack-opinionway-les-echos-9-juillet.pdf",
+"esito": "verificato",
+"minori": [
+"arthaud"
+],
+"win": [
+411,
+420
+]
+},
+"1|2": {
+"base": -601,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10224-pres-presitrack-opinionway-les-echos-9-juillet.pdf",
+"esito": "verificato",
+"win": [
+443,
+451
+]
+},
+"1|3": {
+"base": -601,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10224-pres-presitrack-opinionway-les-echos-9-juillet.pdf",
+"esito": "verificato",
+"win": [
+476,
+484
+]
+}
+}
+},
+"opinionway-2026-09-03": {
+"hash": "62f895d6548fb468d69255996c95f0545009602a",
+"res": {
+"1|1": {
+"base": -608,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
+"esito": "verificato",
+"win": [
+352,
+360
+]
+},
+"1|2": {
+"base": -622,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
+"esito": "verificato",
+"win": [
+385,
+393
+]
+},
+"1|3": {
+"base": -629,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
+"esito": "verificato",
+"win": [
+418,
+427
+]
+},
+"2|4": {
+"base": -530,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
+"esito": "verificato",
+"win": [
+450,
+451
+]
+},
+"2|5": {
+"base": -481,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
+"esito": "verificato",
+"win": [
+502,
+503
+]
+},
+"2|6": {
+"base": -545,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10252-pres-iv-opinionway-jdd-7-septembre.pdf",
+"esito": "verificato",
+"win": [
+476,
+477
+]
+}
+}
+},
+"opinionway-2026-09-04": {
+"hash": "2a8e51e79d675c8b03c0733ed665b80cc1b1275d",
+"res": {
+"1|1": {
+"base": -655,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10264-pres-opinionway-facebook-15-septembre.pdf",
+"esito": "verificato",
+"win": [
+358,
+378
+]
+}
+}
+},
+"opinionway-2026-09-09": {
+"hash": "425b86684d6512962e6ab91ac2320b24755aafc7",
+"res": {
+"1|1": {
+"docs": [
+"https://www.commission-des-sondages.fr/files/notices/2026/septembre/10259-pres-presitrack-v2-opinionway-les-echos-10-septembre.pdf",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2273",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2270",
+"https://www.commission-des-sondages.fr/medias/fichiers/add/2277"
+],
+"esito": "da controllare",
+"motivo": "nessuna tabella dei documenti riporta 11 punteggi su 11 (al massimo 10)"
+},
+"1|2": {
+"base": -618,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10259-pres-presitrack-v2-opinionway-les-echos-10-septembre.pdf",
+"esito": "verificato",
+"win": [
+407,
+416
+]
+},
+"1|3": {
+"base": -618,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10259-pres-presitrack-v2-opinionway-les-echos-10-septembre.pdf",
+"esito": "verificato",
+"win": [
+438,
+447
+]
+}
+}
+},
+"opinionway-2026-09-10": {
+"hash": "cd0b341d4cb64b22a1b01f887598be60b78671a4",
+"res": {
+"1|1": {
+"base": -631,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
+"esito": "verificato",
+"win": [
+339,
+351
+]
+},
+"1|2": {
+"base": -631,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
+"esito": "verificato",
+"win": [
+372,
+384
+]
+},
+"1|3": {
+"base": -639,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
+"esito": "verificato",
+"minori": [
+"arthaud",
+"bouamrane"
+],
+"win": [
+405,
+417
+]
+},
+"2|4": {
+"base": -495,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
+"esito": "verificato",
+"win": [
+440,
+442
+]
+},
+"2|5": {
+"base": -553,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10260-pres-iv-opinionway-cnews-11-septembre.pdf",
+"esito": "verificato",
+"win": [
+468,
+470
+]
+}
+}
+},
+"opinionway-2026-10-14": {
+"hash": "8101886f8574e0ff98893c7f067e235da4aef8ef",
+"res": {
+"1|1": {
+"base": -661,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2378",
+"esito": "verificato",
+"minori": [
+"arthaud"
+],
+"win": [
+376,
+386
+]
+},
+"1|2": {
+"base": -646,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2378",
+"esito": "verificato",
+"win": [
+407,
+416
+]
+},
+"1|3": {
+"base": -654,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2378",
+"esito": "verificato",
+"win": [
+438,
+447
+]
+},
+"1|4": {
+"base": -669,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
+"esito": "verificato",
+"minori": [
+"bouamrane"
+],
+"win": [
+335,
+347
+]
+},
+"2|5": {
+"base": -585,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
+"esito": "verificato",
+"win": [
+426,
+428
+]
+},
+"2|6": {
+"base": -517,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
+"esito": "verificato",
+"win": [
+370,
+372
+]
+},
+"2|7": {
+"base": -570,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10319-pres-iv-opinionway-cnews-15-octobre.pdf",
+"esito": "verificato",
+"win": [
+398,
+400
+]
+}
+}
+},
+"opinionway-2026-10-22": {
+"hash": "7c86698ebde4fb7776bc00964f684b5eea766d7f",
+"res": {
+"1|1": {
+"base": 680,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
+"esito": "verificato",
+"minori": [
+"arthaud",
+"bouamrane"
+],
+"win": [
+340,
+352
+]
+},
+"2|2": {
+"base": 603,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
+"esito": "verificato",
+"win": [
+437,
+439
+]
+},
+"2|3": {
+"base": 518,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
+"esito": "verificato",
+"win": [
+377,
+379
+]
+},
+"2|4": {
+"base": 574,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10333-pres-iv-opinionway-cnews-22-octobre.pdf",
+"esito": "verificato",
+"win": [
+407,
+409
+]
+}
+}
+},
+"opinionway-2026-11-10": {
+"hash": "0b1f7ae7d6b6461411510d60addbcb2c5549e06d",
+"res": {
+"1|1": {
+"base": 680,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10372-pres-presitrack-opinionway-13-novembre.pdf",
+"esito": "verificato",
+"win": [
+370,
+381
+]
+},
+"1|2": {
+"base": 650,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10372-pres-presitrack-opinionway-13-novembre.pdf",
+"esito": "verificato",
+"win": [
+435,
+445
+]
+},
+"1|3": {
+"base": 657,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10372-pres-presitrack-opinionway-13-novembre.pdf",
+"esito": "verificato",
+"win": [
+402,
+412
+]
+}
+}
+},
+"opinionway-2026-11-12": {
+"hash": "26294b4a67f061871e2c85ecbd958ba425ad454a",
+"res": {
+"1|1": {
+"base": 611,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+"esito": "verificato",
+"minori": [
+"bouamrane"
+],
+"win": [
+355,
+368
+]
+},
+"1|2": {
+"base": 600,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+"esito": "verificato",
+"win": [
+391,
+403
+]
+},
+"2|3": {
+"base": 512,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+"esito": "verificato",
+"win": [
+488,
+490
+]
+},
+"2|4": {
+"base": 471,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+"esito": "verificato",
+"win": [
+458,
+460
+]
+},
+"2|5": {
+"base": 504,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10371-pres-iv-opinionway-cnews-12-novembre.pdf",
+"esito": "verificato",
+"win": [
+428,
+430
+]
+}
+}
+},
+"opinionway-2026-11-26": {
+"hash": "e89d4c78455ee780905676dfa25650387f2ee145",
+"res": {
+"1|1": {
+"base": 596,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2424",
+"esito": "verificato",
+"minori": [
+"bouamrane"
+],
+"win": [
+352,
+366
+]
+},
+"1|6": {
+"base": 578,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10406-pres-barometre-de-l-election-vague-1-opinionway-2-decembre.pdf",
+"esito": "verificato",
+"win": [
+281,
+294
+]
+},
+"2|2": {
+"base": 513,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2424",
+"esito": "verificato",
+"win": [
+451,
+453
+]
+},
+"2|3": {
+"base": 451,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2424",
+"esito": "verificato",
+"win": [
+481,
+483
+]
+},
+"2|4": {
+"base": 460,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2424",
+"esito": "verificato",
+"win": [
+421,
+423
+]
+},
+"2|5": {
+"base": 482,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2424",
+"esito": "verificato",
+"win": [
+391,
+393
+]
+}
+}
+},
+"opinionway-2026-12-09": {
+"hash": "705eac1006354391b91b8d48fa1a66dc6be06067",
+"res": {
+"1|1": {
+"base": 614,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
+"esito": "verificato",
+"minori": [
+"riner"
+],
+"win": [
+367,
+380
+]
+},
+"1|2": {
+"base": 598,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
+"esito": "verificato",
+"minori": [
+"riner"
+],
+"win": [
+401,
+413
+]
+},
+"1|3": {
+"base": 614,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10424-pres-presitrack-vague-5-opinionway-10-decembre.pdf",
+"esito": "verificato",
+"minori": [
+"riner"
+],
+"win": [
+434,
+444
+]
+}
+}
+},
+"opinionway-2026-12-15": {
+"hash": "0a4371ea122cd60b5f2bc92d1015cc15b2ff0ba5",
+"res": {
+"1|1": {
+"base": 703,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
+"esito": "verificato",
+"minori": [
+"arthaud"
+],
+"win": [
+340,
+352
+]
+},
+"2|2": {
+"base": 587,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
+"esito": "verificato",
+"win": [
+409,
+411
+]
+},
+"2|3": {
+"base": 517,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
+"esito": "verificato",
+"win": [
+439,
+441
+]
+},
+"2|4": {
+"base": 520,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf",
+"esito": "verificato",
+"win": [
+379,
+381
+]
+}
+}
+},
+"verian-2026-07-10": {
+"hash": "dd02911121a2836273e6ad82cb96d20d8f6f01b7",
+"res": {
+"1|1": {
+"base": 818,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/juillet/10225-pres-iv-1er-tour-verian-lhemicycle-10-juillet.pdf",
+"esito": "verificato",
+"metodo": "posizioni"
+}
+}
+},
+"yougov-2026-09-21": {
+"hash": "340727e6321c0145f5a2584345ded22ab3267f74",
+"res": {
+"1|1": {
+"base": 646,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+492,
+502
+]
+},
+"1|2": {
+"base": 653,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+524,
+534
+]
+},
+"1|3": {
+"base": 641,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+553,
+562
+]
+},
+"1|4": {
+"base": 636,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+583,
+591
+]
+},
+"1|5": {
+"base": 658,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+613,
+623
+]
+},
+"1|6": {
+"base": 669,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+641,
+653
+]
+},
+"2|10": {
+"base": 572,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+746,
+747
+]
+},
+"2|11": {
+"base": 583,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+710,
+711
+]
+},
+"2|12": {
+"base": 480,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+782,
+783
+]
+},
+"2|7": {
+"base": 480,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+782,
+783
+]
+},
+"2|8": {
+"base": 583,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+710,
+711
+]
+},
+"2|9": {
+"base": 572,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/septembre/10270-pres-iv-yougov-huffpost-23-septembre.pdf",
+"esito": "verificato",
+"win": [
+746,
+747
+]
+}
+}
+},
+"yougov-2026-10-15": {
+"hash": "7895032a0f48c73c0087a3693f1c6a0acb2a5de0",
+"res": {
+"1|1": {
+"base": 689,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+471,
+481
+]
+},
+"1|2": {
+"base": 680,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+503,
+512
+]
+},
+"1|3": {
+"base": 683,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+533,
+542
+]
+},
+"1|4": {
+"base": 666,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+563,
+572
+]
+},
+"1|5": {
+"base": 696,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+592,
+604
+]
+},
+"2|10": {
+"base": 616,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+661,
+662
+]
+},
+"2|11": {
+"base": 473,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+733,
+734
+]
+},
+"2|6": {
+"base": 473,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+733,
+734
+]
+},
+"2|7": {
+"base": 616,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+661,
+662
+]
+},
+"2|8": {
+"base": 552,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+697,
+698
+]
+},
+"2|9": {
+"base": 552,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/octobre/10323-pres-iv-yougov-le-huffpost-18-octobre.pdf",
+"esito": "verificato",
+"win": [
+697,
+698
+]
+}
+}
+},
+"yougov-2026-11-17": {
+"hash": "2bdd84bfde4b0a7373a07fa3c68fd5d1393bda63",
+"res": {
+"1|1": {
+"base": 656,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+"esito": "verificato",
+"win": [
+467,
+478
+]
+},
+"1|2": {
+"base": 652,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+"esito": "verificato",
+"win": [
+529,
+539
+]
+},
+"1|3": {
+"base": 608,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+"esito": "verificato",
+"win": [
+559,
+566
+]
+},
+"1|4": {
+"base": 653,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+"esito": "verificato",
+"win": [
+499,
+509
+]
+},
+"1|5": {
+"base": 661,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+"esito": "verificato",
+"win": [
+588,
+599
+]
+},
+"2|10": {
+"base": 470,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+"esito": "verificato",
+"win": [
+727,
+728
+]
+},
+"2|6": {
+"base": 561,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+"esito": "verificato",
+"win": [
+692,
+693
+]
+},
+"2|7": {
+"base": 581,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+"esito": "verificato",
+"win": [
+655,
+656
+]
+},
+"2|8": {
+"base": 561,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+"esito": "verificato",
+"win": [
+692,
+693
+]
+},
+"2|9": {
+"base": 581,
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/novembre/10382-pres-iv-yougov-le-huffpost-19-novembre.pdf",
+"esito": "verificato",
+"win": [
+655,
+656
+]
 }
 }
 },
@@ -4259,112 +4259,112 @@
 "hash": "14ba1ceb5ac2b07fa0741b5a5f23c2e5ccb52f90",
 "res": {
 "1|1": {
-"esito": "verificato",
+"base": 712,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 505,
 517
-],
-"base": 712
+]
 },
 "1|2": {
-"esito": "verificato",
+"base": 698,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 537,
 547
-],
-"base": 698
+]
 },
 "1|3": {
-"esito": "verificato",
+"base": 700,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 568,
 578
-],
-"base": 700
+]
 },
 "1|4": {
-"esito": "verificato",
+"base": 684,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 599,
 607
-],
-"base": 684
+]
 },
 "1|5": {
-"esito": "verificato",
+"base": 670,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 631,
 639
-],
-"base": 670
+]
 },
 "1|6": {
-"esito": "verificato",
+"base": 703,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 662,
 673
-],
-"base": 703
+]
 },
 "2|10": {
-"esito": "verificato",
+"base": 583,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 767,
 768
-],
-"base": 583
+]
 },
 "2|11": {
-"esito": "verificato",
+"base": 561,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 804,
 805
-],
-"base": 561
+]
 },
 "2|12": {
-"esito": "verificato",
+"base": 561,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 804,
 805
-],
-"base": 561
+]
 },
 "2|7": {
-"esito": "verificato",
+"base": 647,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 730,
 731
-],
-"base": 647
+]
 },
 "2|8": {
-"esito": "verificato",
+"base": 647,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 730,
 731
-],
-"base": 647
+]
 },
 "2|9": {
-"esito": "verificato",
+"base": 583,
 "doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"esito": "verificato",
 "win": [
 767,
 768
-],
-"base": 583
+]
 }
 }
 }

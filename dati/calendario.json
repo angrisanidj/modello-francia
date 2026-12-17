@@ -1,0 +1,45 @@
+{
+ "primo": "2027-04-18",
+ "secondo": "2027-05-02",
+ "ufficiale": false,
+ "nota": "Il calendario riportato di seguito si basa sulle date stabilite a luglio. Il governo sta valutando la possibilità di anticipare le elezioni di una settimana, all’11 e al 25 aprile. In questo caso cambierebbero anche le altre scadenze. I partiti, consultati il 15 dicembre, hanno espresso posizioni divergenti.",
+ "nota_fonte": "https://www.franceinfo.fr/elections/vers-de-nouvelles-dates-pour-la-presidentielle-on-vous-explique-pourquoi-les-partis-recus-ce-mardi-par-laurent-nunez-sont-divises-sur-le-calendrier_8328471.html",
+ "tappe": [
+  {
+   "data": "2027-02-07",
+   "quando": "Entro il 7 febbraio",
+   "titolo": "Il decreto di convocazione degli elettori",
+   "testo": "Il decreto rende ufficiali le date delle elezioni. Da quel momento gli amministratori e i rappresentanti eletti autorizzati a sostenere una candidatura ricevono il modulo necessario e possono trasmettere la propria firma al Consiglio costituzionale.",
+   "fonte": "https://blog.landot-avocats.net/2026/11/30/parrainages-2027-la-chasse-aux-500-signatures-est-ouverte-ou-presque-2/"
+  },
+  {
+   "data": "2027-03-04",
+   "quando": "4 marzo (data prevista)",
+   "titolo": "L’udienza in Cassazione di Marine Le Pen",
+   "testo": "La Corte esamina il ricorso presentato contro la condanna relativa all’utilizzo dei fondi del Parlamento europeo.",
+   "fonte": "https://www.leclubdesjuristes.com/en-bref/presidentielle-2027-la-cour-de-cassation-rejette-les-onze-qpc-de-marine-le-pen-19121/"
+  },
+  {
+   "data": "2027-03-12",
+   "quando": "12 marzo",
+   "titolo": "Scadenza per la raccolta delle 500 firme",
+   "testo": "Per presentarsi alle elezioni presidenziali occorre ottenere il sostegno di almeno 500 rappresentanti eletti, tra cui sindaci e parlamentari. Le firme devono pervenire entro le ore 18.",
+   "fonte": "https://blog.landot-avocats.net/2026/11/30/parrainages-2027-la-chasse-aux-500-signatures-est-ouverte-ou-presque-2/"
+  },
+  {
+   "data": "2027-03-26",
+   "quando": "Entro il 26 marzo",
+   "titolo": "La pubblicazione della lista ufficiale dei candidati",
+   "testo": "Spetta al Consiglio costituzionale stabilire l’elenco dei candidati ammessi alle elezioni e pronunciarsi anche sull’ammissibilità della candidatura di Marine Le Pen.",
+   "fonte": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-calendrier-judiciaire-de-marine-le-pen-laisse-au-conseil-constitutionnel-le-soin-de-trancher-la-question-de-son-ineligibilite"
+  },
+  {
+   "data": "2027-04-05",
+   "circa": true,
+   "quando": "Inizio aprile",
+   "titolo": "La decisione della Cassazione",
+   "testo": "La pronuncia è attesa circa un mese dopo l’udienza, quando la lista ufficiale dei candidati dovrebbe essere già stata pubblicata.",
+   "fonte": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-calendrier-judiciaire-de-marine-le-pen-laisse-au-conseil-constitutionnel-le-soin-de-trancher-la-question-de-son-ineligibilite"
+  }
+ ]
+}

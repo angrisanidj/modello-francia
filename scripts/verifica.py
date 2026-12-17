@@ -18,11 +18,11 @@ def primo(a):
     return [r+[y.get(r[4],r[6])] for r in x]
 def righe_primo(a):
     """righe di un sondaggio di primo turno, dai soli sondaggi finiti prima che cominciasse"""
-    P,sid=a;p=next(p for p in P if p['id']==sid);prima=[q for q in P if q['al']<p['dal']];da=M.comparsa(prima);scen=[c for c in SCEN if da.get(c,1e9)<p['dal'].toordinal()]
+    P,sid=a;p=next(p for p in P if p['id']==sid);prima=[q for q in P if q['al']<p['dal']];da=M.comparsa(prima);scen,fu=M.misurabile(SCEN,M.rn_misurato(prima,p['dal']));scen=[c for c in scen if da.get(c,1e9)<p['dal'].toordinal()]
     tr=M.Trasferimenti(prima);vivi=M.comparsa([q for q in prima if (p['dal']-q['al']).days<60]);scen=[c for c in scen if c in vivi]
-    try:O,cur=M.modello(prima,scen,tr)
+    try:O,cur=M.modello(prima,scen,tr,fu)
     except SystemExit:return []
-    o=M.osservazioni([p],scen,tr,{c:(lambda t,k=k:max(0.,float(k.media(t)[0][0]))) for c,k in cur.items()},{c:0 for c in scen})
+    o=M.osservazioni([p],scen,tr,{c:(lambda t,k=k:max(0.,float(k.media(t)[0][0]))) for c,k in cur.items()},{c:0 for c in scen},fu)
     if not o or len(O)<8:return []
     o=o[0];out=[]
     for c in scen:

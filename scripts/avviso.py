@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Prepara l'avviso con i casi aperti e il testo da incollare in Claude."""
-import collections as C,datetime as dt,json,sys
+import collections as C,csv,datetime as dt,json,re,sys
 from pathlib import Path
 Q=Path(__file__).resolve().parent.parent
 for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')
@@ -44,7 +44,19 @@ def crea(casi):
 ```text
 {ISTR}{dati}```
 '''
+def solo_wikipedia(oggi=None):
+    """sondaggi recenti che Wikipedia ha da almeno quattro giorni e Sondax no: se si accumulano, la nostra fonte si e' fermata"""
+    oggi=oggi or dt.date.today();f=Q/'dati/wikipedia.csv';noi=C.defaultdict(list);out={}
+    if not f.exists():return []
+    for r in csv.DictReader((Q/'dati/sondaggi.csv').open(encoding='utf-8')):noi[re.sub('[^a-z0-9]','',r['sondage_id'][:-11])].append(dt.date.fromisoformat(r['terrain_fin']))
+    for r in csv.DictReader(f.open(encoding='utf-8')):
+        if r['tipo']!='ipotesi assente dai nostri dati':continue
+        i,d=r['sondage_id'][:-11],dt.date.fromisoformat(r['sondage_id'][-10:])
+        if 4<=(oggi-d).days<=30 and not any(abs((x-d).days)<=3 for x in noi[re.sub('[^a-z0-9]','',i)]):out[i,d]=re.sub(r'.*(rilevazione .*)',r'\1',r['nostro'])+' | '+r['fonte_wikipedia']
+    return [(f'{i}-{d}',x) for (i,d),x in sorted(out.items())]
+def mancanti(W):return '' if not W else '\n### Sondaggi che Sondax non ha ancora\nSono su Wikipedia, e la rilevazione è finita da almeno quattro giorni. Il modello non li usa. Se aumentano, Sondax si è fermato: in quel caso scrivi a Claude nel progetto.\n'+''.join(f'- **{i}**: {x}\n' for i,x in W)
 if __name__=='__main__':
-    casi=json.loads((Q/'dati/casi.json').read_text(encoding='utf-8'));f=Q/'avvisi/avviso.md'
+    casi=json.loads((Q/'dati/casi.json').read_text(encoding='utf-8'));f=Q/'avvisi/avviso.md';W=solo_wikipedia()
+    if not casi and W:f.parent.mkdir(exist_ok=True);f.write_text('Nessun caso da risolvere, ma mancano dei sondaggi.\n'+mancanti(W),encoding='utf-8',newline='\n');print(len(W),'sondaggi solo su Wikipedia');sys.exit()
     if not casi:f.unlink(missing_ok=True);print('nessun caso');sys.exit()
-    f.parent.mkdir(exist_ok=True);f.write_text(crea(casi),encoding='utf-8',newline='\n');print(f'{len(casi)} casi, {f.stat().st_size} byte')
+    f.parent.mkdir(exist_ok=True);f.write_text(crea(casi)+mancanti(W),encoding='utf-8',newline='\n');print(f'{len(casi)} casi, {f.stat().st_size} byte')

@@ -8,7 +8,7 @@ Tre avvisi, sempre confrontando oggi con circa 30 giorni fa (cio' che si sapeva 
   ribaltone   in un ballottaggio i sondaggi dell'ultimo mese danno avanti l'altro candidato
 Un avviso non cambia i numeri: dice dove guardare. Prolungare la tendenza in automatico non migliora le previsioni passate."""
 import collections as C,csv,datetime as dt
-import numpy as np
+import numpy as np,media as M,simula as SI
 RECUPERO,DISTANZA,MINIMO=3.,10.,8.
 PRECEDENTI="""Precedenti (distanza dalla soglia del ballottaggio, stessa regola applicata alle presidenziali 2002-2022):
 - segnali utili, cioè candidati poi qualificati o arrivati entro 3 punti: Le Pen 2002 (solo negli ultimi 15 giorni), Macron 2017 (da 95 giorni prima), Mélenchon 2017 e 2022, Fillon 2017 alla vigilia;
@@ -26,12 +26,12 @@ def rincorse(ora,prima):
 
 def fa_un_mese(evo,rif,oggi):
     """righe dell'archivio piu' vicine a 30 giorni fa, tra 23 e 37"""
-    d=[x for x in {r[2] for r in evo if r[0]==rif and r[1]=='le-pen'} if 23<=(oggi-dt.date.fromisoformat(x)).days<=37]
+    d=[x for x in {r[2] for r in evo if r[0]==rif and r[1]==M.CANDIDATO_RN} if 23<=(oggi-dt.date.fromisoformat(x)).days<=37]
     if not d:return None,[]
-    g=min(d,key=lambda x:abs((oggi-dt.date.fromisoformat(x)).days-30));return g,[r for r in evo if r[0]==rif and r[1]=='le-pen' and r[2]==g]
+    g=min(d,key=lambda x:abs((oggi-dt.date.fromisoformat(x)).days-30));return g,[r for r in evo if r[0]==rif and r[1]==M.CANDIDATO_RN and r[2]==g]
 def svolte(oggi,F1,evo,ball,rif,nome,it,giorno):
     """[dict(tipo, chi, titolo, testo)]"""
-    out=[];g,v=fa_un_mese(evo,rif,oggi);qui=[r for r in F1 if r[0]==rif and r[1]=='le-pen']
+    out=[];g,v=fa_un_mese(evo,rif,oggi);qui=[r for r in F1 if r[0]==rif and r[1]==M.CANDIDATO_RN]
     if v:
         quando=giorno(dt.date.fromisoformat(g));ora={r[4]:float(r[5]) for r in qui};prima={r[4]:float(r[5]) for r in v}
         for c,a,b in rincorse(ora,prima):
@@ -50,17 +50,17 @@ def svolte(oggi,F1,evo,ball,rif,nome,it,giorno):
 def prompt(oggi,giorni,F1,F2,evo,ver,ball,avvisi,cons,tar,test,rif,scenario,nome,it,giorno,sondaggi):
     """testo completo da incollare in Claude, con i dati del giorno"""
     tab=lambda testa,righe:'\n'.join([' | '.join(testa),' | '.join('---' for _ in testa),*(' | '.join(map(str,r)) for r in righe)])
-    qui=[r for r in F1 if r[0]==rif and r[1]=='le-pen' and float(r[5])>=2];ids=[r[4] for r in qui][:7]
-    date=sorted({r[2] for r in evo if r[0]==rif and r[1]=='le-pen' and dt.date.fromisoformat(r[2])<=oggi});date=date[-28:] if len(date)<=10 else [d for i,d in enumerate(date[::-1]) if i%max(1,len(date)//10)==0][:10][::-1]
-    st={(r[2],r[4]):r for r in evo if r[0]==rif and r[1]=='le-pen'};S=C.defaultdict(list)
+    qui=[r for r in F1 if r[0]==rif and r[1]==M.CANDIDATO_RN and float(r[5])>=2];ids=[r[4] for r in qui][:7]
+    date=sorted({r[2] for r in evo if r[0]==rif and r[1]==M.CANDIDATO_RN and dt.date.fromisoformat(r[2])<=oggi});date=date[-28:] if len(date)<=10 else [d for i,d in enumerate(date[::-1]) if i%max(1,len(date)//10)==0][:10][::-1]
+    st={(r[2],r[4]):r for r in evo if r[0]==rif and r[1]==M.CANDIDATO_RN};S=C.defaultdict(list)
     for r in ver:
         if r[3]==1 and r[6]>=5:S[r[4]].append(r)
     av='\n'.join(f"- {a['titolo']}. {a['testo']}" for a in avvisi) or '- Nessun segnale attivo: dimmi comunque se nei dati vedi qualcosa che il modello non sta cogliendo.'
     return f"""Sei un analista elettorale esperto di sondaggi francesi e di modelli previsionali. Devi dirmi se sta succedendo qualcosa che il mio modello non coglie, e proporre una soluzione. Rispondi in italiano, in modo chiaro e senza gergo.
 
 # Situazione al {giorno(oggi)} {oggi.year}
-Presidenziali francesi: primo turno il 18 aprile 2027 (mancano {giorni} giorni), ballottaggio il 2 maggio.
-Scenario di riferimento: «{scenario}», con Marine Le Pen candidata.
+Presidenziali francesi: primo turno il {giorno(SI.VOTO27)} {SI.VOTO27.year} (mancano {giorni} giorni), ballottaggio il {giorno(SI.BALL27)}.
+Scenario di riferimento: «{scenario}», con {nome(M.CANDIDATO_RN)} per il Rassemblement national.
 
 # Segnali di svolta
 {av}
@@ -88,7 +88,7 @@ Scenario di riferimento: «{scenario}», con Marine Le Pen candidata.
 {tab(['Sfida','Ultimi sondaggi (% del primo nome, dal più vecchio)'],[[f"{nome(b['a'])} - {nome(b['b'])}",', '.join(f"{q:g} ({i}, {d[5:]})" for d,i,q in b['sondaggi'][-6:])] for b in ball])}
 
 Probabilità stimate dal modello:
-{tab(['Sfida','Si verifica','Vince il primo nome, se si verifica'],[[f'{nome(r[3])} - {nome(r[4])}',f'{float(r[5]):.0f}%',f'{r[10]}%'] for r in F2 if r[0]==rif and r[1]=='le-pen' and float(r[5])>=3])}
+{tab(['Sfida','Si verifica','Vince il primo nome, se si verifica'],[[f'{nome(r[3])} - {nome(r[4])}',f'{float(r[5]):.0f}%',f'{r[10]}%'] for r in F2 if r[0]==rif and r[1]==M.CANDIDATO_RN and float(r[5])>=3])}
 
 # {PRECEDENTI}
 

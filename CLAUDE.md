@@ -13,7 +13,8 @@ Modello previsionale per le elezioni francesi 2027. Autore: Daniele Angrisani. T
 - "<1%" e' registrato come 0,5 (convenzione): normalizzare a 100 nel modello.
 - Un ballottaggio non trovato nei documenti non si scarta mai in automatico: va in "da controllare".
 - Le ipotesi di uno stesso sondaggio condividono il campione: non contarle come sondaggi indipendenti.
-- `dati/correzioni.csv` contiene decisioni di Daniele: non modificarlo senza che lo chieda.
+- `dati/correzioni.csv` contiene decisioni di Daniele: non modificarlo senza che lo chieda. `dati/correzioni_valori.json` (automatico) ricorda i punteggi che erano nella fonte quando ha deciso: se cambiano, il caso si riapre e valgono solo le correzioni nuove; se i punteggi nuovi coincidono con la scheda, passano da soli. Parte dal 17 dicembre 2026: un cambio precedente non si vede.
+- Se Sondax si ferma: l'avviso elenca i sondaggi che Wikipedia ha da almeno quattro giorni e noi no.
 
 ## Scelte sul modello
 - Servono scenari separati per offerta politica, in particolare con e senza Le Pen (attesa la decisione della Cassazione).
@@ -25,22 +26,24 @@ Modello previsionale per le elezioni francesi 2027. Autore: Daniele Angrisani. T
 - Il modello e' dinamico: si stringe con i giorni che mancano, pesa di piu' i sondaggi recenti e tiene l'archivio in `evoluzione.csv`. Dopo il primo turno scrivere il risultato in `dati/primo_turno_2027.csv` (candidat_id,score).
 - Correzioni sistematiche (stimate in `--taratura`, salvate in `dati/taratura.json`): ballottaggio, 2,8 punti in meno al RN (2002, 2017, 2022: sondaggi 3-4 punti troppo alti); primo turno, spinta a Melenchon e freno ai socialisti, che svanisce vicino al voto. Si reggono su tre elezioni: va detto quando si pubblica. La spinta a Melenchon decide quasi da sola il secondo posto (senza, al 17 dicembre 2026, 49 invece di 69): `pubblico.json` contiene i valori senza correzione (`senza`); la pagina li mostra con l'interruttore «Con la correzione / Senza», che cambia solo il grafico delle probabilita' e mai la previsione.
 - Una modifica entra solo se migliora le elezioni escluse dal calcolo, mai perche' descrive meglio quelle gia' viste. Provate e scartate: correzione dell'estrema destra al primo turno, tendenza recente, ritorno verso la media, legami tra candidati della stessa area. Media piu' reattiva: provata sui sondaggi nuovi, aiuta troppo poco. Media che segue il ritmo di crescita (caso Lisnard, 17 dicembre 2026): prevede meglio il sondaggio successivo in tutte e cinque le elezioni (errore 1,31 -> 1,29; Lisnard 2,39 -> 2,23), ma non il voto (coppia -1,18 -> -1,20, errore 4,15 -> 4,17). Piu' incertezza sulla spinta a Melenchon, o spinta ridotta: nessun guadagno.
-- Se Bardella torna a essere sondato o diventa il candidato, gli scenari di `media.py` vanno rivisti: oggi si ricava da Le Pen.
+- Se Le Pen e' esclusa o si ritira: `"candidato_rn": "bardella"` in `dati/fase.json`. Tutto passa a lui; resta ricavato da Le Pen finche' i sondaggi che lo provano sono meno di 4 in 60 giorni (`DIRETTI` in `media.py`), poi il modello usa quelli. Provato con sondaggi finti.
+- Se si ritira un candidato sopra il 5%, i sondaggi nuovi non descrivono piu' gli scenari che lo contengono e questi si fermano: `media.fermi` li trova, la pagina lo scrive, il pannello lo mette tra gli interventi. Si risolve togliendolo da `SCENARI`. Uno scenario con un nome nuovo non rompe la pagina, ma senza una regola in `tipo` (`pagina.js`) non ha i punti dei singoli sondaggi.
+- Correzione di Melenchon dimezzata, tolta, o solo freno ai socialisti (11 varianti, 17 dicembre 2026): differenze dentro il rumore (coppia tra -1,136 e -1,209, errore tra 4,14 e 4,48). Non cambiata.
 - `dati/storico.csv` viene da Wikipedia e non e' verificato sulle schede: serve solo alla taratura e al test retrospettivo.
 
 ## Fasi e pannello riservato
 - Fase in `dati/fase.json`, la cambia Daniele: 1 = medie, sondaggi sui ballottaggi e probabilita' di passare il turno; 2 = anche la previsione del primo turno, solo quando il modello e' confermato dai sondaggi nuovi; 3 = previsione del ballottaggio, scatta da sola con `dati/primo_turno_2027.csv`.
 - Scelta di Daniele (17 dicembre 2026): il codice del modello sta nel repository pubblico. Chi lo esegue puo' quindi ricavare anche la previsione riservata; segreta deve restare solo la chiave.
-- In `dati/pubblico.json` entra solo cio' che la fase permette: mai mettere il resto nella pagina "nascosto". `pubblica.py` non stampa probabilita', perche' i registri di Actions sono pubblici.
+- In `dati/pubblico.json` entra solo cio' che la fase permette: mai mettere il resto nella pagina "nascosto". `pubblica.py` non stampa probabilita', perche' i registri di Actions sono pubblici, e `controlla` ferma la pubblicazione se nel file pubblico c'e' qualcosa che la fase non permette.
 - `riservato/dati.json` e' cifrato con la chiave della variabile `MODELLO_CHIAVE` (almeno 16 caratteri). La chiave la sceglie e la inserisce Daniele: mai scriverla in un file del repository o chiederla in chat. Contiene l'archivio delle previsioni: chiave persa = archivio perso. Per cambiarla: `pubblica.py --cambia`.
 - `verifica.py` confronta ogni sondaggio nuovo con cio' che il modello si aspettava prima di vederlo; le righe gia' scritte non si ricalcolano. `consigli.py` propone modifiche a regole, senza applicarle.
 - Il pannello ricorda la chiave nel browser (scelta di Daniele, 17 dicembre 2026): in IndexedDB resta un oggetto non estraibile, mai il testo della chiave. Si cancella con i dati del sito o con il pulsante nel pannello.
 - Il pulsante del pannello avvia il flusso `sondaggi.yml` con la fase scelta. Serve il segreto `MODELLO_TOKEN`: permesso GitHub limitato a questo repository, solo "Actions: write", con scadenza. Senza, il pannello mostra il link alla pagina di GitHub.
 - Segnali di svolta (`svolta.py`): confronto tra oggi e la previsione di 30 giorni fa; sul passato 5 segnali utili su 8. Non cambiano i numeri. Il pannello prepara la richiesta per Claude, gia' compilata con i dati del giorno.
 - Simulazioni: un milione per scenario (250 mila per i comandi della pagina, 200 mila per la ricostruzione), uno scenario per processo. Numeri uguali a parita' di simulazioni. Aumentarle toglie solo l'oscillazione casuale, gia' di circa 0,1 punti con 200 mila: non rende la previsione piu' precisa.
-- Schede dei sondaggi in `index.html`: ogni ipotesi va nello scenario che la descrive (Attal o Retailleau insieme a Lisnard e Philippe = offerta ampia), il resto in «Altre ipotesi»; i ballottaggi hanno la loro scheda.
+- Schede dei sondaggi in `index.html`: ogni ipotesi va nello scenario che la descrive (Attal o Retailleau insieme a Lisnard e Philippe = scenario `ampia`, in pagina «Candidature multiple»), il resto in «Altre ipotesi»; i ballottaggi hanno la loro scheda.
 - Comandi «Metti alla prova la previsione» (pubblici, come nel modello Israele): scenari gia' calcolati da `simula.alla_prova`, un candidato alla volta piu' l'ampiezza dell'errore. Partono da zero e non cambiano mai la previsione. In fase 1 e 2 il file pubblico contiene solo le probabilita' di passare; `vince` solo nel pannello. In fase 3 si sposta la quota del ballottaggio.
-- Istogrammi: in fase 1 solo i punti dalla soglia per il ballottaggio, mai le percentuali di voto; le quote del ballottaggio solo in fase 3.
+- Istogrammi: gli stessi candidati delle barre, dall'1% in su. In fase 1 solo i punti dalla soglia per il ballottaggio, mai le percentuali di voto; le quote del ballottaggio solo in fase 3.
 - Lisnard: lo scarto (+2,3 punti in media su 8 sondaggi) era il ritardo normale di una media dietro a chi sale in fretta, e si sta chiudendo. Il consiglio e' «da sistemare» solo se il ritardo c'e' ancora oggi (ultimi 5 sondaggi contro media attuale).
 - Il test sul passato e' una prova debole, e va detto: cinque elezioni, forchette al 90% giuste in media nell'86% dei casi ma nel 2022 nel 60%; senza il 2002 il vantaggio sul vincitore scende da 0,43 a 0,12. Non restringere le forchette del secondo turno: quattro elezioni non bastano.
 - Elezioni vecchie (`scripts/prova_lunga.py`, `dati/storico_vecchie.csv`: 1981, 1988, 1995, quasi solo Sofres, solo primo turno): esame su elezioni mai viste, non entrano nella taratura. Forchette al 90% giuste nel 98% dei casi. Ritarare su otto elezioni non cambia le cinque recenti (coppia -1,18).
@@ -48,13 +51,20 @@ Modello previsionale per le elezioni francesi 2027. Autore: Daniele Angrisani. T
 - Fase 0, automatica: si e' votato e manca `dati/primo_turno_2027.csv`, oppure il ballottaggio c'e' gia' stato. Nessuna previsione pubblica. Il file del risultato viene controllato (nomi, somma, colonne): un errore ferma tutto con un messaggio.
 - Segnali e confronti nel tempo valgono solo tra previsioni con la stessa lista di candidati (`offerte` nell'archivio). `storia` in `pubblico.json` si ricostruisce da sola se cambiano gli scenari.
 
+## Calendario
+- Le date del voto stanno solo in `dati/calendario.json`: le leggono `simula.py`, il pannello, il flusso e le pagine (`data-cal` nei testi). Al 17 dicembre 2026 non sono ufficiali: l'alternativa e' 11 e 25 aprile. Con il decreto (entro il 7 febbraio 2027) mettere `ufficiale: true`, aggiornare le date se servono e rivedere le `tappe` (quelle su Le Pen comprese), ognuna con la sua fonte.
+- Dalle 20 francesi del giorno del voto la pagina sospende da sola la previsione, anche se il flusso non e' ancora passato.
+
 ## Pagina e immagini
+- Ballottaggi: il numero in alto e' la media dell'ultimo sondaggio di ogni istituto negli ultimi 60 giorni; entro 3 punti dal 50% si scrive «testa a testa» (`PARI` in `pagina.js`). Sono sondaggi, non previsioni: non confonderli con la quota del modello.
+- In fase 3 la pagina e la richiesta per l'AI dichiarano i punti tolti al RN al posto della correzione di Melenchon.
 - Stile della stessa famiglia del modello Germania: solo tema scuro, striscia tricolore, Newsreader e Source Sans 3. Il pannello non carica nulla da altri siti, nemmeno i caratteri.
 - Sfondo blu notte (scelta di Daniele, 17 dicembre 2026). I colori stanno nelle variabili di `comune.css`; fuori dalle variabili restano solo `.card`, `.rimando`, la sfumatura di `body` e `theme-color`: cambiarli insieme. Gli effetti al passaggio del mouse vanno dentro `@media(hover:hover)`, altrimenti sul telefono restano accesi dopo il tocco.
 - Pagina `candidati.html` (`candidati.js`, `candidati.css`, dati in `dati/candidati.json`): data e video dell'annuncio, programma su quattro temi uguali per tutti, ritirati, non dichiarati. Ogni frase ha una fonte aperta e controllata; senza fonte resta vuoto, mai riempire. Dopo aver riletto una scheda aggiornare il suo `rivisto`. Frasi descrittive, senza giudizi.
 - Aggiornamento dei candidati: `scripts/candidati.py`, ogni giorno da `.github/workflows/candidati.yml`. Confronta l'elenco aperto di 2027etmoi (data.gouv.fr) e Wikipedia: lo stato di un candidato cambia da solo solo se concordano, con un testo fisso. I programmi non si riscrivono mai in automatico: proposte cambiate, riletture oltre 45 giorni e link rotti (lunedi') aprono un avviso `candidati` con il testo da dare a Claude; la risposta incollata come commento da Daniele aggiorna la pagina. Una fonte che cambia forma ferma lo script e lascia la pagina com'era.
 - Cinque candidati hanno un colore fisso (`COL` in `comune.js`), gli altri sono grigi e sempre con il nome accanto.
 - `immagini/`: foto e loghi da Wikimedia Commons, solo con licenza libera o pubblico dominio. Autori e licenze in fondo a `index.html`: ogni immagine nuova va aggiunta li' e in `PARTITI`. Villepin senza logo (autore ignoto). Chi non ha la foto ha le iniziali. `anteprima.png` (social) non contiene numeri, cosi' non invecchia.
+- `sondaggi` in `pubblico.json` elenca i sondaggi gia' contati: se `sondaggi.csv` ne ha altri (si salva qualche minuto prima), la pagina scrive «Appena arrivato… Non è ancora contato nelle probabilità». I numeri nei testi passano da `quanti` (`comune.js`), per il singolare.
 - Filtri dei sondaggi (istituto, candidato, periodo): valgono in tutte le schede, e il numero accanto a ogni scheda conta le ipotesi rimaste.
 - Salva immagine: il PNG nasce nel browser dai grafici della pagina. «Chiedi un secondo parere» manda solo numeri gia' pubblici.
 
@@ -64,5 +74,5 @@ Modello previsionale per le elezioni francesi 2027. Autore: Daniele Angrisani. T
 
 ## Prove
 Su Windows: `python` al posto di `python3`, e serve il `pdftotext` di Poppler (quello incluso in Git e' Xpdf: lo script lo rifiuta).
-`python3 scripts/aggiorna.py --da-zero` ricalcola tutto da capo (qualche minuto). Al 16 dicembre 2026: 67 sondaggi, 427 ipotesi, 402 verificate da un ambiente senza accesso a odoxa.fr (su GitHub di piu').
+`python3 scripts/aggiorna.py --da-zero` ricalcola tutto da capo (qualche minuto). Al 17 dicembre 2026: 68 sondaggi, 440 ipotesi, 439 verificate.
 Dati derivati da Sondax/Wikipedia: CC BY-SA 4.0, citare "Sondax, d'apres Wikipedia".

@@ -11,6 +11,7 @@ permissions:
 concurrency:
   # come in sondaggi.yml: un commento che non ci riguarda non deve annullare un giro in attesa
   group: ${{ github.event_name == 'issue_comment' && (github.event.comment.user.login != github.repository_owner || !contains(github.event.issue.labels.*.name, 'candidati')) && github.run_id || 'candidati' }}
+  queue: max
 jobs:
   aggiorna:
     if: >-

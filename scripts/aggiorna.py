@@ -381,7 +381,7 @@ def main():
     P=C.OrderedDict()
     for r in R:P.setdefault(r['sondage_id'],C.OrderedDict()).setdefault((r['tour'],r['configuration']),[]).append(r)
     sf=D/'stato.json';S={} if a.da_zero or not sf.exists() else json.loads(sf.read_text(encoding='utf-8'))
-    ind=indice(sorted({r['terrain_fin'][:4] for r in R}));cor=carica_correzioni();log=[];righe=[];casi=[]
+    ind=indice(sorted({r['terrain_fin'][:4] for r in R}));cor=carica_correzioni();vf=D/'correzioni_valori.json';VAL=json.loads(vf.read_text(encoding='utf-8')) if vf.exists() else {};log=[];righe=[];casi=[]
     for sid,conf in P.items():
         visti={};attivi=C.OrderedDict()
         for k,g in conf.items():
@@ -402,7 +402,18 @@ def main():
             for r in g:
                 if r['candidat_id'] in v.get('minori',[]):r['score']='0.5';note.append(r['candidat']+' <1')
                 if v.get('rn') and r['candidat_id'] in('le-pen','bardella'):r['candidat_id']='rn-generico';r['candidat']='Candidato RN (Le Pen o Bardella)';note.append('candidato RN generico')
-            for c in cor.get(ck,[]):
+            # una correzione vale per i punteggi che Daniele ha visto: se la fonte li cambia dopo, il caso si riapre
+            # (riapprovato, valgono solo le correzioni nuove: 'da' dice quante di quelle vecchie saltare)
+            tc=cor.get(ck,[]);ora=' '.join(sorted(f"{r['candidat_id']}={float(r['score']):g}" for r in attivi[k]));vec=VAL.get(' '.join(ck)) or {};da=vec.get('da',0);cambiati=bool(vec) and vec['punteggi']!=ora
+            riaperto=bool(tc) and cambiati and len(tc)<=vec['correzioni']
+            if cambiati and len(tc)>vec['correzioni']:da=vec['correzioni']
+            # la fonte ha cambiato i punteggi e ora coincidono con la scheda: decide la scheda, la correzione non serve piu'
+            superata=riaperto and v['esito']=='verificato' and all(c['azione']!='escludi' for c in tc)
+            if tc and not riaperto:VAL[' '.join(ck)]=dict(correzioni=len(tc),punteggi=ora,**({'da':da} if da else {}))
+            if superata:riaperto=False;tc=[];note.append("correzione non piu' usata: i punteggi nuovi della fonte coincidono con la scheda")
+            cc=tc[da:]
+            if riaperto:es='da controllare';v=dict(v,motivo=f"punteggi cambiati nella fonte dopo la correzione a mano, prima erano: {vec['punteggi']}");cc=[]
+            for c in cc:
                 if c['azione']=='ok':es='verificato'
                 elif c['azione']=='escludi':es='esclusa';v['motivo']=c['nota']
                 elif c['azione']=='valore':
@@ -415,7 +426,7 @@ def main():
                     es='verificato'
                 fonte='correzione manuale';note.append('correzione: '+c['azione']+' '+c['nota'])
             somma=sum(float(r['score']) for r in g)
-            if es=='verificato' and not 97<=somma<=103:es='da controllare';v['motivo']=f'somma {somma:g}'
+            if not riaperto and es=='verificato' and not 97<=somma<=103:es='da controllare';v['motivo']=f'somma {somma:g}'
             if note:log.append((sid,'|'.join(k),'; '.join(note)))
             if es=='esclusa':log.append((sid,'|'.join(k),'esclusa: '+v.get('motivo','')))
             if es=='da controllare':casi.append(dict(id=sid,ipotesi='|'.join(k),istituto=g[0]['institut'],dal=g[0]['terrain_debut'],al=g[0]['terrain_fin'],campione=g[0]['echantillon'],motivo=v.get('motivo',''),punteggi={r['candidat_id']:float(r['score']) for r in g},documenti=v.get('docs',[])))
@@ -439,6 +450,7 @@ def main():
             r['documento']=r['doc'] or r['url_source'];w.writerow(r)
     with (D/'registro.csv').open('w',newline='',encoding='utf-8') as fo:
         w=csv.writer(fo);w.writerow(['sondage_id','ipotesi','intervento']);w.writerows(log)
-    sf.write_text(json.dumps(S,indent=0,ensure_ascii=False),encoding='utf-8',newline='\n');(D/'casi.json').write_text(json.dumps(casi,indent=1,ensure_ascii=False),encoding='utf-8',newline='\n')
+    vf.write_text(json.dumps(VAL,indent=1,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
+    sf.write_text(json.dumps(S,indent=0,ensure_ascii=False,sort_keys=True),encoding='utf-8',newline='\n');(D/'casi.json').write_text(json.dumps(casi,indent=1,ensure_ascii=False),encoding='utf-8',newline='\n')
     e=C.Counter((r['sondage_id'],r['_k'],r['stato']) for r in righe);print('sondaggi',len(P),'| ipotesi',dict(C.Counter(k[2] for k in e)),'| interventi',len(log),'| casi',len(casi))
 if __name__=='__main__':main()

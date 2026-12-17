@@ -12,7 +12,7 @@
 <section id="svolta" hidden><h2>Segnali di svolta</h2><p class="m">Dove i sondaggi si stanno allontanando da quello che il modello prevedeva un mese fa. Un segnale dice dove guardare, non cambia i numeri: in passato circa due su cinque erano falsi allarmi.</p><div id="svo"></div>
 <h3 style="margin-top:20px">Chiedi un'analisi a Claude</h3><p class="m">La richiesta è già pronta, con i dati di oggi. Copiala e incollala in una conversazione nuova, meglio con la ricerca sul web attiva. Contiene anche le previsioni riservate.</p><button id="copia">Copia la richiesta</button> <span class="m" id="copiato" role="status"></span><details><summary>Leggi la richiesta</summary><pre id="pr"></pre></details></section>
 <h2>Consigli</h2><p class="m">Il modello non si modifica da solo: qui trovi cosa si vede nei dati e cosa conviene fare.</p><div id="cons"></div>
-<h2>La previsione completa</h2><div class="f"><label>Scenario<select id="sc"></select></label><label>Candidato RN<select id="rn"><option value="le-pen">Le Pen</option><option value="bardella">Bardella</option></select></label></div>
+<h2>La previsione completa</h2><div class="f"><label>Scenario<select id="sc"></select></label><label>Candidato RN<select id="rn"></select></label></div>
 <h3>Primo turno</h3><div id="forc"></div><div id="cand" style="margin-top:12px"></div>
 <h3 style="margin-top:28px">Chi passa il turno</h3><p class="m">Punti che separano il candidato dalla soglia per il ballottaggio.</p><p class="m">«Senza correzione», nella tabella qui sopra, toglie la spinta a Mélenchon e il freno ai socialisti.</p><div id="isto" class="ist"></div>
 <h3 style="margin-top:28px">Ballottaggi possibili</h3><div id="cop"></div><div id="sfide" class="ist" style="margin-top:24px"></div>
@@ -55,7 +55,7 @@ function azione(J,nuova,tutte){
   inizio()}
 function mostra(J){
   const n=J.nomi,A=J.archivio,ET={intervento:'▲ Da sistemare',attenzione:'● Da tenere d\'occhio',bene:'✓ Va bene'};
-  $('agg').textContent=`Aggiornato al ${lungo(J.data)}. ${J.giorni>0?`Mancano ${J.giorni} giorni al primo turno. `:''}Fase pubblica: ${J.fase.fase}.`;
+  $('agg').textContent=`Aggiornato al ${lungo(J.data)}. ${J.giorni>0?`${J.giorni==1?'Manca':'Mancano'} ${quanti(J.giorni,'giorno','giorni')} al primo turno. `:''}Fase pubblica: ${J.fase.fase}.`;
   $('cons').replaceChildren(...J.consigli.map(c=>{const d=el('div',null,'c '+c.livello);d.append(el('span',ET[c.livello],'tag'),el('h3',c.titolo),el('p',c.perche));if(c.proposta)d.append(el('p',c.proposta,'m'));return d}));
   if(J.prompt){$('svolta').hidden=false;$('pr').textContent=J.prompt;
     $('svo').replaceChildren(...(J.svolte.length?J.svolte.map(a=>{const d=el('div',null,'c attenzione');d.append(el('span','● Segnale','tag'),el('h3',a.titolo),el('p',a.testo));return d}):[el('p','Nessun segnale in questo momento.')]));
@@ -65,7 +65,7 @@ function mostra(J){
   $('pro').textContent=!F?'Si è votato: la pagina pubblica non mostra previsioni.':F==3?'Il primo turno c\'è stato: la pagina mostra la previsione del ballottaggio.':F==2?(tutte?'È pubblica, e le condizioni sono ancora rispettate.':'È pubblica, ma qualche condizione non è più rispettata.'):tutte?'Si può attivare: tutte le condizioni sono rispettate.':`Non la attiverei ancora: ${ok} condizioni rispettate su ${J.condizioni.length}.`;
   if(F==1||F==2)azione(J,F==2?1:2,tutte);
   $('cond').replaceChildren(...J.condizioni.map(c=>el('li',(c.ok?'✓ ':'○ ')+c.testo)));
-  const sc=[...new Set(J.candidati.map(r=>r[0]))];scelta($('sc'),sc.map(s=>[s,J.scenari[s]]),sc.includes(J.fase.riferimento)?J.fase.riferimento:sc[0]);
+  const sc=[...new Set(J.candidati.map(r=>r[0]))];scelta($('sc'),sc.map(s=>[s,J.scenari[s]]),sc.includes(J.fase.riferimento)?J.fase.riferimento:sc[0]);const rn=['le-pen','bardella'].filter(k=>J.candidati.some(r=>r[1]==k));scelta($('rn'),rn.map(k=>[k,n[k]]),rn[0]);
   const f=()=>{
     const s=$('sc').value,rn=$('rn').value,q=r=>r[0]==s&&r[1]==rn,c=J.candidati.filter(q).filter(r=>+r[5]>=2);
     forchette($('forc'),c.map(r=>({nome:n[r[4]],min90:+r[6],min50:+r[7],mediana:+r[8],max50:+r[9],max90:+r[10],nota:`passa ${pct(+r[11])}, vince ${pct(+r[13])}`})));
@@ -73,7 +73,7 @@ function mostra(J){
     $('cop').replaceChildren();tabella($('cop'),['Sfida','Probabilità','Sondaggi corretti','Forchetta 90%','Chi è favorito'],J.coppie.filter(q).filter(r=>+r[5]>=1).map(r=>[`${n[r[3]]} – ${n[r[4]]}`,pct(+r[5]),num(r[6]),`${num(r[7])} – ${num(r[9])}`,+r[10]>=50?`${n[r[3]]} ${r[10]}%`:`${n[r[4]]} ${100-r[10]}%`]));
     $('cop').append(el('p','Percentuali del primo nome. Forchetta e favorito valgono solo nelle simulazioni in cui quella sfida si verifica: se un candidato oggi indietro arriva al ballottaggio, vuol dire che è cresciuto, e parte più forte di quanto dicano i sondaggi di oggi.','m'));
     const I=J.istogrammi,M=I.margine[s+'/'+rn]||{},Q=I.quota[s+'/'+rn]||{},col=c=>COL[c]||'--no';
-    $('isto').replaceChildren(...c.filter(r=>M[r[4]]&&+r[11]>=3).sort((a,b)=>b[11]-a[11]).map(r=>isMargine(n[r[4]],r[4],+r[11],M[r[4]])));
+    $('isto').replaceChildren(...c.filter(r=>M[r[4]]&&+r[11]>=1).sort((a,b)=>b[11]-a[11]).map(r=>isMargine(n[r[4]],r[4],+r[11],M[r[4]])));
     $('sfide').replaceChildren(...J.coppie.filter(q).filter(r=>Q[r[3]+'/'+r[4]]).slice(0,4).map(r=>isSfida(n[r[3]],n[r[4]],col(r[3]),col(r[4]),+r[10],Q[r[3]+'/'+r[4]])));
     if(J.prova)allaProva($('prova'),J.prova,s+'/'+rn,n,[['passa','Passa il turno'],['vince','Vince le elezioni']]);
     const E=A.evoluzione.filter(q),d=[...new Set(E.map(r=>r[2]))].sort(),i=+$('che').value,S={};
@@ -98,6 +98,6 @@ function mostra(J){
     ['coppia','vince'].forEach(k=>{$('test').append(el('h3',k=='coppia'?'Coppia vera':'Vincitore vero'));tabella($('test'),['Giorni al voto',...a],J.test.righe.map(r=>[r.giorni,...a.map(x=>r[x][k]+'%')]));$('test').append(el('br'))});
     $('testp').textContent=`Punteggio (più vicino a zero è meglio): coppia ${num(p.cm,2)} contro ${num(p.cs,2)} della previsione semplice; vincitore ${num(p.vm,2)} contro ${num(p.vs,2)}. Errore tipico al primo turno ${num(J.test.errore[1],2)} punti, contro ${num(J.test.errore[0],2)} della sola media dei sondaggi. Forchette al 90%: ${J.test.copertura[1][90]}% al primo turno, ${J.test.copertura[2][90]}% al secondo.`;
     if(J.test.per_elezione){$('test').append(el('h3','Elezione per elezione'));tabella($('test'),['',...a],[['Coppia, modello','cm'],['Coppia, previsione semplice','cs'],['Vincitore, modello','vm'],['Vincitore, previsione semplice','vs'],['Forchette al 90%','copertura']].map(([te,k])=>[te,...a.map(x=>num(J.test.per_elezione[x][k],k=='copertura'?0:2)+(k=='copertura'?'%':''))]))}}
-  if(J.risultato){$('ris').hidden=false;const s=J.fase.riferimento||'ampia',P=A.evoluzione.filter(r=>r[0]==s&&r[1]=='le-pen'&&+r[3]>0),d=P.map(r=>r[2]).sort().at(-1);
+  if(J.risultato){$('ris').hidden=false;const s=J.fase.riferimento||'ampia',P=A.evoluzione.filter(r=>r[0]==s&&r[1]==(J.risultato.bardella!=null?'bardella':'le-pen')&&+r[3]>0),d=P.map(r=>r[2]).sort().at(-1);
     tabella($('rist'),['Candidato','Previsto','Forchetta 90%','Risultato','Dentro'],P.filter(r=>r[2]==d&&J.risultato[r[4]]!=null).map(r=>{const x=J.risultato[r[4]];return[n[r[4]],num(r[8]),`${num(r[6])} – ${num(r[10])}`,num(x),x>=+r[6]&&x<=+r[10]?'sì':'no']}))}}
 </script></body></html>

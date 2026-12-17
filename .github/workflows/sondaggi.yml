@@ -17,6 +17,7 @@ permissions:
 concurrency:
   # i commenti di estranei, o sotto altri avvisi, non devono annullare un giro in attesa: hanno un gruppo tutto loro (e il lavoro non parte)
   group: ${{ github.event_name == 'issue_comment' && (github.event.comment.user.login != github.repository_owner || !contains(github.event.issue.labels.*.name, 'sondaggi')) && github.run_id || 'sondaggi' }}
+  queue: max   # due commenti ravvicinati si registrano tutti e due: senza, il secondo annulla il primo in attesa
 jobs:
   aggiorna:
     if: >-
@@ -58,13 +59,18 @@ jobs:
       - name: Scarta i dati incompleti
         if: steps.raccolta.outcome == 'failure'
         run: git checkout -q -- . && git clean -fdq dati avvisi
+      # conferma e avviso parlano con GitHub: se non risponde, la pagina si aggiorna lo stesso e il giro risulta fallito alla fine
       - name: Conferma la risposta
+        id: conferma
+        continue-on-error: true
         if: github.event_name == 'issue_comment'
         env:
           GH_TOKEN: ${{ github.token }}
           N: ${{ github.event.issue.number }}
         run: gh issue comment "$N" --body-file /tmp/esito.md
       - name: Avviso
+        id: avviso
+        continue-on-error: true
         if: steps.raccolta.outcome == 'success'
         env:
           GH_TOKEN: ${{ github.token }}
@@ -76,10 +82,11 @@ jobs:
             exit 0
           fi
           OGGI=$(date +%F)
-          # una volta a settimana, il lunedi'; ogni giorno dal 18 marzo al 2 maggio 2027
+          # una volta a settimana, il lunedi'; ogni giorno nell'ultimo mese prima del voto e fino al ballottaggio
+          DAL=$(python3 -c "import json,datetime as d;print(d.date.fromisoformat(json.load(open('dati/calendario.json'))['primo'])-d.timedelta(31))"); AL=$(python3 -c "import json;print(json.load(open('dati/calendario.json'))['secondo'])")
           if [ -n "$N" ]; then
             gh issue edit "$N" --body-file avvisi/avviso.md
-          elif [ "$(date +%u)" = 1 ] || [ "${{ github.event_name }}" = workflow_dispatch ] || { [[ ! "$OGGI" < 2027-03-18 ]] && [[ ! "$OGGI" > 2027-05-02 ]]; }; then
+          elif [ "$(date +%u)" = 1 ] || [ "${{ github.event_name }}" = workflow_dispatch ] || { [[ ! "$OGGI" < "$DAL" ]] && [[ ! "$OGGI" > "$AL" ]]; }; then
             gh issue create --label sondaggi --assignee "${{ github.repository_owner }}" --title "Sondaggi da controllare ($OGGI)" --body-file avvisi/avviso.md
           fi
       # per ultima: se il calcolo si blocca, sondaggi e avviso sono gia' salvati e il giro risulta fallito
@@ -100,4 +107,9 @@ jobs:
         if: steps.raccolta.outcome == 'failure'
         run: |
           echo "La raccolta dei sondaggi non e' riuscita. La pagina usa gli ultimi dati verificati."
+          exit 1
+      - name: Esito degli avvisi
+        if: steps.conferma.outcome == 'failure' || steps.avviso.outcome == 'failure'
+        run: |
+          echo "Un avviso su GitHub non e' riuscito. I dati e la pagina sono aggiornati."
           exit 1

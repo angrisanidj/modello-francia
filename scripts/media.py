@@ -11,7 +11,7 @@
 
 I margini riguardano la media dei sondaggi, NON il risultato del voto: un errore comune a tutti gli istituti qui non si vede.
 L'effetto istituto e' lo scarto dalla media degli istituti, non dal valore vero."""
-import argparse,collections as C,csv,datetime as dt,itertools,sys
+import argparse,collections as C,csv,datetime as dt,itertools,json,sys
 from pathlib import Path
 import numpy as np
 Q=Path(__file__).resolve().parent.parent;D=Q/'dati'
@@ -20,7 +20,11 @@ for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')
 # ---------- scelte ----------
 COMUNI='melenchon glucksmann zemmour roussel dupont-aignan arthaud'.split()
 CENTRO_DESTRA={'ampia':'lisnard philippe retailleau attal villepin riner','lisnard-philippe':'lisnard philippe villepin','solo-lisnard':'lisnard','solo-philippe':'philippe'}
-SCENARI={k:['le-pen']+COMUNI+v.split() for k,v in CENTRO_DESTRA.items()}       # senza Tondelier, ritirata il 13 dicembre 2026
+# chi corre per il RN: 'candidato_rn' in dati/fase.json. Con 'le-pen' si calcolano tutti e due; con 'bardella' (Le Pen esclusa o ritirata) solo lui,
+# ricavato da Le Pen finche' i sondaggi degli ultimi 60 giorni che lo provano sono meno di DIRETTI, poi misurato direttamente
+CANDIDATO_RN=(json.loads((D/'fase.json').read_text(encoding='utf-8')) if (D/'fase.json').exists() else {}).get('candidato_rn','le-pen');DIRETTI=4
+if CANDIDATO_RN not in('le-pen','bardella'):raise SystemExit("candidato_rn in dati/fase.json: 'le-pen' o 'bardella'")
+SCENARI={k:[CANDIDATO_RN]+COMUNI+v.split() for k,v in CENTRO_DESTRA.items()}       # senza Tondelier, ritirata il 13 dicembre 2026
 # ipotesi con un candidato di peso che non e' in nessuno scenario: non si riportano
 FUORI=set('bardella rn-generico hollande faure knafo lagarde darmanin lecornu royal bertrand guedj maurel le-maire'.split())
 PICCOLO=5.0             # un candidato dello scenario puo' mancare dall'ipotesi solo se vale meno di cosi'
@@ -156,6 +160,25 @@ def modello(P,scen,tr,fuori=FUORI):
         if not all(any(c in o['visti'] for o in O) for c in scen):raise SystemExit('Candidato mai sondato nello scenario: '+' '.join(scen))
         cur={c:Curva(O,c,tr.sig) for c in scen};liv={c:(lambda t,k=k:max(0.,float(k.media(t)[0][0]))) for c,k in cur.items()}
     return O,cur
+def rn_misurato(P,oggi):
+    """il candidato del RN su cui si fa la media: quello che gli istituti provano davvero"""
+    return 'bardella' if CANDIDATO_RN=='bardella' and sum((oggi-p['al']).days<=60 and any('bardella' in h['y'] for h in p['ip']) for p in P)>=DIRETTI else 'le-pen'
+def misurabile(scen,mis):
+    """(scenario con il candidato RN misurato, candidati esclusi)"""
+    return [mis if c in('le-pen','bardella') else c for c in scen],FUORI if mis=='le-pen' else (FUORI-{'bardella'})|{'le-pen'}
+def versioni(m,e,ef,mis):
+    """[(candidato RN, (medie, errori))] da pubblicare per uno scenario"""
+    if mis=='bardella':return [('bardella',(m,e))]
+    b=('bardella',con_bardella(m,e,ef));return [b] if CANDIDATO_RN=='bardella' else [('le-pen',(m,e)),b]
+def fermi(P,oggi,giorni=8):
+    """{scenario: data dell'ultimo sondaggio usabile} per gli scenari rimasti indietro: succede quando si ritira un candidato di peso e i sondaggi nuovi non lo provano piu'"""
+    out={}
+    if not P:return out
+    tr=Trasferimenti(P);da=comparsa(P);mis=rn_misurato(P,oggi);ult=max(p['al'] for p in P)
+    for nome,scen in SCENARI.items():
+        s,fu=misurabile(scen,mis);s=[c for c in s if c in da];O=osservazioni([p for p in P if (ult-p['al']).days<=90],s,tr,{c:livello_grezzo(P,c) for c in s},da,fu);u=max((o['al'] for o in O),default=None)
+        if not u or (ult-u).days>giorni:out[nome]=str(u) if u else None
+    return out
 def a_cento(m):
     t=sum(max(0.,x) for x in m.values());return {c:max(0.,x)*100/t for c,x in m.items()}
 
@@ -179,12 +202,12 @@ def con_bardella(m,e,ef):
 
 def main():
     a=argparse.ArgumentParser();a.add_argument('--oggi');a=a.parse_args();oggi=dt.date.fromisoformat(a.oggi) if a.oggi else dt.date.today()
-    P=[p for p in carica(D/'sondaggi.csv') if p['al']<=oggi];tr=Trasferimenti(P);ef=effetto_bardella(P);M=[];E=[]
+    P=[p for p in carica(D/'sondaggi.csv') if p['al']<=oggi];tr=Trasferimenti(P);ef=effetto_bardella(P);mis=rn_misurato(P,oggi);M=[];E=[]
     print(f"sondaggi {len(P)} | coppie per i trasferimenti {tr.n}, errore per punto spostato {tr.sig:.3f} | Bardella {ef[0]:+.1f} (scarto {ef[1]:.1f}) da {ef[3]} coppie in {ef[4]} sondaggi")
     da=comparsa(P)
     for nome,scen in SCENARI.items():
-        scen=[c for c in scen if c in da]                                       # un candidato appena aggiunto e non ancora sondato non deve bloccare il calcolo
-        try:O,cur=modello(P,scen,tr)
+        scen,fu=misurabile(scen,mis);scen=[c for c in scen if c in da]          # un candidato appena aggiunto e non ancora sondato non deve bloccare il calcolo
+        try:O,cur=modello(P,scen,tr,fu)
         except SystemExit as e:print(f'{nome}: saltato. {e}');continue
         print(f"{nome}: {len(O)} sondaggi dal {O[0]['al']} al {O[-1]['al']}, punti spostati in media {np.mean([o['spostati'] for o in O[-8:]]):.1f} (ultimi 8)")
         inizio=max(k.t0 for k in cur.values() if k.media(k.t.max())[0][0]>=PICCOLO)   # da quando tutti i candidati di peso sono sondati
@@ -192,8 +215,8 @@ def main():
         val={c:k.media(giorni) for c,k in cur.items()}
         for i,g in enumerate(giorni):
             m={c:float(v[0][i]) for c,v in val.items()};e={c:float(v[1][i]) for c,v in val.items()};m=a_cento({c:x for c,x in m.items() if g>=int(cur[c].t0)})
-            for rn,(mm,ee) in(('le-pen',(m,e)),('bardella',con_bardella(m,e,ef))):
-                if rn=='bardella' and g!=giorni[-1]:continue                    # per Bardella solo l'ultimo giorno: prima non c'e' una serie
+            for rn,(mm,ee) in versioni(m,e,ef,mis):
+                if rn!=CANDIDATO_RN and g!=giorni[-1]:continue                  # per l'alternativa a Le Pen solo l'ultimo giorno: prima non c'e' una serie
                 for c in sorted(mm,key=lambda c:-mm[c]):M.append([nome,rn,dt.date.fromordinal(g),c,f'{mm[c]:.2f}',f'{max(0,mm[c]-1.645*ee[c]):.2f}',f'{mm[c]+1.645*ee[c]:.2f}'])
         for i in sorted({o['ist'] for o in O}):
             for c,k in cur.items():

@@ -49,15 +49,31 @@ def andamento(oggi):
     """medie di media.py, un giorno ogni tre, per chi e' stato almeno al 5%"""
     A=C.defaultdict(lambda:C.defaultdict(dict))
     for r in csv.DictReader((D/'medie.csv').open(encoding='utf-8')):
-        if r['candidato_rn']=='le-pen' and r['data']<=str(oggi):A[r['scenario']][r['data']][r['candidat_id']]=round(float(r['media']),1)
+        if r['candidato_rn']==M.CANDIDATO_RN and r['data']<=str(oggi):A[r['scenario']][r['data']][r['candidat_id']]=round(float(r['media']),1)
     out={}
     for s,g in A.items():
         d=sorted(g)[::-1][::3][::-1];c=sorted({c for x in d for c,m in g[x].items() if m>=5},key=lambda c:-g[d[-1]].get(c,0));out[s]=dict(date=d,serie={k:[g[x].get(k) for x in d] for k in c})
     return out
+def medie_oggi(oggi):
+    """{scenario: {candidato: media}} dell'ultimo giorno, per tutti: serve alla pagina dei candidati"""
+    A=C.defaultdict(lambda:C.defaultdict(dict))
+    for r in csv.DictReader((D/'medie.csv').open(encoding='utf-8')):
+        if r['candidato_rn']==M.CANDIDATO_RN and r['data']<=str(oggi):A[r['scenario']][r['data']][r['candidat_id']]=round(float(r['media']),1)
+    return {s:g[max(g)] for s,g in A.items()}
+def controlla(J):
+    """rete di sicurezza: nel file pubblico non deve finire cio' che la fase non permette. Un errore ferma la pubblicazione"""
+    vietati={0:{'vince','media','mediana','min50','max50','min90','max90','margine'},1:{'vince','media','mediana','min50','max50','min90','max90'},2:{'vince'},3:set()}[J['fase']]
+    male={k for v in J['previsioni'].values() for x in v for k in x}&vietati
+    if J['fase']<3:
+        if J['ballottaggio']:male.add('ballottaggio')
+        male|={k for v in (J['prova'] or dict(griglia={}))['griglia'].values() for k in v}-{'chi','passa'};male|={k for r in J['test']['righe'] for a,v in r.items() if a!='giorni' for k in v}&{'vince'}
+    if male:raise SystemExit(f"dati non permessi nella fase {J['fase']}: {', '.join(sorted(male))}. Pagina non aggiornata.")
+    return J
 def istituti(an):
     """di quanto ogni istituto si scosta di solito dalla media, per i candidati del grafico: {scenario: {candidato: [[istituto, sondaggi, punti, errore]]}}"""
     out={}
     for r in csv.DictReader((D/'effetti_istituto.csv').open(encoding='utf-8')):
+        if r['candidat_id']=='le-pen' and M.CANDIDATO_RN=='bardella':r['candidat_id']='bardella'   # ricavato da Le Pen: le differenze tra istituti sono le sue
         if r['candidat_id'] in an.get(r['scenario'],{}).get('serie',{}) and int(r['sondaggi'])>=2:out.setdefault(r['scenario'],{}).setdefault(r['candidat_id'],[]).append([r['institut'],int(r['sondaggi']),round(float(r['effetto']),2),round(float(r['errore']),2)])
     return {s:{c:sorted(v[c],key=lambda x:-x[2]) for c in an[s]['serie'] if c in v} for s,v in out.items()}
 def probabilita(oggi,F1,vecchio,t):
@@ -92,8 +108,12 @@ def pubblico(oggi,fase,F1,F2,IS,piu):
     if f==3:
         for r in F2:b[r[0]+'/'+r[1]].append(dict(a=r[3],b=r[4],media=float(r[6]),min90=float(r[7]),mediana=float(r[8]),max90=float(r[9]),quota=IS['quota'][r[0]+'/'+r[1]].get(r[3]+'/'+r[4])))
     ids={x['id'] for v in s.values() for x in v};bl=ballottaggi(oggi);an=andamento(oggi);ids|={c for x in bl for c in(x['a'],x['b'])}|{c for v in an.values() for c in v['serie']}
-    return dict(data=str(oggi),copertura=leggi(D/'test.json',dict(copertura={'1':{'90':None}}))['copertura']['1']['90'],copertura_peggiore=min(([v['copertura'],a] for a,v in leggi(D/'test.json',{}).get('per_elezione',{}).items()),default=None),fase=f,giorni=(S.VOTO27-oggi).days,riferimento=fase['riferimento'],nomi={c:nome(c) for c in sorted(ids)},scenari=nomi_scenari(),previsioni=s,ballottaggio=b,prova=comandi(oggi,IS,f) if f else None,andamento=an,ballottaggi=bl,test=dict(righe=leggi(D/'test.json',dict(righe=[]))['righe']),
-        **({} if f in(0,3) else dict(istituti=istituti(an),senza={k:{c:x for c,x in v.items() if x>=1} for k,v in IS['senza'].items()},**piu)))
+    T=leggi(D/'test.json',{});righe=T.get('righe',[]);righe=righe if f==3 else [{a:x if a=='giorni' else {k:y for k,y in x.items() if k!='vince'} for a,x in r.items()} for r in righe]
+    return controlla(dict(data=str(oggi),copertura=leggi(D/'test.json',dict(copertura={'1':{'90':None}}))['copertura']['1']['90'],copertura_peggiore=min(([v['copertura'],a] for a,v in leggi(D/'test.json',{}).get('per_elezione',{}).items()),default=None),fase=f,giorni=(S.VOTO27-oggi).days,riferimento=fase['riferimento'],rn=M.CANDIDATO_RN,**attuale(oggi),calendario=S.CAL,medie=medie_oggi(oggi),sondaggi=sorted({r['sondage_id'] for r in csv.DictReader((D/'sondaggi.csv').open(encoding='utf-8')) if r['stato']=='verificato'}),fuori=sorted(M.FUORI),copertura2=T.get('copertura',{}).get('2',{}).get('90') if f==3 else None,correzione_rn=round(-leggi(D/'taratura.json',dict(rn=0))['rn'],1) if f==3 else None,nomi={c:nome(c) for c in sorted(ids)},scenari=nomi_scenari(),previsioni=s,ballottaggio=b,prova=comandi(oggi,IS,f) if f else None,andamento=an,ballottaggi=bl,test=dict(righe=righe),
+        **({} if f in(0,3) else dict(istituti=istituti(an),senza={k:{c:x for c,x in v.items() if x>=1} for k,v in IS['senza'].items()},**piu))))
+def attuale(oggi):
+    """chi e' misurato davvero per il RN e quali scenari sono rimasti indietro"""
+    P=[p for p in M.carica(D/'sondaggi.csv') if p['al']<=oggi];return dict(rn_misurato=M.rn_misurato(P,oggi),fermi=M.fermi(P,oggi))
 def nomi_scenari():return {k:SCENARI.get(k,k.replace('-',' ').capitalize()) for k in M.SCENARI}
 
 def main():

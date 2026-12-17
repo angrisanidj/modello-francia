@@ -27,7 +27,7 @@ import argparse,collections as C,csv,datetime as dt,json,math,sys
 from processi import processi
 import numpy as np,media as M,secondo as Z
 from storico import VOTO
-D=M.D;OUT=M.Q/'cache'/'simulazione';VOTO27=dt.date(2027,4,18);BALL27=dt.date(2027,5,2);PRIMO=D/'primo_turno_2027.csv'
+D=M.D;OUT=M.Q/'cache'/'simulazione';CAL=json.loads((D/'calendario.json').read_text(encoding='utf-8'));VOTO27,BALL27=(dt.date.fromisoformat(CAL[k]) for k in('primo','secondo'));PRIMO=D/'primo_turno_2027.csv'
 GIORNI=Z.GIORNI;SOGLIA=4.;GDL=8                          # gradi di liberta' fissi: cinque elezioni non bastano a stimarli
 PS17={'valls','montebourg','peillon','hamon','hollande'}                        # 2017: fino alle primarie di gennaio il PS ha un candidato qualunque
 
@@ -110,6 +110,9 @@ def con_piccoli(m,giorni,par,n,extra):
     if len(m)-k<2:return simula(m,giorni,par,n,extra=extra)
     g=m[k:].sum();X=simula([*m[:k],g],giorni,par,n,extra=[*extra[:k],0]);f=(100/g)**.5   # dentro il gruppo le quote sono piu' grandi, l'errore pure
     return np.hstack([X[:,:k],X[:,k:]*simula(m[k:],giorni,(par[0]*f,par[1]*f),n,seme=2028)/100])
+def ordinati(m,giorni,par,n,extra):
+    """con_piccoli vuole le medie in ordine, e la correzione sulla sinistra puo' cambiarlo"""
+    o=np.argsort(-np.asarray(m,float),kind='stable');return con_piccoli(np.asarray(m,float)[o],giorni,par,n,[extra[i] for i in o])[:,np.argsort(o)]
 def primi_due(X):
     return np.sort(np.argpartition(-X,1,axis=1)[:,:2],axis=1)
 def logp(x):return math.log(max(float(x),.005))                                  # sotto lo 0,5% non si scende: con cinque elezioni non avrebbe senso
@@ -152,13 +155,13 @@ def prova(casi,ball):
 # ---------- 2027 ----------
 def scenari(oggi):
     """{(scenario, candidato RN): ({candidato: media}, {candidato: errore})} con i soli sondaggi noti a quella data"""
-    P=[p for p in M.carica(D/'sondaggi.csv') if p['al']<=oggi];tr=M.Trasferimenti(P);ef=M.effetto_bardella(P);da=M.comparsa(P);out={};g=oggi.toordinal()
+    P=[p for p in M.carica(D/'sondaggi.csv') if p['al']<=oggi];tr=M.Trasferimenti(P);ef=M.effetto_bardella(P);da=M.comparsa(P);mis=M.rn_misurato(P,oggi);out={};g=oggi.toordinal()
     for nome,scen in M.SCENARI.items():
-        scen=[c for c in scen if da.get(c,1e9)<=g]
-        try:_,cur=M.modello(P,scen,tr)
+        scen,fu=M.misurabile(scen,mis);scen=[c for c in scen if da.get(c,1e9)<=g]
+        try:_,cur=M.modello(P,scen,tr,fu)
         except SystemExit:continue                                              # scenario non ancora sondato a quella data
         v={c:k.media(g) for c,k in cur.items()};m=M.a_cento({c:float(x[0][0]) for c,x in v.items()});e={c:float(x[1][0]) for c,x in v.items()}
-        out[nome,'le-pen']=m,e;out[nome,'bardella']=M.con_bardella(m,e,ef)
+        for rn,x in M.versioni(m,e,ef,mis):out[nome,rn]=x
     return out
 def istogramma(x,centro,passo,lato):
     """quante simulazioni su cento in ogni barra; 'lato' barre per parte, le estreme raccolgono anche cio' che sta oltre"""
@@ -180,7 +183,7 @@ def alla_prova(m,giorni,t,extra,nomi,chi,base,R,E,g2,n):
     """passa e vince per ogni ampiezza dell'errore, candidato spostato e passo: [ampiezza][spostato][passo][candidato], in %"""
     k=[nomi.index(c) for c in chi];par2=(t['legame'],t['c'],t['d']);P=[];V=[]
     for l in LARGHEZZE:
-        f=l/100;X=con_piccoli(m,giorni,(t['a']*f,t['b']*f),n,extra);p=[];v=[]
+        f=l/100;X=ordinati(m,giorni,(t['a']*f,t['b']*f),n,extra);p=[];v=[]
         for i in k:
             a=[];b=[]
             for d in PASSI:
@@ -193,15 +196,16 @@ def uno_scenario(a):
     """primo turno, coppie e istogrammi di un solo scenario; None se non contiene i due candidati passati davvero"""
     sc,rn,m_,e_,oggi,t,n,prova,PB,piu,sb,fatto=a;F1=[];F2=[];H=dict(margine={},quota={},prova={},senza={})
     giorni=max(0,(VOTO27-oggi).days);g2=max(0,(BALL27-oggi).days);par2=(t['legame'],t['c'],t['d']);rn_=t['rn']
-    nomi=sorted(m_,key=lambda c:-m_[c]);m=np.array([m_[c] for c in nomi]);come=['le-pen' if c=='bardella' else c for c in nomi];R,E=Z.medie(PB,come,oggi.toordinal(),rn_)
-    if rn=='bardella':
+    nomi=sorted(m_,key=lambda c:-m_[c]);m=np.array([m_[c] for c in nomi]);vivo=rn=='bardella' and sum((oggi-h['al']).days<=45 for k,v in PB.items() if 'bardella' in k for h in v)>=(1 if fatto else 3)   # sondaggi recenti su Bardella al ballottaggio: allora valgono i suoi
+    come=[c if vivo or c!='bardella' else 'le-pen' for c in nomi];R,E=Z.medie(PB,come,oggi.toordinal(),rn_)
+    if rn=='bardella' and not vivo:
         i=nomi.index(rn);j=[k for k in range(len(nomi)) if k!=i];R[i,j]+=piu;R[j,i]-=piu;E[i,j]=E[j,i]=np.hypot(E[i,j],sb)
     if fatto:
         if set(sorted(fatto,key=lambda c:-fatto[c])[:2])-set(nomi):return None
         X=np.tile([fatto.get(c,0.) for c in nomi],(n,1));nuovi=any(h['al']>=VOTO27 for h in PB.get(tuple(sorted(sorted(fatto,key=lambda c:-fatto[c])[:2])),[]));base=X[0] if nuovi else m
     else:
         extra=[max(0,e_[c]**2-.8**2)**.5 if c=='bardella' else 0. for c in nomi]   # il passaggio da Le Pen a Bardella e' un'incertezza che la storia non contiene
-        X=con_piccoli(correggi(m,nomi,giorni,t['sinistra']),giorni,(t['a'],t['b']),n,extra);base=m   # base: le medie non corrette, su cui e' misurato il legame
+        X=ordinati(correggi(m,nomi,giorni,t['sinistra']),giorni,(t['a'],t['b']),n,extra);base=m   # base: le medie non corrette, su cui e' misurato il legame
     T=primi_due(X);q=Z.simula(X,base,T,R,E,g2,par2);w=np.where(q>50,T[:,0],T[:,1]);primo=X.argmax(1)
     alto=np.sort(X,axis=1)[:,::-1][:,:3]
     for i,c in enumerate(nomi):
