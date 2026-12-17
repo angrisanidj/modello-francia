@@ -133,7 +133,7 @@ async function salvaImmagine(nome,titolo,sotto,blocchi,fonte){
     const [,,lw,lh]=s.getAttribute('viewBox').split(' ').map(Number),h=w*lh/lw;k.setAttribute('width',w);k.setAttribute('height',h);k.setAttribute('xmlns','http://www.w3.org/2000/svg');const i=new Image;i.onload=()=>ok({i,h});i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(k))})));
   const alt=[];for(let r=0;r<Math.ceil(n/col);r++)alt.push(Math.max(...im.slice(r*col,r*col+col).map(q=>q.h))+(blocchi[r*col][0]?44:0)+36);
   const righe=[];x.font=`400 27px ${v('--sans')}`;sotto.split(' ').forEach(p=>{const u=righe.at(-1);if(u!=null&&x.measureText(u+' '+p).width<W-2*M)righe[righe.length-1]=u+' '+p;else righe.push(p)});
-  const su=150+righe.length*36;cv.width=W;cv.height=su+alt.reduce((a,b)=>a+b,0)+70;x.fillStyle=v('--bg');x.fillRect(0,0,W,cv.height);['#1f3f9e','#fff','#e1000f'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*W/3,0,W/3+1,12)});
+  const su=150+righe.length*36;cv.width=W;cv.height=su+alt.reduce((a,b)=>a+b,0)+70;x.fillStyle=v('--bg');x.fillRect(0,0,W,cv.height);['#3558d4','#fff','#e1000f'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*W/3,0,W/3+1,12)});
   x.fillStyle=v('--fg');x.font=`600 50px ${v('--serif')}`;x.fillText(titolo,M,96);x.fillStyle=v('--mut');x.font=`400 27px ${v('--sans')}`;righe.forEach((r,i)=>x.fillText(r,M,142+i*36));
   let y=su;alt.forEach((h,r)=>{for(let k=0;k<col;k++){const j=r*col+k;if(!im[j])break;const X=M+k*(w+50),d=blocchi[j][0]?44:0;if(d){x.fillStyle=v('--fg');x.font=`600 28px ${v('--sans')}`;x.fillText(blocchi[j][0],X,y+26)}x.drawImage(im[j].i,X,y+d,w,im[j].h)}y+=h});
   x.fillStyle=v('--mut');x.font=`400 23px ${v('--sans')}`;x.fillText(fonte,M,cv.height-32);

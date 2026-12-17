@@ -50,6 +50,8 @@ Modello previsionale per le elezioni francesi 2027. Autore: Daniele Angrisani. T
 
 ## Pagina e immagini
 - Stile della stessa famiglia del modello Germania: solo tema scuro, striscia tricolore, Newsreader e Source Sans 3. Il pannello non carica nulla da altri siti, nemmeno i caratteri.
+- Sfondo blu notte (scelta di Daniele, 17 dicembre 2026). I colori stanno nelle variabili di `comune.css`; fuori dalle variabili restano solo `.card`, `.rimando`, la sfumatura di `body` e `theme-color`: cambiarli insieme. Gli effetti al passaggio del mouse vanno dentro `@media(hover:hover)`, altrimenti sul telefono restano accesi dopo il tocco.
+- Pagina `candidati.html` (`candidati.js`, `candidati.css`, dati in `dati/candidati.json`, compilato a mano): data e video dell'annuncio, programma su quattro temi uguali per tutti, ritirati, non dichiarati. Ogni frase ha una fonte aperta e controllata; senza fonte resta vuoto, mai riempire. Dopo ogni modifica aggiornare `verificato`. Frasi descrittive, senza giudizi.
 - Cinque candidati hanno un colore fisso (`COL` in `comune.js`), gli altri sono grigi e sempre con il nome accanto.
 - `immagini/`: foto e loghi da Wikimedia Commons, solo con licenza libera o pubblico dominio. Autori e licenze in fondo a `index.html`: ogni immagine nuova va aggiunta li' e in `PARTITI`. Villepin senza logo (autore ignoto). Chi non ha la foto ha le iniziali. `anteprima.png` (social) non contiene numeri, cosi' non invecchia.
 - Filtri dei sondaggi (istituto, candidato, periodo): valgono in tutte le schede, e il numero accanto a ogni scheda conta le ipotesi rimaste.

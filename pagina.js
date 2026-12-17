@@ -110,7 +110,7 @@ const piu=(v,d=1)=>(v>0?'+':v<0?'−':'')+num(Math.abs(v),d);
 const V={periodo:0,confronto:30,scelti:null};                                     // scelte del lettore nella sezione sulla media
 function probabilita(J,k,nomeSc){
   const n=J.nomi,P=[...(J.previsioni[k]||[])].sort((a,b)=>b.passa-a.passa),v=P.filter(x=>x.passa>=1).map(x=>[x.id,n[x.id],x.passa]),z=P.filter(x=>x.passa<1);
-  $('p1').hidden=$('sim').hidden=false;volti($('passa'),v);if(z.length)$('passa').append(el('p',`Sotto l'1%: ${z.map(x=>n[x.id]).join(', ')}.`,'m'));
+  $('p1').hidden=$('sim').hidden=false;volti($('passa'),v);$('passa').querySelectorAll('.chi .n').forEach((e,i)=>{const a=el('a',e.textContent);a.href='candidati.html#'+v[i][0];a.style.color='inherit';e.replaceChildren(a)});if(z.length)$('passa').append(el('p',`Sotto l'1%: ${z.map(x=>n[x.id]).join(', ')}.`,'m'));
   salva('im1','probabilita','Chi può arrivare al ballottaggio in Francia',`Probabilità di passare il primo turno. ${nomeSc}. Aggiornato al ${lungo(J.data)}.`,async()=>[['',await svgBarre(v)]]);
   const Z=J.senza?.[k],b=Z&&Z.melenchon!=null&&P.find(x=>x.id=='melenchon'),altri=b?P.filter(x=>x!=b&&Math.abs((Z[x.id]||0)-x.passa)>=5).map(x=>`${n[x.id]} ${su100(Z[x.id]||0)} invece di ${su100(x.passa)}`):[];
   $('corr').hidden=!(b&&b.passa-Z.melenchon>=5);if(!$('corr').hidden)$('corr').textContent=`Una parte del risultato dipende da una correzione: nelle sue tre campagne, a mesi dal voto, i sondaggi sottovalutavano Mélenchon. Senza, passerebbe ${su100(Z.melenchon)} volte su 100 invece di ${su100(b.passa)}${altri.length?'; '+altri.join(', '):''}.`;
@@ -176,6 +176,6 @@ Promise.all([prendi('dati/pubblico.json','json'),sondaggi.catch(()=>null)]).then
     assistenti(richiesta(J,k,J.scenari[s]));$('s7').hidden=false;indice()};
   $('sc').onchange=$('rn').onchange=()=>{const u=new URL(location);u.searchParams.set('scenario',$('sc').value);u.searchParams.set('rn',$('rn').value);history.replaceState(null,'',u);disegna()};disegna();
   let largo=innerWidth;addEventListener('resize',()=>{if(innerWidth!=largo){largo=innerWidth;disegna()}});          // sul telefono la barra degli indirizzi cambia solo l'altezza
-  if(F<3)new IntersectionObserver(([e])=>$('fissa').classList.toggle('su',!e.isIntersecting&&e.boundingClientRect.top<0)).observe($('kpi'));
-  if(location.hash)document.getElementById(location.hash.slice(1))?.scrollIntoView();
+  if(F<3)new IntersectionObserver(([e])=>$('fissa').classList.toggle('su',!e.isIntersecting&&!$('kpi').hidden),{rootMargin:'0px 0px 99999px 0px'}).observe($('kpi'));   // il margine sotto conta anche i salti: in cima la barra si spegne sempre
+  if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e?.tagName=='DETAILS')e.open=true;e?.scrollIntoView({behavior:'instant'})}
 }).catch(e=>{console.error(e);indice();$('agg').textContent='Le probabilità non sono disponibili in questo momento. Qui sotto trovi i sondaggi.'});

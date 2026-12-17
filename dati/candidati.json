@@ -1,0 +1,597 @@
+{
+ "verificato": "2026-12-17",
+ "temi": {
+  "lavoro": "Pensioni e lavoro",
+  "tasse": "Tasse e spesa pubblica",
+  "sicurezza": "Immigrazione e sicurezza",
+  "europa": "Europa ed esteri"
+ },
+ "candidati": [
+  {
+   "id": "le-pen",
+   "nome": "Marine Le Pen",
+   "partito": "Rassemblement national",
+   "data": "2026-07-07",
+   "come": "In diretta al telegiornale delle 20 di TF1, la sera della condanna in appello. Ha fatto ricorso in Cassazione.",
+   "video": "https://www.youtube.com/watch?v=rVk83pMrE4M",
+   "canale": "Le Monde",
+   "fonte": "https://fr.euronews.com/my-europe/2026/07/07/je-suis-candidate-a-lelection-presidentielle-annonce-marine-le-pen-sur-tf1",
+   "nota_fonte": "https://fr.euronews.com/2026/12/10/le-pourvoi-en-cassation-de-marine-le-pen-devrait-se-tenir-le-4-mars-prochain",
+   "nota": "Può correre solo se la condanna non la esclude: l’udienza in Cassazione è prevista il 4 marzo, la decisione circa quattro settimane dopo.",
+   "nascita": 1968,
+   "incarico": "Deputata del Pas-de-Calais",
+   "precedenti": [
+    2012,
+    2017,
+    2022
+   ],
+   "programma_url": "https://www.marinelepen.com/",
+   "programma_stato": "sito",
+   "temi": {
+    "lavoro": {
+     "t": "Abrogare la riforma del 2023 dal 2028. In pensione tra 60 e 62 anni con un minimo da 40 a 42 anni di contributi, più una quota obbligatoria a capitalizzazione.",
+     "u": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen",
+     "d": "2026-11-17"
+    },
+    "tasse": {
+     "t": "Risparmi netti per 140 miliardi entro il 2032 e almeno 30 miliardi netti di tagli alle imposte.",
+     "u": "https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france",
+     "d": "2026-10-06"
+    },
+    "sicurezza": {
+     "t": "Un referendum costituzionale sull’immigrazione subito dopo l’elezione. Fine dello ius soli, promessa in un comizio a Mayotte.",
+     "u": "https://la1ere.franceinfo.fr/mayotte/fregate-en-mer-fin-du-droit-du-sol-plus-de-crise-de-l-eau-dans-18-mois-les-annonces-de-marine-le-pen-lors-de-son-meeting-a-boueni-1767023.html",
+     "d": "2026-12-13"
+    },
+    "europa": {
+     "t": "Ridurre il contributo netto all’Unione e chiudere entro sei mesi gli aiuti finanziari bilaterali all’Ucraina.",
+     "u": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-nations-de-marine-le-pen/",
+     "d": "2026-12-09"
+    }
+   }
+  },
+  {
+   "id": "melenchon",
+   "nome": "Jean-Luc Mélenchon",
+   "partito": "La France insoumise",
+   "data": "2026-05-03",
+   "come": "Al telegiornale delle 20 di TF1, dopo il via libera degli eletti del partito.",
+   "video": "https://www.youtube.com/watch?v=uWZqn5IA0Cw",
+   "canale": "TF1",
+   "fonte": "https://www.lemonde.fr/politique/article/2026/05/03/jean-luc-melenchon-annonce-etre-candidat-a-l-election-presidentielle-pour-la-quatrieme-fois-sur-une-ligne-toujours-plus-antisysteme_6685247_823448.html",
+   "nascita": 1951,
+   "incarico": "Fondatore della France insoumise, senza mandati elettivi dal 2022",
+   "precedenti": [
+    2012,
+    2017,
+    2022
+   ],
+   "programma_url": "https://melenchon2027.fr/programme/livre",
+   "programma_stato": "completo",
+   "temi": {
+    "lavoro": {
+     "t": "Salario minimo subito a 1.700 euro netti. In pensione a 60 anni con 40 di contributi, come obiettivo finale.",
+     "u": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841",
+     "d": "2026-11-06"
+    },
+    "tasse": {
+     "t": "Ripristinare l’imposta sul patrimonio, 14 scaglioni per l’imposta sul reddito, un tetto di 12 milioni alle eredità.",
+     "u": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841",
+     "d": "2026-11-06"
+    },
+    "sicurezza": {
+     "t": "Regolarizzare chi, senza documenti, lavora, studia o ha figli a scuola. Permesso di dieci anni come regola, chiusura dei centri di trattenimento.",
+     "u": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3",
+     "d": "2026-11-06"
+    },
+    "europa": {
+     "t": "Uscita graduale dalla Nato, a partire dal comando integrato e dopo un voto dell’Assemblea, come scritto nell’accordo con gli ecologisti.",
+     "u": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les",
+     "d": "2026-12-01"
+    }
+   }
+  },
+  {
+   "id": "lisnard",
+   "nome": "David Lisnard",
+   "partito": "Nouvelle Énergie",
+   "data": "2026-03-31",
+   "come": "Al telegiornale delle 20 di France 2, lo stesso giorno in cui ha lasciato Les Républicains.",
+   "video": "https://www.youtube.com/watch?v=2l8_TtAiRuI",
+   "canale": "franceinfo",
+   "fonte": "https://www.franceinfo.fr/elections/presidentielle/le-maire-de-cannes-david-lisnard-annonce-sa-candidature-a-l-election-presidentielle-et-officialise-son-depart-des-republicains_7907063.html",
+   "nascita": 1969,
+   "incarico": "Sindaco di Cannes e presidente dell’associazione dei sindaci di Francia",
+   "precedenti": [],
+   "programma_url": "https://www.unenouvelleenergie.fr/notre-programme/",
+   "programma_stato": "parziale",
+   "temi": {
+    "lavoro": {
+     "t": "Una quota di pensione a capitalizzazione, obbligatoria e individuale. L’età di uscita si sceglie, in base ai contributi versati.",
+     "u": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
+     "d": "2026-12-14"
+    },
+    "tasse": {
+     "t": "Tagliare la spesa di 80 miliardi nel 2028 e 450.000 posti pubblici in cinque anni. Contributo sociale dei lavoratori ridotto di tre punti.",
+     "u": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
+     "d": "2026-12-14"
+    },
+    "sicurezza": {
+     "t": "Dividere per otto i permessi di soggiorno, con quote. Alcuni aiuti sociali solo dopo dieci anni di residenza, 20.000 posti in carcere.",
+     "u": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
+     "d": "2026-12-14"
+    },
+    "europa": {
+     "t": "Una deroga alle regole europee su asilo e immigrazione, sul modello danese. Restare nella Nato e continuare gli aiuti militari all’Ucraina.",
+     "u": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-projets-de-david-lisnard/",
+     "d": "2026-12-14"
+    }
+   }
+  },
+  {
+   "id": "philippe",
+   "nome": "Édouard Philippe",
+   "partito": "Horizons",
+   "data": "2024-09-03",
+   "come": "In un’intervista scritta al settimanale Le Point: dell’annuncio non esiste un video, questo è il servizio del giorno dopo.",
+   "video": "https://www.youtube.com/watch?v=ItyBrWktlKU",
+   "canale": "France 24",
+   "fonte": "https://www.lepoint.fr/politique/exclusif-edouard-philippe-je-serai-candidat-a-la-prochaine-election-presidentielle-03-09-2024-2569359_20.php",
+   "nascita": 1970,
+   "incarico": "Sindaco di Le Havre, ex primo ministro",
+   "precedenti": [],
+   "programma_url": "https://www.edouardphilippe.fr/programme",
+   "programma_stato": "parziale",
+   "temi": {
+    "lavoro": {
+     "t": "Portare in meno di dieci anni la pensione a 65 anni e i contributi a 45. Capitalizzazione collettiva per tutti i dipendenti.",
+     "u": "https://www.edouardphilippe.fr/programme/retraites",
+     "d": "2026-11-18"
+    },
+    "tasse": {
+     "t": "Deficit sotto il 2,5% del Pil con circa 150 miliardi di risparmi. 250.000 posti pubblici in meno, nessuna nuova imposta.",
+     "u": "https://www.edouardphilippe.fr/programme/comptes-publics",
+     "d": "2026-11-18"
+    },
+    "sicurezza": {
+     "t": "Dimezzare i permessi di soggiorno, sospendere i ricongiungimenti familiari, 30.000 nuovi posti in carcere, ritorno delle pene minime.",
+     "u": "https://www.publicsenat.fr/actualites/politique/capitalisation-suppression-de-250-000-postes-de-fonctionnaires-autonomie-des-ecoles-fin-des-35-heures-aides-pour-les-familles-edouard-philippe-presente-son-projet-massif-et",
+     "d": "2026-11-18"
+    },
+    "europa": {
+     "t": "Almeno l’1% del Pil dei Paesi europei per armi prodotte in Europa. Sostegno all’Ucraina e sua futura adesione alla Nato.",
+     "u": "https://www.edouardphilippe.fr/programme/defense",
+     "d": "2026-11-18"
+    }
+   }
+  },
+  {
+   "id": "glucksmann",
+   "nome": "Raphaël Glucksmann",
+   "partito": "Place publique, sostenuto dal Partito socialista",
+   "data": "2026-08-23",
+   "come": "Con una lettera ai francesi su Ouest-France e al telegiornale delle 20 di TF1. L’11 ottobre ha vinto la primaria con il 66%.",
+   "video": "https://www.youtube.com/watch?v=gQHp-avQeMk",
+   "canale": "canale del candidato",
+   "fonte": "https://x.com/placepublique_/status/2091606302208188551",
+   "nascita": 1979,
+   "incarico": "Deputato europeo e copresidente di Place publique",
+   "precedenti": [],
+   "programma_url": "https://glucks2027.fr/revolution-ecologique/",
+   "programma_stato": "parziale",
+   "temi": {
+    "lavoro": {
+     "t": "Abrogare la riforma delle pensioni del 2023 e riportare l’età legale a 62 anni.",
+     "u": "https://lcp.fr/actualites/glucksmann-faure-royal-maurel-guedj-quelles-differences-entre-les-candidats-a-la",
+     "d": "2026-10-09"
+    },
+    "tasse": {
+     "t": "Un prelievo una tantum del 5% sui patrimoni oltre 100 milioni. 200 miliardi di investimenti pubblici per uscire dalle energie fossili.",
+     "u": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique",
+     "d": "2026-11-09"
+    },
+    "sicurezza": {
+     "t": "Regolarizzare chi lavora senza documenti da almeno sei mesi negli ultimi due anni, come in una proposta di legge socialista.",
+     "u": "https://lcp.fr/actualites/il-faut-sortir-de-l-hypocrisie-les-deputes-ps-defendent-un-texte-pour-regulariser-300000",
+     "d": "2026-11"
+    },
+    "europa": {
+     "t": "Estendere la protezione nucleare francese ai partner europei, con la decisione a Parigi. Debito comune, confisca dei beni russi congelati.",
+     "u": "https://www.sauvonsleurope.eu/raphael-glucksmann-je-ne-ferai-pas-campagne-en-mexcusant-detre-europeen/",
+     "d": "2026-12-08"
+    }
+   }
+  },
+  {
+   "id": "retailleau",
+   "nome": "Bruno Retailleau",
+   "partito": "Les Républicains",
+   "data": "2026-02-12",
+   "come": "Con un messaggio agli eletti del partito e un discorso. Il 19 aprile gli iscritti lo hanno designato candidato.",
+   "video": "https://www.youtube.com/watch?v=l6huvMj7Vgw",
+   "canale": "BFMTV",
+   "fonte": "https://www.lemonde.fr/politique/article/2026/04/19/presidentielle-2027-bruno-retailleau-designe-candidat-des-republicains-par-les-adherents-du-parti-au-cours-d-une-consultation_6681477_823448.html",
+   "nascita": 1960,
+   "incarico": "Presidente dei Républicains e senatore della Vandea",
+   "precedenti": [],
+   "programma_url": "https://www.avecretailleau.fr/projet",
+   "programma_stato": "parziale",
+   "temi": {
+    "lavoro": {
+     "t": "In pensione dai 63 anni con una riduzione del 7% per ogni anno di anticipo, senza riduzioni dai 65. Poi l’età segue la speranza di vita.",
+     "u": "https://www.avecretailleau.fr/projet/mesure/d",
+     "d": "2026-10-15"
+    },
+    "tasse": {
+     "t": "Risparmi per 197 miliardi entro il 2032: 146 per ridurre il deficit, 51 restituiti a famiglie e imprese, senza aumenti di imposte.",
+     "u": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de",
+     "d": "2026-10-12"
+    },
+    "sicurezza": {
+     "t": "Portare da 1,6 a circa 4 miliardi l’anno i fondi contro l’immigrazione irregolare. Fino a 24 mesi di trattenimento per i profili pericolosi.",
+     "u": "https://www.avecretailleau.fr/projet/mesure/faire-du-depart-force-et-immediat-la-regle",
+     "d": "2026-11-30"
+    },
+    "europa": {
+     "t": "Non applicare norme e sentenze europee contrarie alla Costituzione o fuori dalle competenze dei trattati, senza uscire dall’Unione.",
+     "u": "https://www.avecretailleau.fr/projet/mesure/investir-toutes-les-autorites-publiques-francaises-du",
+     "d": "2026-09-22"
+    }
+   }
+  },
+  {
+   "id": "attal",
+   "nome": "Gabriel Attal",
+   "partito": "Renaissance",
+   "data": "2026-05-22",
+   "come": "In un incontro con i cittadini a Mur-de-Barrez, un comune rurale dell’Aveyron.",
+   "video": "https://www.youtube.com/watch?v=_z-DY3UM7Nw",
+   "canale": "TF1",
+   "fonte": "https://x.com/GabrielAttal/status/2057784273864663155",
+   "nascita": 1989,
+   "incarico": "Segretario generale di Renaissance e deputato degli Hauts-de-Seine, ex primo ministro",
+   "precedenti": [],
+   "programma_url": "https://attalpresident.fr/programme",
+   "programma_stato": "parziale",
+   "temi": {
+    "lavoro": {
+     "t": "Abolire l’età legale della pensione: conta solo la durata dei contributi, con riduzioni o maggiorazioni.",
+     "u": "https://attalpresident.fr/programme/mesures/retraite-duree-cotisation",
+     "d": "2026-08-27"
+    },
+    "tasse": {
+     "t": "Nessun aumento di imposte per cinque anni e 150 miliardi di risparmi, circa due terzi dalla spesa sociale.",
+     "u": "https://attalpresident.fr/programme/mesures/aucune-hausse-impots",
+     "d": "2026-07-03"
+    },
+    "sicurezza": {
+     "t": "Quote vincolanti per l’immigrazione di lavoro, votate dal Parlamento ogni due anni per mestiere, origine geografica e nazionalità.",
+     "u": "https://attalpresident.fr/programme/mesures/quotas-migratoires-revises",
+     "d": "2026-09-06"
+    },
+    "europa": {
+     "t": "Avviare gli «Stati Uniti d’Europa» con i Paesi volontari: bilancio e Tesoro comuni, presidente eletto a suffragio universale.",
+     "u": "https://attalpresident.fr/programme/mesures/etats-unis-d-europe",
+     "d": "2026-09-17"
+    }
+   }
+  },
+  {
+   "id": "villepin",
+   "nome": "Dominique de Villepin",
+   "partito": "La France humaniste",
+   "data": "2026-11-20",
+   "come": "In una conferenza stampa a Parigi.",
+   "video": "https://www.youtube.com/watch?v=in0zfDDJECI",
+   "canale": "BFMTV",
+   "fonte": "https://www.franceinfo.fr/elections/dominique-de-villepin-annonce-sa-candidature-a-l-election-presidentielle-evoquant-une-decision-lourde-difficile_8292431.html",
+   "nascita": 1953,
+   "incarico": "Fondatore della France humaniste, ex primo ministro",
+   "precedenti": [],
+   "programma_url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/",
+   "programma_stato": "completo",
+   "temi": {
+    "lavoro": {
+     "t": "Pensione su tre livelli obbligatori: minimo statale, sistema a punti, capitalizzazione pubblica. Età di uscita libera, referendum nell’aprile 2028.",
+     "u": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html",
+     "d": "2026-11-20"
+    },
+    "tasse": {
+     "t": "Passare da oltre 400 tasse a nove imposte ed eliminare in cinque anni tutte le agevolazioni fiscali e sociali.",
+     "u": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-5.html",
+     "d": "2026-11-20"
+    },
+    "sicurezza": {
+     "t": "Una legge pluriennale con obiettivi annuali sull’immigrazione per categoria, dopo un anno di consultazione.",
+     "u": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
+     "d": "2026-11-20"
+    },
+    "europa": {
+     "t": "Creare un consiglio di sicurezza europeo con Germania, Spagna, Italia e Polonia, aperto agli altri Paesi che vogliono partecipare.",
+     "u": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html",
+     "d": "2026-11-20"
+    }
+   }
+  },
+  {
+   "id": "zemmour",
+   "nome": "Éric Zemmour",
+   "partito": "Reconquête",
+   "data": "2026-09-17",
+   "come": "Su BFMTV. Il 10 novembre ha confermato con un video sui suoi canali, che è quello collegato qui.",
+   "video": "https://www.youtube.com/watch?v=6qDUG34PYWo",
+   "canale": "canale del candidato",
+   "fonte": "https://www.lemonde.fr/politique/article/2026/11/10/eric-zemmour-confirme-sa-candidature-a-l-election-presidentielle_6808904_823448.html",
+   "nascita": 1958,
+   "incarico": "Presidente di Reconquête",
+   "precedenti": [
+    2022
+   ],
+   "programma_url": "https://www.ericzemmour.fr/priorites",
+   "programma_stato": "parziale",
+   "temi": {
+    "lavoro": {
+     "t": "In pensione a 64 anni, poi a 65. Passaggio graduale alla capitalizzazione per i nati dopo il 1980.",
+     "u": "https://www.politiquematin.fr/eric-zemmour-cnews-europe-1-retraite-65-ans-26-novembre-2026",
+     "d": "2026-11-26"
+    },
+    "tasse": {
+     "t": "Ridurre la spesa pubblica di 280 miliardi: metà per tagliare le imposte, metà per ridurre il deficit.",
+     "u": "https://www.politiquematin.fr/eric-zemmour-cnews-europe-1-retraite-65-ans-26-novembre-2026",
+     "d": "2026-11-26"
+    },
+    "sicurezza": {
+     "t": "Due milioni di immigrati in meno in cinque anni, un referendum sull’immigrazione, espulsione degli stranieri disoccupati da oltre sei mesi.",
+     "u": "https://www.rts.ch/info/monde/2026/article/presidentielle-francaise-eric-zemmour-annonce-sa-candidature-29412325.html",
+     "d": "2026-11-10"
+    },
+    "europa": null
+   }
+  },
+  {
+   "id": "roussel",
+   "nome": "Fabien Roussel",
+   "partito": "Parti communiste français",
+   "data": "2026-09-06",
+   "come": "Al telegiornale delle 20 di TF1, dopo il voto favorevole degli iscritti.",
+   "video": "https://www.youtube.com/watch?v=FMkiu_j6_Os",
+   "canale": "TF1",
+   "fonte": "https://www.lefigaro.fr/elections/presidentielles/candidats/presidentielle-2027-adoube-par-ses-militants-le-communiste-fabien-roussel-officialise-sa-candidature-en-solitaire-20260906",
+   "nascita": 1969,
+   "incarico": "Segretario nazionale del Partito comunista e sindaco di Saint-Amand-les-Eaux",
+   "precedenti": [
+    2022
+   ],
+   "programma_url": "https://www.fabienroussel2027.fr/",
+   "programma_stato": "parziale",
+   "temi": {
+    "lavoro": {
+     "t": "In pensione a 60 anni, salario minimo a 2.200 euro lordi, salari e pensioni agganciati all’inflazione.",
+     "u": "https://www.fabienroussel2027.fr/",
+     "d": null
+    },
+    "tasse": {
+     "t": "Ripristinare l’imposta sul patrimonio e tassare di più redditi finanziari e grandi società, per 80 miliardi l’anno compresa la lotta alla frode.",
+     "u": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
+     "d": "2026-11-12"
+    },
+    "sicurezza": {
+     "t": "Creare 60.000 posti di polizia, gendarmeria e dogana di prossimità, anche contro il narcotraffico.",
+     "u": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
+     "d": "2026-11-12"
+    },
+    "europa": {
+     "t": "Far uscire la Francia dalla Nato e congelare le spese militari.",
+     "u": "https://www.fabienroussel2027.fr/",
+     "d": null
+    }
+   }
+  },
+  {
+   "id": "dupont-aignan",
+   "nome": "Nicolas Dupont-Aignan",
+   "partito": "Debout la France",
+   "data": "2025-03-08",
+   "come": "In un incontro pubblico a Yerres. Il 19 settembre 2026 ha confermato in un’intervista al Journal du dimanche.",
+   "video": "https://www.youtube.com/watch?v=Q1fSxC4YkbI",
+   "canale": "canale del candidato",
+   "fonte": "https://x.com/CNEWS/status/1898398306721468472",
+   "nascita": 1961,
+   "incarico": "Presidente di Debout la France e sindaco di Yerres",
+   "precedenti": [
+    2012,
+    2017,
+    2022
+   ],
+   "programma_url": "https://www.debout-la-france.fr/notre-projet/",
+   "programma_stato": "parziale",
+   "temi": {
+    "lavoro": {
+     "t": "Salario minimo a 1.600 euro netti. 10.000 euro a ogni neonato francese, bloccati fino alla pensione in un fondo pubblico.",
+     "u": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Economie-et-finances-2026_12-15_-Livret.pdf",
+     "d": "2026-12-15"
+    },
+    "tasse": {
+     "t": "Iva a zero su 50 beni essenziali. Ogni anno 20 miliardi di risparmi dalle agenzie statali e 20 dalla frode sociale.",
+     "u": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Economie-et-finances-2026_12-15_-Livret.pdf",
+     "d": "2026-12-15"
+    },
+    "sicurezza": {
+     "t": "Uscire da Schengen, con 10.000 agenti in più alle frontiere. Abolire lo ius soli con un referendum.",
+     "u": "https://www.debout-la-france.fr/projet/immigration-et-assimilation/",
+     "d": "2026-12-10"
+    },
+    "europa": {
+     "t": "Un referendum sull’appartenenza all’Unione europea, niente più contributo netto francese, priorità al diritto nazionale.",
+     "u": "https://www.debout-la-france.fr/projet/affaires-europeennes/",
+     "d": null
+    }
+   }
+  },
+  {
+   "id": "arthaud",
+   "nome": "Nathalie Arthaud",
+   "partito": "Lutte ouvrière",
+   "data": "2025-12-08",
+   "come": "In una conferenza stampa a Parigi. Dell’annuncio non abbiamo trovato un video: questo è del 1° luglio 2026.",
+   "video": "https://www.youtube.com/watch?v=6ImKLQtD09Q",
+   "canale": "canale della candidata",
+   "fonte": "https://www.franceinfo.fr/politique/nathalie-arthaud/presidentielle-2027-nathalie-arthaud-porte-parole-de-lutte-ouvriere-annonce-sa-candidature_7665874.html",
+   "nascita": 1970,
+   "incarico": "Portavoce di Lutte ouvrière e insegnante",
+   "precedenti": [
+    2012,
+    2017,
+    2022
+   ],
+   "programma_url": "https://www.nathalie-arthaud.info/",
+   "programma_stato": "sito",
+   "temi": {
+    "lavoro": {
+     "t": "Salario minimo a 2.200 euro netti, salari e pensioni agganciati all’inflazione, lavoro ripartito fra tutti a parità di salario.",
+     "u": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+     "d": "2026-11-03"
+    },
+    "tasse": {
+     "t": "Abolire il segreto commerciale e bancario, rendere pubblici i conti delle imprese e i patrimoni privati.",
+     "u": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
+     "d": "2026-11-03"
+    },
+    "sicurezza": {
+     "t": "Regolarizzare tutti gli stranieri senza documenti, fermare le espulsioni, garantire la libertà di circolazione.",
+     "u": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure_caravane_2026-01_-_couleur.pdf",
+     "d": "2026-06-25"
+    },
+    "europa": {
+     "t": "Rifiutare ogni aumento delle spese militari e l’invio dei giovani in guerra.",
+     "u": "https://travailleur-alpin.fr/2026/12/11/presidentielle-nathalie-arthaud-lo-encore-candidate-pour-le-camp-des-travailleurs/",
+     "d": "2026-12-11"
+    }
+   }
+  },
+  {
+   "id": "riner",
+   "nome": "Teddy Riner",
+   "partito": "Senza partito",
+   "data": "2026-11-09",
+   "come": "Con un video sui suoi canali social.",
+   "video": "https://x.com/teddyriner/status/2119740524064322005",
+   "canale": "X",
+   "fonte": "https://www.rtl.fr/actu/politique/ni-de-droite-ni-de-gauche-teddy-riner-annonce-sa-candidature-a-la-presidentielle-2027-7900694163",
+   "nascita": 1989,
+   "incarico": "Judoka, cinque volte campione olimpico",
+   "precedenti": [],
+   "programma_url": "https://www.riner2027.fr/",
+   "programma_stato": "sito",
+   "temi": {
+    "lavoro": {
+     "t": "Riformare le pensioni senza escludere una quota a capitalizzazione. Permettere di lavorare oltre le 35 ore, senza abolirle.",
+     "u": "https://lcp.fr/actualites/retraites-salaires-securite-que-propose-teddy-riner-pour-la-presidentielle-444935",
+     "d": "2026-11-10"
+    },
+    "tasse": {
+     "t": "Abbassare i contributi sui salari e ridurre il debito spendendo meno. Non indica cifre.",
+     "u": "https://www.riner2027.fr/",
+     "d": null
+    },
+    "sicurezza": null,
+    "europa": {
+     "t": "Nessuna misura precisa. Ha detto di non voler più dare all’Ucraina denaro che la Francia non ha.",
+     "u": "https://fr.news.yahoo.com/semaine-horribilis-teddy-riner-douloureux-130129554.html",
+     "d": "2026-11-29"
+    }
+   }
+  },
+  {
+   "id": "polony",
+   "nome": "Natacha Polony",
+   "partito": "Senza partito",
+   "data": "2026-10-14",
+   "come": "Alla radio, su France Inter.",
+   "video": "https://www.youtube.com/watch?v=0w984HvdcjE",
+   "canale": "France Inter",
+   "fonte": "https://www.lefigaro.fr/elections/presidentielles/presidentielle-2027-je-suis-candidate-annonce-la-journaliste-natacha-polony-20261014",
+   "nascita": 1975,
+   "incarico": "Giornalista e saggista, ha diretto il settimanale Marianne",
+   "precedenti": [],
+   "programma_url": "https://www.npolony.fr/projet",
+   "programma_stato": "parziale",
+   "temi": {
+    "lavoro": {
+     "t": "250 euro netti in più al mese per i salari fino a 4.500 euro lordi. Pensioni sopra i 2.500 euro non adeguate all’inflazione.",
+     "u": "https://www.npolony.fr/projet/mesures",
+     "d": "2026-12"
+    },
+    "tasse": {
+     "t": "30 miliardi dalle agevolazioni fiscali e 5 da grandi patrimoni e successioni. Una tassa sui guadagni di intelligenza artificiale e robot.",
+     "u": "https://www.npolony.fr/projet/mesures",
+     "d": "2026-12"
+    },
+    "sicurezza": {
+     "t": "Carcere immediato dalla prima condanna per violenza o narcotraffico. Ricongiungimento familiare solo dopo cinque anni di residenza.",
+     "u": "https://www.npolony.fr/projet/mesures",
+     "d": "2026-12"
+    },
+    "europa": {
+     "t": "Rinegoziare gli accordi di Schengen e restare nell’euro.",
+     "u": "https://www.npolony.fr/projet",
+     "d": "2026-12"
+    }
+   }
+  }
+ ],
+ "ritirati": [
+  {
+   "id": "tondelier",
+   "nome": "Marine Tondelier",
+   "partito": "Les Écologistes",
+   "dal": "2025-10-22",
+   "ritiro": "2026-12-13",
+   "testo": "Ha rinunciato dopo che il 67% degli iscritti ha approvato l’accordo a sostegno di Mélenchon.",
+   "fonte": "https://www.rtl.fr/actu/politique/presidentielle-2027-les-ecologistes-valident-leur-ralliement-a-la-candidature-de-jean-luc-melenchon-67-des-militants-approuvent-l-accord-propose-par-marine-tondelier-7900706887"
+  },
+  {
+   "id": "bouamrane",
+   "nome": "Karim Bouamrane",
+   "partito": "Parti socialiste",
+   "dal": "2026-06-09",
+   "ritiro": "2026-12-03",
+   "testo": "Si è ritirato per sostenere Glucksmann.",
+   "fonte": "https://lcp.fr/actualites/presidentielle-2027-karim-bouamrane-le-maire-ps-de-saint-ouen-retire-sa-candidature-et"
+  },
+  {
+   "id": "ruffin",
+   "nome": "François Ruffin",
+   "partito": "Debout",
+   "dal": null,
+   "ritiro": "2026-11-21",
+   "testo": "Si è ritirato parlando di una campagna arrivata a un punto morto.",
+   "fonte": "https://www.bfmtv.com/politique/elections/presidentielle/presidentielle-2027-francois-ruffin-prend-acte-de-l-impasse-de-sa-campagne-et-annonce-retirer-sa-candidature_AD-202611210380.html"
+  },
+  {
+   "id": "faure",
+   "nome": "Olivier Faure",
+   "partito": "Parti socialiste",
+   "dal": null,
+   "ritiro": "2026-10-11",
+   "testo": "È stato battuto da Glucksmann alla primaria, con il 14% dei voti.",
+   "fonte": "https://www.lemonde.fr/election-presidentielle-2027/live/2026/10/11/en-direct-primaire-a-gauche-qui-de-raphael-glucksmann-olivier-faure-segolene-royal-emmanuel-maurel-ou-jerome-guedj-va-se-qualifier-pour-le-second-tour-suivez-les-resultats-du-premier-tour_6791926_6205049.html"
+  }
+ ],
+ "non_dichiarati": [
+  {
+   "id": "hollande",
+   "nome": "François Hollande",
+   "partito": "Parti socialiste",
+   "testo": "Non si è candidato. Dice di prepararsi e, secondo Le Monde, aspetta febbraio per vedere se Glucksmann convince.",
+   "fonte": "https://www.lemonde.fr/politique/article/2026/11/20/presidentielle-2027-francois-hollande-laisse-a-raphael-glucksmann-jusqu-a-fevrier-pour-convaincre_6813599_823448.html"
+  },
+  {
+   "id": "bardella",
+   "nome": "Jordan Bardella",
+   "partito": "Rassemblement national",
+   "testo": "Non è candidato: è il possibile sostituto se Marine Le Pen non potesse correre.",
+   "fonte": "https://www.lefigaro.fr/politique/jordan-bardella-au-figaro-ma-responsabilite-est-de-batir-le-programme-former-un-gouvernement-et-conquerir-une-majorite-20260712"
+  }
+ ]
+}
