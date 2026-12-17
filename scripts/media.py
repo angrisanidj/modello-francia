@@ -56,7 +56,7 @@ class Trasferimenti:
             R=[s.ix[c] for c in b];T=[s.ix[c] for c in a if c not in b]
             dati.append((R,T,np.array([a[c] for c in b]),np.array([a[c] for c in a if c not in b]),np.array([b[c]-a[c] for c in b]),2*p['passo']**2/12+.25))
         coppie=sorted({(t,r) for R,T,*_ in dati for t in T for r in R});pos={x:i for i,x in enumerate(coppie)}
-        for _ in range(60):                                                     # Gauss-Newton con vincolo morbido verso 1
+        for _ in range(60 if coppie else 0):                                    # Gauss-Newton con vincolo morbido verso 1
             A=np.eye(len(coppie))*rid;g=np.array([-rid*s.B[x] for x in coppie])
             for R,T,ya,yt,d,v in dati:
                 J=np.zeros((len(R),len(coppie)));e=d.copy()
@@ -96,14 +96,14 @@ def livello_grezzo(P,c):
     def f(t):
         d=max(20,min(abs(x-t) for x,_ in v));return float(np.mean([y for x,y in v if abs(x-t)<=d]))
     return f
-def osservazioni(P,scen,tr,livelli,da):
+def osservazioni(P,scen,tr,livelli,da,fuori=FUORI):
     """una osservazione per sondaggio, riportata allo scenario; livelli: {candidato: funzione del tempo} per chi manca dall'ipotesi"""
     out=[]
     for p in P:
         prove=[]
         for h in p['ip']:
             y=h['y']
-            if set(y)&FUORI:continue
+            if set(y)&fuori:continue
             via=[c for c in y if c not in scen];q={c:livelli[c](p['t']) if p['t']>=da[c] else 0. for c in scen if c not in y}
             if any(x>=PICCOLO for x in q.values()):continue
             m=sum(y[c] for c in via)+sum(q.values())
@@ -123,6 +123,7 @@ def scala(m):return (max(m,.5)*(100-max(m,.5)))**.5/10                         #
 class Curva:
     """livello(t) = passeggiata casuale; osservato = livello + effetto istituto + errore. Tutto gaussiano, soluzione esatta."""
     RW=np.geomspace(.01,.4,12);IST=np.geomspace(.05,.8,8);EXT=np.geomspace(.03,.6,6)
+    TIPICI=(.06,.25,.15);LIBERTA=.8                                            # valori di partenza di variabilita' nel tempo, tra istituti, residua; quanto ci si puo' allontanare
     def __init__(s,O,c,sig):
         O=[o for o in O if c in o['visti']];s.c=c;s.t=np.array([o['t'] for o in O]);s.y=np.array([o['y'][c] for o in O]);s.ist=[o['ist'] for o in O];s.n=len(O)
         s.m=float(s.y.mean());s.u=np.array([[a==b for b in s.ist] for a in s.ist],float);s.t0=s.t.min();s.k=scala(float(np.median(s.y[-10:])))
@@ -136,7 +137,7 @@ class Curva:
         best=None
         for rw,ist,ext in itertools.product(s.RW,s.IST,s.EXT):
             L=np.linalg.cholesky(s.K(rw,ist,ext));z=np.linalg.solve(L,s.y-s.m)
-            q=-.5*z@z-np.log(np.diag(L)).sum()-.5*sum((np.log(v/v0)/.8)**2 for v,v0 in((rw,.06),(ist,.25),(ext,.15)))
+            q=-.5*z@z-np.log(np.diag(L)).sum()-.5*sum((np.log(v/v0)/s.LIBERTA)**2 for v,v0 in zip((rw,ist,ext),s.TIPICI))
             if best is None or q>best[0]:best=(q,(rw,ist,ext))
         return best[1]
     def media(s,t,ist=None):
@@ -147,11 +148,11 @@ class Curva:
     def istituto(s,i):
         x=(s.par[1]*s.k)**2;k=x*np.array([a==i for a in s.ist],float);return float(k@s.a),float(max(1e-9,x-k@s.Ki@k))**.5
 
-def modello(P,scen,tr):
+def modello(P,scen,tr,fuori=FUORI):
     """curve dei candidati; tre giri, perche' il valore di chi manca da un'ipotesi si ricava dalle curve stesse"""
     da=comparsa(P);liv={c:livello_grezzo(P,c) for c in scen}
     for _ in range(3):
-        O=osservazioni(P,scen,tr,liv,da)
+        O=osservazioni(P,scen,tr,liv,da,fuori)
         if not all(any(c in o['visti'] for o in O) for c in scen):raise SystemExit('Candidato mai sondato nello scenario: '+' '.join(scen))
         cur={c:Curva(O,c,tr.sig) for c in scen};liv={c:(lambda t,k=k:max(0.,float(k.media(t)[0][0]))) for c,k in cur.items()}
     return O,cur

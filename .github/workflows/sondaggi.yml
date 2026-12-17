@@ -3,6 +3,12 @@ on:
   schedule:
     - cron: '17 7 * * *'
   workflow_dispatch:
+    inputs:
+      fase:
+        description: 'Fase della pagina pubblica: 1 solo chi passa il turno, 2 anche la previsione del primo turno'
+        type: choice
+        options: ['non cambiare', '1', '2']
+        default: 'non cambiare'
   issue_comment:
     types: [created]
 permissions:
@@ -24,12 +30,15 @@ jobs:
         with: {python-version: '3.12'}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-          pip install -q pdfplumber==0.11.* numpy==2.*
+          pip install -q pdfplumber==0.11.* numpy==2.* cryptography==51.*
       - name: Registra le risposte
         if: github.event_name == 'issue_comment'
         env:
           COMMENTO: ${{ github.event.comment.body }}
         run: python3 scripts/applica.py | tee /tmp/esito.md
+      - name: Cambia la fase
+        if: inputs.fase == '1' || inputs.fase == '2'
+        run: python3 scripts/pubblica.py --fase ${{ inputs.fase }}
       - run: python3 scripts/aggiorna.py
       - run: python3 scripts/avviso.py
       - name: Salva i dati
@@ -65,3 +74,11 @@ jobs:
           python3 scripts/media.py
           git add dati/medie.csv dati/effetti_istituto.csv
           git diff --cached --quiet || { git commit -qm "Media dei sondaggi: aggiornamento $(date +%F)"; git push -q; }
+      - name: Pagina pubblica e pannello
+        env:
+          MODELLO_CHIAVE: ${{ secrets.MODELLO_CHIAVE }}
+          MODELLO_TOKEN: ${{ secrets.MODELLO_TOKEN }}
+        run: |
+          python3 scripts/pubblica.py
+          git add dati/pubblico.json riservato
+          git diff --cached --quiet || { git commit -qm "Pagina: aggiornamento $(date +%F)"; git push -q; }

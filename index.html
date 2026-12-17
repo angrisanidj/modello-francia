@@ -1,33 +1,71 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Modello Francia 2027</title><meta name="description" content="Sondaggi verificati per le presidenziali francesi del 18 aprile e 2 maggio 2027">
-<style>
-:root{--bg:#fbfaf7;--fg:#1d2433;--mut:#5d6678;--line:#dcdfe6;--acc:#1f3f8f}
-@media(prefers-color-scheme:dark){:root{--bg:#12161f;--fg:#e9ecf3;--mut:#a0a9ba;--line:#2b3343;--acc:#8fb0ff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,sans-serif}
-main{max-width:920px;margin:auto;padding:32px 16px 48px}h1{font:700 30px/1.15 Georgia,serif;margin:0 0 8px;text-wrap:balance}h2{font:700 20px/1.3 Georgia,serif;margin:32px 0 4px}
-p{margin:0 0 12px;max-width:65ch}.m{color:var(--mut);font-size:14px}a{color:var(--acc)}.w{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th{color:var(--mut);font-weight:600}th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
-</style></head><body><main>
-<h1>Modello Francia 2027</h1>
-<p>Presidenziali francesi: primo turno il 18 aprile 2027, ballottaggio il 2 maggio. Il modello è in preparazione e non ci sono ancora previsioni. Qui trovi i sondaggi già verificati.</p>
-<p class="m" id="s">Carico i sondaggi…</p>
-<h2>Primo turno, ultimi sondaggi verificati</h2>
-<p class="m">Percentuali sui voti espressi, nell'ipotesi principale di ogni sondaggio. La base è il numero di intervistati su cui sono calcolate; ≈ indica una base calcolata o stimata.</p>
-<div class="w"><table><thead><tr id="h"></tr></thead><tbody id="b"></tbody></table></div>
-<p class="m" style="margin-top:20px">Fonte: <a href="https://sondax.fr">Sondax</a>, d'après Wikipédia, con verifiche e correzioni sulle schede della <a href="https://www.commission-des-sondages.fr/notices/">Commission des sondages</a>. <a href="dati/sondaggi.csv">Scarica i dati</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>).</p>
-</main><script>
+<title>Modello Francia 2027</title><meta name="description" content="Presidenziali francesi 2027: chi può arrivare al ballottaggio, medie dei sondaggi e sondaggi verificati">
+<link rel="stylesheet" href="comune.css"></head><body><main>
+<h1 id="tit">Chi può arrivare al ballottaggio in Francia</h1>
+<p>Presidenziali francesi: primo turno il 18 aprile 2027, ballottaggio il 2 maggio.</p>
+<p class="m" id="agg"></p>
+<div class="f" id="fil" hidden><label>Chi si candida al centro e a destra<select id="sc"></select></label><label>Candidato del Rassemblement national<select id="rn"><option value="le-pen">Marine Le Pen</option><option value="bardella">Jordan Bardella</option></select></label></div>
+<section id="p1" hidden><h2>Probabilità di passare al secondo turno</h2><p class="m">In quante simulazioni su cento ogni candidato arriva tra i primi due. Passano in due, quindi la somma è 200%.</p><div id="passa"></div><h3 style="margin-top:28px">Come sono andate le simulazioni</h3><p class="m">Ogni barra raggruppa le simulazioni secondo i punti che separano il candidato dalla soglia per il ballottaggio. A destra della riga passa, a sinistra è fuori.</p><div id="isto" class="ist"></div><p class="m" id="nb" style="margin-top:12px" hidden>Con Bardella i numeri sono ricavati da quelli di Le Pen: i sondaggi su di lui sono pochi e vecchi di mesi.</p></section>
+<section id="p2" hidden><h2>La previsione del primo turno</h2><p class="m">Percentuale dei voti. Il punto è il valore centrale, la barra spessa contiene il risultato in metà delle simulazioni, quella sottile in nove su dieci.</p><div id="forc"></div><details><summary>Mostra i numeri</summary><div id="forct"></div></details></section>
+<section id="p3" hidden><h2>La previsione del ballottaggio</h2><div id="ball"></div></section>
+<section id="prova" hidden><h2>Metti alla prova la previsione</h2><p class="m"><span id="pt"></span> I comandi non cambiano la previsione del modello: mostrano quanto è fragile.</p><div class="qui"></div></section>
+<section id="s1" hidden><h2>La media dei sondaggi</h2><p class="m">Percentuale al primo turno con Le Pen candidata, corretta per le differenze abituali tra istituti. Non è una previsione del voto.</p><div id="med"></div></section>
+<section id="s2" hidden><h2>I sondaggi sui ballottaggi</h2><p class="m">Ultimi sondaggi per ogni sfida, negli ultimi 90 giorni. Ogni cerchio è un sondaggio, quello pieno è il più recente. Sono sondaggi, non previsioni.</p><div id="duelli"></div></section>
+<h2>Gli ultimi sondaggi verificati</h2><p class="m" id="s">Carico i sondaggi…</p><div id="tab"></div>
+<p class="m" style="margin-top:8px">Percentuali sui voti espressi, nell'ipotesi principale di ogni sondaggio. La base è il numero di intervistati su cui sono calcolate; ≈ indica una base calcolata o stimata.</p>
+<h2>Come funziona</h2>
+<p>Il modello fa la media dei sondaggi verificati, dando più peso ai recenti. Poi simula il voto migliaia di volte, con errori grandi quanto quelli commessi dai sondaggi francesi alla stessa distanza dal voto, dal 2002 al 2022.</p>
+<p>Corregge anche un errore che si è ripetuto. Nel 2012, 2017 e 2022, a mesi dal voto, i sondaggi sottovalutavano Mélenchon e davano troppo ai socialisti. Per questo la sua probabilità è più alta di quanto suggerisca la media. La correzione si basa su poche elezioni e si riduce con l'avvicinarsi del voto.</p>
+<p>A mesi dal voto i sondaggi hanno sbagliato spesso, e di molto. Per questo le probabilità sono ordini di grandezza e cambieranno. L'incertezza si riduce man mano che il voto si avvicina.</p>
+<p>Il modello è stato provato sulle cinque elezioni passate, ognuna prevista con le regole ricavate dalle altre quattro. <span id="cop"></span> Le grandi sorprese, come quella del 2002, restano quasi imprevedibili.</p>
+<p class="m" style="margin-top:20px">Fonte: <a href="https://sondax.fr">Sondax</a>, d'après Wikipédia, con verifiche e correzioni sulle schede della <a href="https://www.commission-des-sondages.fr/notices/">Commission des sondages</a>. Elaborazione di Daniele Angrisani. <a href="dati/sondaggi.csv">Scarica i dati</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>).</p>
+</main><script src="comune.js"></script><script>
 const C=[['le-pen','Le Pen'],['melenchon','Mélenchon'],['lisnard','Lisnard'],['glucksmann','Glucksmann'],['philippe','Philippe']];
 const riga=l=>{const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const x=l[i];if(q){if(x=='"'){if(l[i+1]=='"'){c+='"';i++}else q=false}else c+=x}else if(x=='"')q=true;else if(x==','){o.push(c);c=''}else c+=x}o.push(c);return o};
-const cella=(tr,t,tag='td')=>{const e=document.createElement(tag);e.textContent=t;tr.append(e)};
-const it=x=>String(x).replace('.',',');const g=d=>new Date(d+'T12:00').toLocaleDateString('it-IT',{day:'numeric',month:'short'});
-['Istituto','Rilevazione','Base',...C.map(c=>c[1])].forEach(t=>cella(document.getElementById('h'),t,'th'));
+
+function duelli(J){
+  const n=J.nomi,d=$('duelli'),W=larga(d),L=W<520?150:200,P=34,H=J.ballottaggi.length*P+26;
+  const v=J.ballottaggi.flatMap(b=>b.sondaggi.map(q=>q[2])),a=Math.min(40,Math.floor(Math.min(...v)/10)*10),z=Math.max(60,Math.ceil(Math.max(...v)/10)*10);
+  const x=v=>L+(v-a)/(z-a)*(W-L-16),s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Sondaggi sui ballottaggi. I valori sono nella tabella.'}),g=el('div',null,'g');
+  for(let v=a;v<=z;v+=10)s.append(sv('line',{x1:x(v),x2:x(v),y1:0,y2:H-22,stroke:v==50?'var(--mut)':'var(--line)',...(v==50?{'stroke-width':1.5,'stroke-dasharray':'6 4'}:{})}),sv('text',{x:x(v),y:H-6,'text-anchor':'middle'},v));
+  J.ballottaggi.forEach((b,i)=>{
+    const y=i*P+P/2;s.append(sv('text',{x:0,y:y+4,class:'n'},`${n[b.a]} – ${n[b.b]}`));
+    b.sondaggi.forEach((q,k)=>{
+      const u=k==b.sondaggi.length-1,c=sv('circle',{cx:x(q[2]),cy:y,r:u?6:5,fill:u?'var(--bar)':'var(--bg)',stroke:u?'var(--bg)':'var(--bar)','stroke-width':2});
+      c.addEventListener('pointermove',e=>fumetto(g,e,[`${n[b.a]} ${num(q[2])} – ${n[b.b]} ${num(100-q[2])}`,`${q[1]}, ${gm(q[0])}`],null));c.addEventListener('pointerleave',()=>via(g));s.append(c)})});
+  g.append(s);const t=el('details');t.append(el('summary','Mostra i numeri'));
+  tabella(t,['Sfida','Ultimo sondaggio','Primo nome','Secondo nome','Sondaggi'],J.ballottaggi.map(b=>{const u=b.sondaggi.at(-1);return[`${n[b.a]} – ${n[b.b]}`,`${u[1]}, ${gm(u[0])}`,num(u[2]),num(100-u[2]),b.sondaggi.length]}));
+  d.replaceChildren(el('p','Percentuale del primo nome; la riga tratteggiata è il 50%.','m'),g,t)}
+
+fetch('dati/pubblico.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(J=>{
+  const n=J.nomi;if(J.copertura)$('cop').textContent=`Le forchette «nove volte su dieci» hanno contenuto il risultato ${J.copertura} volte su cento.`;$('agg').textContent=`Aggiornato al ${lungo(J.data)}.`+(J.giorni>0?` Mancano ${J.giorni} giorni al primo turno.`:'');
+  const voci=Object.entries(J.scenari).filter(([k])=>J.previsioni[k+'/le-pen']||J.previsioni[k+'/bardella']);
+  scelta($('sc'),voci,voci.some(v=>v[0]==J.riferimento)?J.riferimento:voci[0][0]);$('fil').hidden=J.fase==3;
+  const f=()=>{
+    const s=$('sc').value,k=s+'/'+$('rn').value,P=J.previsioni[k]||[];$('nb').hidden=$('rn').value!='bardella';
+    if(J.fase<3){$('p1').hidden=false;
+      barre($('passa'),P.filter(x=>x.passa>=1).sort((a,b)=>b.passa-a.passa).map(x=>[n[x.id],x.passa]));
+      $('isto').replaceChildren(...P.filter(x=>x.margine&&x.passa>=3).sort((a,b)=>b.passa-a.passa).map(x=>isMargine(n[x.id],x.id,x.passa,x.margine)));
+      const z=P.filter(x=>x.passa<1);if(z.length)$('passa').append(el('p',`Sotto l'1%: ${z.map(x=>n[x.id]).join(', ')}.`,'m'))}
+    if(J.prova){$('pt').textContent=J.fase==3?'E se i sondaggi sul ballottaggio sbagliassero? Sposta i voti e guarda che cosa succede.':'E se un candidato andasse meglio o peggio del previsto? Spostalo e guarda che cosa succede agli altri. I pulsanti ripetono gli spostamenti visti in passato, da questa distanza al giorno del voto.';allaProva($('prova'),J.prova,J.fase==3?Object.keys(J.prova.griglia)[0]:k,n,[['passa','']])}
+    if(J.fase==2){$('p2').hidden=false;const v=P.filter(x=>x.media>=2);
+      forchette($('forc'),v.map(x=>({nome:n[x.id],...x})));$('forct').replaceChildren();
+      tabella($('forct'),['Candidato','Media oggi','Centrale','50%','90%'],v.map(x=>[n[x.id],num(x.media),num(x.mediana),`${num(x.min50)} – ${num(x.max50)}`,`${num(x.min90)} – ${num(x.max90)}`]))}
+    if(J.fase<3&&J.andamento[s]){$('s1').hidden=false;linee($('med'),J.andamento[s].date,J.andamento[s].serie,n)}
+    if(J.ballottaggi.length){$('s2').hidden=false;duelli(J)}
+    if(J.fase==3){
+      const k=Object.keys(J.ballottaggio)[0],b=J.ballottaggio[k][0],Q=Object.fromEntries(J.previsioni[k].map(x=>[x.id,x]));
+      $('tit').textContent=`${n[b.a]} o ${n[b.b]}: il ballottaggio in Francia`;$('p3').hidden=false;
+      const q=el('div',null,'ist uno'),cb=COL[b.b]&&COL[b.b]!=COL[b.a]?COL[b.b]:'--no';q.append(isSfida(n[b.a],n[b.b],COL[b.a]||'--bar',cb,Q[b.a].vince,b.quota,Math.min(680,larga($('p3')))));
+      $('ball').replaceChildren(el('p','Come finiscono le simulazioni, partendo dal risultato del primo turno e dai sondaggi sul ballottaggio. Ogni barra raggruppa le simulazioni per percentuale di voti del vincitore.','m'),q,el('p',`In nove simulazioni su dieci ${n[b.a]} prende tra il ${num(b.min90,0)} e il ${num(b.max90,0)}% dei voti, ${n[b.b]} tra il ${num(100-b.max90,0)} e il ${num(100-b.min90,0)}%.`))}};
+  $('sc').onchange=$('rn').onchange=f;f();addEventListener('resize',f);
+}).catch(e=>{console.error(e);$('agg').textContent='Le probabilità non sono disponibili in questo momento. Qui sotto trovi i sondaggi.'});
+
 fetch('dati/sondaggi.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
- const L=t.trim().split(/\r?\n/).map(riga),H=L.shift(),R=L.map(r=>Object.fromEntries(H.map((h,i)=>[h,r[i]])));
- const P={};R.filter(r=>r.stato=='verificato'&&r.tour=='1'&&r.configuration_principale=='1').forEach(r=>{(P[r.sondage_id]??={...r,p:{}}).p[r.candidat_id]=r.score});
- const v=new Set(R.filter(r=>r.stato=='verificato').map(r=>r.sondage_id)),u=new Set(R.map(r=>r.sondage_id));
- document.getElementById('s').textContent=`${v.size} sondaggi verificati su ${u.size} raccolti.`;
- Object.values(P).sort((a,b)=>b.terrain_fin.localeCompare(a.terrain_fin)).slice(0,20).forEach(x=>{const tr=document.createElement('tr');
-  cella(tr,x.institut);cella(tr,g(x.terrain_debut)+' – '+g(x.terrain_fin));cella(tr,(x.base_fonte=='documento'?'':'≈ ')+Number(x.base_reale).toLocaleString('it-IT'));C.forEach(c=>cella(tr,x.p[c[0]]?it(x.p[c[0]]):'–'));document.getElementById('b').append(tr)});
-}).catch(()=>{document.getElementById('s').textContent='Non riesco a caricare i sondaggi. Riprova tra poco.'});
+  const L=t.trim().split(/\r?\n/).map(riga),H=L.shift(),R=L.map(r=>Object.fromEntries(H.map((h,i)=>[h,r[i]]))),P={};
+  R.filter(r=>r.stato=='verificato'&&r.tour=='1'&&r.configuration_principale=='1').forEach(r=>{(P[r.sondage_id]??={...r,p:{}}).p[r.candidat_id]=r.score});
+  const v=new Set(R.filter(r=>r.stato=='verificato').map(r=>r.sondage_id)),u=new Set(R.map(r=>r.sondage_id));$('s').textContent=`${v.size} sondaggi verificati su ${u.size} raccolti. Qui gli ultimi venti sul primo turno.`;
+  tabella($('tab'),['Istituto','Rilevazione','Base',...C.map(c=>c[1])],Object.values(P).sort((a,b)=>b.terrain_fin.localeCompare(a.terrain_fin)).slice(0,20).map(x=>[x.institut,gm(x.terrain_debut)+' – '+gm(x.terrain_fin),(x.base_fonte=='documento'?'':'≈ ')+Number(x.base_reale).toLocaleString('it-IT'),...C.map(c=>x.p[c[0]]?String(x.p[c[0]]).replace('.',','):'–')]),'t2')
+}).catch(()=>{$('s').textContent='Non riesco a caricare i sondaggi. Riprova tra poco.'});
 </script></body></html>

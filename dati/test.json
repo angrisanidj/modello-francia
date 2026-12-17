@@ -1,0 +1,306 @@
+{
+ "punteggi": {
+  "cm": -1.18,
+  "cs": -1.67,
+  "vm": -0.5,
+  "vs": -0.93
+ },
+ "copertura": {
+  "1": {
+   "50": 51,
+   "80": 77,
+   "90": 86
+  },
+  "2": {
+   "50": 90,
+   "80": 100,
+   "90": 100
+  }
+ },
+ "errore": [
+  4.48,
+  4.15
+ ],
+ "righe": [
+  {
+   "giorni": 2,
+   "2002": {
+    "coppia": 5,
+    "vince": 48,
+    "semplice": false
+   },
+   "2007": {
+    "coppia": 86,
+    "vince": 68,
+    "semplice": true
+   },
+   "2012": {
+    "coppia": 98,
+    "vince": 93,
+    "semplice": true
+   },
+   "2017": {
+    "coppia": 51,
+    "vince": 79,
+    "semplice": true
+   },
+   "2022": {
+    "coppia": 95,
+    "vince": 93,
+    "semplice": true
+   }
+  },
+  {
+   "giorni": 8,
+   "2002": {
+    "coppia": 4,
+    "vince": 47,
+    "semplice": false
+   },
+   "2007": {
+    "coppia": 75,
+    "vince": 61,
+    "semplice": true
+   },
+   "2012": {
+    "coppia": 94,
+    "vince": 85,
+    "semplice": true
+   },
+   "2017": {
+    "coppia": 45,
+    "vince": 70,
+    "semplice": true
+   },
+   "2022": {
+    "coppia": 93,
+    "vince": 96,
+    "semplice": true
+   }
+  },
+  {
+   "giorni": 15,
+   "2002": {
+    "coppia": 3,
+    "vince": 48,
+    "semplice": false
+   },
+   "2007": {
+    "coppia": 69,
+    "vince": 58,
+    "semplice": true
+   },
+   "2012": {
+    "coppia": 89,
+    "vince": 75,
+    "semplice": true
+   },
+   "2017": {
+    "coppia": 63,
+    "vince": 77,
+    "semplice": true
+   },
+   "2022": {
+    "coppia": 82,
+    "vince": 99,
+    "semplice": true
+   }
+  },
+  {
+   "giorni": 30,
+   "2002": {
+    "coppia": 2,
+    "vince": 51,
+    "semplice": false
+   },
+   "2007": {
+    "coppia": 59,
+    "vince": 53,
+    "semplice": true
+   },
+   "2012": {
+    "coppia": 80,
+    "vince": 69,
+    "semplice": true
+   },
+   "2017": {
+    "coppia": 72,
+    "vince": 83,
+    "semplice": true
+   },
+   "2022": {
+    "coppia": 66,
+    "vince": 98,
+    "semplice": true
+   }
+  },
+  {
+   "giorni": 45,
+   "2002": {
+    "coppia": 3,
+    "vince": 55,
+    "semplice": false
+   },
+   "2007": {
+    "coppia": 60,
+    "vince": 54,
+    "semplice": true
+   },
+   "2012": {
+    "coppia": 71,
+    "vince": 68,
+    "semplice": true
+   },
+   "2017": {
+    "coppia": 60,
+    "vince": 75,
+    "semplice": true
+   },
+   "2022": {
+    "coppia": 41,
+    "vince": 89,
+    "semplice": true
+   }
+  },
+  {
+   "giorni": 60,
+   "2002": {
+    "coppia": 3,
+    "vince": 58,
+    "semplice": false
+   },
+   "2007": {
+    "coppia": 75,
+    "vince": 64,
+    "semplice": true
+   },
+   "2012": {
+    "coppia": 66,
+    "vince": 62,
+    "semplice": true
+   },
+   "2017": {
+    "coppia": 34,
+    "vince": 45,
+    "semplice": true
+   },
+   "2022": {
+    "coppia": 39,
+    "vince": 82,
+    "semplice": true
+   }
+  },
+  {
+   "giorni": 75,
+   "2002": {
+    "coppia": 4,
+    "vince": 58,
+    "semplice": false
+   },
+   "2007": {
+    "coppia": 80,
+    "vince": 64,
+    "semplice": true
+   },
+   "2012": {
+    "coppia": 60,
+    "vince": 58,
+    "semplice": true
+   },
+   "2017": {
+    "coppia": 35,
+    "vince": 49,
+    "semplice": true
+   },
+   "2022": {
+    "coppia": 37,
+    "vince": 76,
+    "semplice": true
+   }
+  },
+  {
+   "giorni": 90,
+   "2002": {
+    "coppia": 3,
+    "vince": 56,
+    "semplice": false
+   },
+   "2007": {
+    "coppia": 86,
+    "vince": 57,
+    "semplice": true
+   },
+   "2012": {
+    "coppia": 55,
+    "vince": 55,
+    "semplice": true
+   },
+   "2017": {
+    "coppia": 16,
+    "vince": 30,
+    "semplice": false
+   },
+   "2022": {
+    "coppia": 35,
+    "vince": 72,
+    "semplice": true
+   }
+  },
+  {
+   "giorni": 105,
+   "2002": {
+    "coppia": 4,
+    "vince": 55,
+    "semplice": false
+   },
+   "2007": {
+    "coppia": 86,
+    "vince": 53,
+    "semplice": true
+   },
+   "2012": {
+    "coppia": 59,
+    "vince": 54,
+    "semplice": true
+   },
+   "2017": {
+    "coppia": 12,
+    "vince": 25,
+    "semplice": false
+   },
+   "2022": {
+    "coppia": 23,
+    "vince": 63,
+    "semplice": false
+   }
+  },
+  {
+   "giorni": 120,
+   "2002": {
+    "coppia": 3,
+    "vince": 55,
+    "semplice": false
+   },
+   "2007": {
+    "coppia": 82,
+    "vince": 54,
+    "semplice": true
+   },
+   "2012": {
+    "coppia": 57,
+    "vince": 55,
+    "semplice": true
+   },
+   "2017": {
+    "coppia": 7,
+    "vince": 15,
+    "semplice": false
+   },
+   "2022": {
+    "coppia": 29,
+    "vince": 63,
+    "semplice": false
+   }
+  }
+ ]
+}
