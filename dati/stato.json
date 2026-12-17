@@ -4254,5 +4254,118 @@
 "base": 812
 }
 }
+},
+"yougov-2026-12-15": {
+"hash": "14ba1ceb5ac2b07fa0741b5a5f23c2e5ccb52f90",
+"res": {
+"1|1": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+505,
+517
+],
+"base": 712
+},
+"1|2": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+537,
+547
+],
+"base": 698
+},
+"1|3": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+568,
+578
+],
+"base": 700
+},
+"1|4": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+599,
+607
+],
+"base": 684
+},
+"1|5": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+631,
+639
+],
+"base": 670
+},
+"1|6": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+662,
+673
+],
+"base": 703
+},
+"2|10": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+767,
+768
+],
+"base": 583
+},
+"2|11": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+804,
+805
+],
+"base": 561
+},
+"2|12": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+804,
+805
+],
+"base": 561
+},
+"2|7": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+730,
+731
+],
+"base": 647
+},
+"2|8": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+730,
+731
+],
+"base": 647
+},
+"2|9": {
+"esito": "verificato",
+"doc": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10436-pres-iv-yougov-le-huffpost-17-decembre.pdf",
+"win": [
+767,
+768
+],
+"base": 583
+}
+}
 }
 }
