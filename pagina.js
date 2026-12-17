@@ -113,13 +113,14 @@ function probabilita(J,k,nomeSc){
   $('p1').hidden=$('sim').hidden=false;
   // «con / senza correzione»: cambia solo questo grafico. La previsione (numeri in alto, barra fissa, simulazioni) resta quella con la correzione
   const Z=J.senza?.[k],b=Z&&Z.melenchon!=null&&P.find(x=>x.id=='melenchon'),pesa=!!b&&b.passa-Z.melenchon>=5;$('corg').hidden=$('corr').hidden=!pesa;
+  const dubbio='Le elezioni passate sono troppo poche per dire quale dei due numeri sia più giusto: la corsa al secondo posto è più incerta di quanto sembri.';
   const barre=()=>{
     const s=pesa&&V.senza,w=s?P.map(x=>[x.id,n[x.id],Z[x.id]||0]).filter(x=>x[2]>=1):v,q=P.filter(x=>!w.some(y=>y[0]==x.id)),di=x=>`${su100(Z[x.id]||0)} invece di ${su100(x.passa)}`;
     volti($('passa'),w);$('passa').querySelectorAll('.chi .n').forEach((e,i)=>{const a=el('a',e.textContent);a.href='candidati.html#'+w[i][0];a.style.color='inherit';e.replaceChildren(a)});
     if(s)$('passa').querySelectorAll('.t').forEach((e,i)=>{const u=el('u');u.style.left=P.find(x=>x.id==w[i][0]).passa+'%';e.append(u)});
     if(q.length)$('passa').append(el('p',`Sotto l'1%: ${q.map(x=>n[x.id]).join(', ')}.`,'m'));
     if(pesa){gruppo($('corg'),[[false,'Con la correzione per Mélenchon'],[true,'Senza']],s,x=>{V.senza=x;barre()});
-      $('corr').textContent=s?`Così sarebbe senza la correzione per Mélenchon: ${P.filter(x=>Math.abs((Z[x.id]||0)-x.passa)>=5).map(x=>`${n[x.id]} ${di(x)}`).join(', ')}. La tacca segna la previsione del modello, che resta quella con la correzione.`:`Nelle sue tre campagne, a mesi dal voto, i sondaggi sottovalutavano Mélenchon e davano troppo ai socialisti: il modello ne tiene conto. Senza questa correzione Mélenchon passerebbe ${su100(Z.melenchon)} volte su 100 invece di ${su100(b.passa)}.`}
+      $('corr').textContent=s?`Così sarebbe senza la correzione per Mélenchon: ${P.filter(x=>Math.abs((Z[x.id]||0)-x.passa)>=5).map(x=>`${n[x.id]} ${di(x)}`).join(', ')}. La tacca segna la previsione del modello, che resta quella con la correzione. ${dubbio}`:`Nelle sue tre campagne, a mesi dal voto, i sondaggi sottovalutavano Mélenchon e davano troppo ai socialisti: il modello ne tiene conto. Senza questa correzione Mélenchon passerebbe ${su100(Z.melenchon)} volte su 100 invece di ${su100(b.passa)}. ${dubbio}`}
     salva('im1',s?'probabilita-senza-correzione':'probabilita',s?'Il ballottaggio senza la correzione per Mélenchon':'Chi può arrivare al ballottaggio in Francia',`Probabilità di passare il primo turno${s?' senza la correzione: non è la previsione del modello':''}. ${nomeSc}. Aggiornato al ${lungo(J.data)}.`,async()=>[['',await svgBarre(w)]])};barre();
   const I=P.filter(x=>x.margine&&x.passa>=3);$('isto').replaceChildren(...I.map(x=>isMargine(n[x.id],x.id,x.passa,x.margine)));
   $('istn').replaceChildren();tabella($('istn'),['Candidato','Fuori per più di 10 punti','Fuori per meno di 10','Passa con meno di 10','Passa con più di 10'],I.map(x=>[n[x.id],...[[0,12],[12,16],[16,20],[20,32]].map(([a,z])=>pct(x.margine.slice(a,z).reduce((p,q)=>p+q,0)))]));
