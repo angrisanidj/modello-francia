@@ -2,7 +2,7 @@
 "ifop-2026-12-16": {
 "hash": "28b97c235da4133a43dfda602c164c8f53827f48",
 "res": {
-"1|1": {
+"1|3": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
 "docs": []
@@ -12,12 +12,12 @@
 "motivo": "scheda non ancora pubblicata",
 "docs": []
 },
-"2|7": {
+"1|2": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
 "docs": []
 },
-"2|8": {
+"1|1": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
 "docs": []
@@ -27,17 +27,17 @@
 "motivo": "scheda non ancora pubblicata",
 "docs": []
 },
-"1|3": {
-"esito": "in attesa",
-"motivo": "scheda non ancora pubblicata",
-"docs": []
-},
 "1|4": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
 "docs": []
 },
-"1|2": {
+"2|8": {
+"esito": "in attesa",
+"motivo": "scheda non ancora pubblicata",
+"docs": []
+},
+"2|7": {
 "esito": "in attesa",
 "motivo": "scheda non ancora pubblicata",
 "docs": []
