@@ -1,0 +1,19 @@
+#!/usr/bin/env python3
+"""Scrive nelle pagine la versione di ogni file js e css (pagina.js?v=1a2b3c4d), ricavata dal suo contenuto.
+GitHub Pages lascia i file dieci minuti nella memoria del browser: senza versione, subito dopo un caricamento una pagina nuova
+puo' usare file vecchi e restare senza numeri (successo il 17 dicembre 2026). Da lanciare dopo ogni modifica a js, css o html.
+  versioni.py             aggiorna le pagine
+  versioni.py --controlla esce con errore se una pagina non e' aggiornata"""
+import hashlib,re,sys
+from pathlib import Path
+RAD=Path(__file__).resolve().parent.parent;vecchie=[]
+for p in ('index.html','candidati.html','riservato/index.html'):
+    f=RAD/p;t=f.read_text(encoding='utf-8')
+    def v(m):
+        h=hashlib.sha256((f.parent/m[2]).read_bytes().replace(b'\r\n',b'\n')).hexdigest()[:8];return f'{m[1]}{m[2]}?v={h}"'
+    n=re.sub(r'((?:<script src|<link rel="stylesheet" href)=")((?:\.\./)?\w+\.(?:js|css))(?:\?v=\w+)?"',v,t)
+    if n!=t:
+        vecchie.append(p)
+        if '--controlla' not in sys.argv:f.write_text(n,encoding='utf-8',newline='\n')
+if '--controlla' in sys.argv and vecchie:sys.exit('versioni da aggiornare (python3 scripts/versioni.py): '+', '.join(vecchie))
+print('versioni aggiornate: '+', '.join(vecchie) if vecchie else 'versioni gia\' a posto')

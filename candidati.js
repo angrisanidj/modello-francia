@@ -1,5 +1,8 @@
 // pagina dei candidati: le schede vengono da dati/candidati.json (compilato a mano, con le fonti), i numeri da dati/pubblico.json
-const prendi=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()});
+// file vecchi e nuovi mescolati nella memoria del browser (subito dopo un caricamento): si riscaricano e la pagina riparte, una volta sola
+const riparti=async e=>{if(!['TypeError','ReferenceError'].includes(e.name))return false;try{if(Date.now()-(sessionStorage.riparto||0)<6e5)return false;sessionStorage.riparto=Date.now()}catch{return false}
+  await Promise.allSettled([location.pathname,...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.src||x.href).filter(u=>u.startsWith(location.origin))].map(u=>fetch(u,{cache:'reload'})));location.reload();return true};
+const prendi=f=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r.json()}).catch(e=>{throw Error(f+': '+e.message)});
 const cognome=c=>({'le-pen':'Le Pen','villepin':'Villepin','dupont-aignan':'Dupont-Aignan'})[c.id]||c.nome.split(' ').slice(1).join(' ');
 function foto(c){
   const iniz=()=>{const s=el('span',c.nome.split(/[ -]/).map(x=>x[0]).join('').slice(0,2),'foto');s.style.setProperty('--c',`var(${COL[c.id]||'--line2'})`);s.setAttribute('aria-hidden','true');return s};
@@ -40,4 +43,4 @@ Promise.all([prendi('dati/candidati.json'),prendi('dati/pubblico.json').catch(()
   // un indirizzo con #candidato apre la sua scheda anche dalla vista per tema, e si rimette a posto quando arrivano i caratteri
   const vaiA=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id)return;if(vista!='c'&&C.some(c=>c.id==id)){vista='c';disegna()}document.getElementById(id)?.scrollIntoView({behavior:'instant'})};
   addEventListener('hashchange',()=>{if(vista!='c')vaiA()});vaiA();document.fonts?.ready.then(vaiA);
-}).catch(e=>{console.error(e);$('stato').textContent='Impossibile caricare le schede dei candidati. Riprova tra poco.'});
+}).catch(async e=>{console.error(e);if(await riparti(e))return;$('stato').textContent='Impossibile caricare le schede dei candidati. Riprova tra poco.'});

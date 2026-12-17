@@ -218,7 +218,10 @@ function principali(J,D,P,s){
     ...(m?[c('La variazione più significativa',n[m[0]],Math.abs(m[1])<.05?'media stabile nell’ultimo mese':`${piu(m[1])} ${num(Math.abs(m[1]))=='1,0'?'punto':'punti'} nella media dei sondaggi nell’ultimo mese`)]:[]),...(re.length?[c('Sondaggi negli ultimi 30 giorni',new Set(re.map(r=>r.sondage_id)).size,`di ${quanti(new Set(re.map(r=>r.institut)).size,'istituto','istituti')}`)]:[]))}
 
 // ---------- avvio ----------
-const prendi=(f,c)=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r[c]()});
+// file vecchi e nuovi mescolati nella memoria del browser (subito dopo un caricamento): si riscaricano e la pagina riparte, una volta sola
+const riparti=async e=>{if(!['TypeError','ReferenceError'].includes(e.name))return false;try{if(Date.now()-(sessionStorage.riparto||0)<6e5)return false;sessionStorage.riparto=Date.now()}catch{return false}
+  await Promise.allSettled([location.pathname,...[...document.querySelectorAll('script[src],link[rel=stylesheet]')].map(x=>x.src||x.href).filter(u=>u.startsWith(location.origin))].map(u=>fetch(u,{cache:'reload'})));location.reload();return true};
+const prendi=(f,c)=>fetch(f,{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error(f);return r[c]()}).catch(e=>{throw Error(f+': '+e.message)});
 $('s').textContent='Carico i sondaggi…';
 const pub=prendi('dati/pubblico.json','json'),sondaggi=Promise.all([prendi('dati/sondaggi.csv','text'),pub.catch(()=>({}))]).then(([t,J])=>leggiSondaggi(t,J));
 condividi();$('s6').hidden=false;
@@ -254,4 +257,4 @@ Promise.all([pub,sondaggi.catch(()=>null)]).then(([J,D])=>{
   let largo=innerWidth;addEventListener('resize',()=>{if(innerWidth!=largo){largo=innerWidth;disegna()}});          // sul telefono la barra degli indirizzi cambia solo l'altezza
   if(F<3)new IntersectionObserver(([e])=>$('fissa').classList.toggle('su',!e.isIntersecting&&!$('kpi').hidden),{rootMargin:'0px 0px 99999px 0px'}).observe($('kpi'));   // il margine sotto conta anche i salti: in cima la barra si spegne sempre
   if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e?.tagName=='DETAILS')e.open=true;e?.scrollIntoView({behavior:'instant'})}
-}).catch(e=>{console.error(e);indice();$('agg').textContent='Le previsioni del modello non sono al momento disponibili. Puoi comunque consultare i sondaggi riportati qui sotto.'});
+}).catch(async e=>{console.error(e);if(await riparti(e))return;indice();$('agg').textContent='Le previsioni del modello non sono al momento disponibili. Puoi comunque consultare i sondaggi riportati qui sotto.'});
