@@ -169,13 +169,16 @@ def istogramma(x,centro,passo,lato):
 N=1000000;N_STORIA=200000;QUOTA_PROVA=4                                                  # simulazioni per scenario; per i comandi della pagina una su QUOTA_PROVA
 MARGINE=(0,2.5,16);QUOTA=(50,2,15)                                                # centro, larghezza e numero di barre per parte
 PASSI=tuple(range(-10,11));LARGHEZZE=(60,100,140,180);PASSI3=tuple(x/2 for x in range(-12,13))   # comandi della pagina: punti spostati, ampiezza dell'errore in %
-ESEMPI=((2002,'le-pen','Le Pen nel 2002'),(2017,'macron','Macron nel 2017'),(2002,'jospin','Jospin nel 2002'),(2017,'fillon','Fillon nel 2017'))
+# pulsanti «Come…»: per ogni posto, in ordine di preferenza; il primo con uno scarto nel verso giusto, di almeno 2 punti e dentro il cursore. Lontano dal voto Melenchon e Pecresse 2022 escono dal cursore
+ESEMPI=((1,((2002,'le-pen','Le Pen nel 2002'),)),(1,((2022,'melenchon','Mélenchon nel 2022'),(2017,'macron','Macron nel 2017'))),
+        (-1,((2002,'jospin','Jospin nel 2002'),)),(-1,((2022,'pecresse','Pécresse nel 2022'),(2017,'fillon','Fillon nel 2017'))))
 def esempi(giorni):
     """quanto si sono mossi davvero, da questa distanza al voto, alcuni candidati del passato: [(testo, punti)]"""
     v=C.defaultdict(dict)
     for r in csv.DictReader((D/'errori_storici.csv').open(encoding='utf-8')):
         if r['media']:v[int(r['anno']),r['candidat_id']][int(r['giorni'])]=float(r['risultato'])-float(r['media'])
-    z=[(te,round(float(np.interp(giorni,sorted(v[a,c]),[v[a,c][h] for h in sorted(v[a,c])])))) for a,c,te in ESEMPI];return [x for x in z if 1<=abs(x[1])<=PASSI[-1]]
+    q=lambda a,c:round(float(np.interp(giorni,sorted(v[a,c]),[v[a,c][h] for h in sorted(v[a,c])])))
+    z=[next(((te,q(a,c)) for a,c,te in casi if 2<=segno*q(a,c)<=PASSI[-1]),None) for segno,casi in ESEMPI];return [x for x in z if x]
 def sposta(X,i,d):
     """in ogni simulazione il candidato i prende d punti in piu'; gli altri cedono, o guadagnano, in proporzione"""
     x=np.clip(X[:,i]+d,0,99.);Y=X*((100-x)/np.maximum(100-X[:,i],1e-6))[:,None];Y[:,i]=x;return Y

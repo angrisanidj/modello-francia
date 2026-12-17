@@ -52,7 +52,7 @@ const PARI=3;                                                                   
 function sfide(J,D,k){
   const P=Object.fromEntries((J.previsioni[k]||[]).map(x=>[x.id,x.passa])),pa=c=>P[c]??(c=='le-pen'?(P.bardella||0)*(J.rn_misurato=='bardella'?.1:1):0);
   const Q=J.ballottaggi.map(b=>{
-    let tutti=D?D.G.ball.filter(x=>x.a==b.a&&x.b==b.b).map(x=>[x.terrain_fin,x.institut,x.p[b.a]]).reverse():b.sondaggi;
+    let tutti=D?D.G.ball.filter(x=>x.a==b.a&&x.b==b.b).map(x=>[x.terrain_fin,x.institut,x.p[b.a]]).reverse():b.sondaggi;if(!tutti.some(q=>q[0]>=indietro(J.data,90)))tutti=b.sondaggi;   // i due file si salvano a qualche minuto di distanza: una sfida puo' mancare nel CSV
     if(!['le-pen','bardella'].includes(b.a)&&tutti.at(-1)[2]<50){b={...b,a:b.b,b:b.a};tutti=tutti.map(([d,i,v])=>[d,i,100-v])}   // Le Pen sempre a sinistra; senza di lei, prima chi e' avanti
     const S=tutti.filter(q=>q[0]>=indietro(J.data,90));
     const media=d=>{const u={};tutti.forEach(q=>{if(q[0]<=d&&q[0]>=indietro(d,60))u[q[1]]=q[2]});const v=Object.values(u);return v.length?{m:v.reduce((a,x)=>a+x,0)/v.length,n:v.length}:null};
@@ -142,7 +142,10 @@ function condividi(testo='Presidenziali francesi 2027: chi ha più probabilità 
   const u=encodeURIComponent(SITO),t=encodeURIComponent(testo),veste=(e,n,nome)=>{e.title=nome;e.setAttribute('aria-label',nome);e.append(icona(n));return e};
   const b=veste(el('button'),'link','Copia il link');b.type='button';let fine;b.onclick=async()=>{let m='Link copiato.';try{await navigator.clipboard.writeText(SITO)}catch{m='Copia a mano: '+SITO}$('conde').textContent=m;clearTimeout(fine);fine=setTimeout(()=>$('conde').textContent='',6000)};
   $('cond').replaceChildren(...[['X',`https://x.com/intent/post?text=${t}&url=${u}`],['Threads',`https://www.threads.net/intent/post?text=${t}%20${u}`],['Facebook',`https://www.facebook.com/sharer/sharer.php?u=${u}`],['LinkedIn',`https://www.linkedin.com/sharing/share-offsite/?url=${u}`],['Telegram',`https://t.me/share/url?url=${u}&text=${t}`],['WhatsApp',`https://api.whatsapp.com/send?text=${t}%20${u}`]].map(([n,h])=>{const a=veste(el('a'),n,'Condividi su '+n);a.className='bot';a.href=h;a.target='_blank';a.rel='noopener noreferrer';return a}),b)}
-function indice(){const v=[...document.querySelectorAll('main>section')].filter(s=>!s.hidden);if($('indice').hidden&&v.length)$('indice').querySelector('details').open=innerWidth>560;$('indice').hidden=!v.length;$('indice').querySelector('ol').replaceChildren(...v.map(s=>{const l=el('li'),a=el('a',s.querySelector('h2').textContent);a.href='#'+s.id;l.append(a);return l}))}
+// le parti tecniche in fondo sono chiuse: chi ci arriva dall'indice, da un link o perche' le previsioni mancano le trova aperte
+const apri=id=>{const d=$(id)?.querySelector(':scope>.appr');if(d)d.open=true};
+$('ist').querySelector('.appr').addEventListener('toggle',e=>{if(e.target.open&&e.target.classList.contains('appr'))$('ic').onchange?.()});   // da chiuso il grafico non conosce la sua larghezza
+function indice(){const v=[...document.querySelectorAll('main section')].filter(s=>!s.hidden);$('indice').hidden=!v.length;$('indice').querySelector('ol').replaceChildren(...v.map(s=>{const l=el('li'),a=el('a',s.querySelector('h2,h3').textContent);a.href='#'+s.id;a.onclick=()=>apri(s.id);l.append(a);return l}))}
 
 // ---------- sezioni ----------
 const punti=d=>Math.abs(d)<.05?'stabile':`${d>0?'▲ +':'▼ −'}${num(Math.abs(d))}`;
@@ -174,14 +177,14 @@ function probabilita(J,D,k,nomeSc,U,cambia){
   const n=J.nomi,s=J!=U,P=[...(J.previsioni[k]||[])].sort((a,b)=>b.passa-a.passa),v=P.filter(x=>x.passa>=1).map(x=>[x.id,n[x.id],x.passa]);
   $('p1').hidden=$('sim').hidden=false;if(s)nomeSc+='.'+NOTAZ.slice(0,-1);
   const pesa=conta(U,k),Z=U.senza?.previsioni?.[k],uf=c=>passaDi(U.previsioni[k],c);$('corg').hidden=$('corr').hidden=!pesa;if($('mel'))$('mel').hidden=!pesa;
-  const dubbio='Le elezioni passate sono troppo poche per stabilire con sicurezza quale delle due stime sia più attendibile: la corsa al secondo posto potrebbe quindi essere ancora più incerta di quanto suggeriscano le probabilità.';
+  const dubbio='Le elezioni passate sono troppo poche per stabilire con sicurezza quale delle due stime sia più attendibile. ';
   {
     const w=v,q=P.filter(x=>x.passa<1);
     volti($('passa'),w);$('passa').querySelectorAll('.chi .n').forEach((e,i)=>{const a=el('a',e.textContent);a.href='candidati.html#'+w[i][0];a.style.color='inherit';e.replaceChildren(a)});
     if(s)$('passa').querySelectorAll('.t').forEach((e,i)=>{const u=el('u');u.style.left=uf(w[i][0])+'%';e.append(u)});
     if(q.length)$('passa').append(el('p',`Probabilità inferiori all’1%: ${q.map(x=>n[x.id]).join(', ')}.`,'m'));
     if(pesa){gruppo($('corg'),[[false,'Con la correzione per Mélenchon'],[true,'Senza correzione']],s,cambia);
-      $('corr').textContent=s?`Ecco come cambierebbero le probabilità senza la correzione per Mélenchon: ${P.filter(x=>Math.abs(x.passa-uf(x.id))>=5).map(x=>`${n[x.id]} ${su100(x.passa)} invece di ${su100(uf(x.id))}`).join(', ')}. La tacca indica la previsione ufficiale del modello, che continua a includere la correzione. ${dubbio}`:`Nelle ultime tre campagne presidenziali di Mélenchon, a diversi mesi dal voto, i sondaggi tendevano a sottovalutarne il consenso e a sovrastimare quello del candidato socialista. Il modello tiene conto di questa tendenza. Senza la correzione, Mélenchon si qualificherebbe per il ballottaggio in ${quanti(su100(passaDi(Z,'melenchon')),'simulazione','simulazioni')} su 100, anziché in ${su100(uf('melenchon'))}. ${dubbio}`}
+      $('corr').textContent=s?`Ecco come cambierebbero le probabilità senza la correzione per Mélenchon: ${P.filter(x=>Math.abs(x.passa-uf(x.id))>=5).map(x=>`${n[x.id]} ${su100(x.passa)} invece di ${su100(uf(x.id))}`).join(', ')}. La tacca indica la previsione ufficiale del modello, che continua a includere la correzione. ${dubbio}`:`Senza la correzione, Mélenchon si qualificherebbe per il ballottaggio in ${quanti(su100(passaDi(Z,'melenchon')),'simulazione','simulazioni')} su 100, anziché in ${su100(uf('melenchon'))}. ${dubbio}`;const a=el('a','Perché c’è la correzione');a.href='#s6';$('corr').append(a)}
     salva('im1',s?'probabilita-senza-correzione':'probabilita',s?'Il ballottaggio senza la correzione per Mélenchon':'Chi arriverà al ballottaggio in Francia?',`Probabilità di accedere al secondo turno. ${nomeSc}. Aggiornato ${pre('al',lungo(J.data))}.`,async()=>[['',await svgBarre(w)]])}
   const I=P.filter(x=>x.margine&&x.passa>=1);$('isto').replaceChildren(...I.map(x=>isMargine(n[x.id],x.id,x.passa,x.margine)));
   $('isto').classList.toggle('q4',I.length==4);$('istn').replaceChildren();tabella($('istn'),['Candidato','Eliminato per oltre 10 punti','Eliminato per meno di 10 punti','Qualificato con meno di 10 punti di vantaggio','Qualificato con oltre 10 punti di vantaggio'],I.map(x=>[n[x.id],...[[0,12],[12,16],[16,20],[20,32]].map(([a,z])=>pct(x.margine.slice(a,z).reduce((p,q)=>p+q,0)))]));
@@ -233,7 +236,7 @@ $('s').textContent='Carico i sondaggi…';
 const pub=prendi('dati/pubblico.json','json'),sondaggi=Promise.all([prendi('dati/sondaggi.csv','text'),pub.catch(()=>({}))]).then(([t,J])=>leggiSondaggi(t,J));
 condividi();$('s6').hidden=false;
 const chiuso=d=>Date.now()>=+new Date(d+'T18:00Z');                              // le 20 in Francia: da allora la previsione di ieri non vale piu', anche se il file non e' ancora aggiornato
-sondaggi.then(elenco).catch(e=>{console.error(e);$('s').textContent='Impossibile caricare i sondaggi. Riprova tra poco.'});
+sondaggi.then(elenco).catch(e=>{console.error(e);$('s').textContent='Impossibile caricare i sondaggi. Riprova tra poco.';apri('s4')});
 Promise.all([pub,sondaggi.catch(()=>null)]).then(([J,D])=>{
   const c27=J.calendario,finite=J.data>c27.secondo||J.fase==3&&chiuso(c27.secondo);if(finite||J.fase<3&&chiuso(c27.primo))J.fase=0;
   const F=J.fase,voce=(t,b)=>{const s=el('span',/'$/.test(t)?t:t+' ');s.append(el('b',b));return s},ult=D&&D.V.reduce((a,x)=>!a||x.terrain_fin>a.terrain_fin?x:a,null);
@@ -247,7 +250,7 @@ Promise.all([pub,sondaggi.catch(()=>null)]).then(([J,D])=>{
   dateVoto(c27);calendario(J);$('chirn').textContent=`${J.nomi[J.rn]} ${J.rn=='le-pen'?'candidata':'candidato'}`;if(J.test?.righe?.length)passato(J);
   if(!F){                                                                         // si e' votato: nessuna previsione finche' non c'e' il risultato
     $('tit').textContent=!finite?'Primo turno: in attesa dei risultati':'Le presidenziali francesi del 2027';document.title=!finite?'Presidenziali francesi 2027: in attesa dei risultati':'Le presidenziali francesi del 2027';condividi(!finite?'Presidenziali francesi 2027: la media e tutti i sondaggi prima dei risultati del primo turno':'Presidenziali francesi 2027: tutti i sondaggi della campagna elettorale');$('intro').textContent=!finite?'Le previsioni del modello sono temporaneamente sospese. La previsione per il ballottaggio sarà elaborata sulla base dei risultati del primo turno. Nel frattempo restano disponibili la media delle intenzioni di voto e tutti i sondaggi raccolti.':'Le elezioni si sono concluse e il modello ha terminato la sua attività previsionale. Restano disponibili l’andamento della media delle intenzioni di voto e tutti i sondaggi raccolti durante la campagna elettorale.';
-    const s=J.riferimento,via=()=>{media(J,D,s,J.scenari[s],via);if(J.ballottaggi.length){$('s2').hidden=false;duelli(J)}};via();indice();return}
+    const s=J.riferimento,via=()=>{media(J,D,s,J.scenari[s],via);if(J.ballottaggi.length){$('s2').hidden=false;duelli(J)}};via();indice();apri('s4');return}
   const voci=Object.entries(J.scenari).filter(([k])=>J.previsioni[k+'/le-pen']||J.previsioni[k+'/bardella']),Q=new URLSearchParams(location.search),c=voci.find(v=>v[0]==Q.get('scenario'))||voci.find(v=>v[0]==J.riferimento)||voci[0];
   scelta($('sc'),voci,c[0]);const RN=['le-pen','bardella'].filter(r=>voci.some(([k])=>J.previsioni[k+'/'+r]));scelta($('rn'),RN.map(r=>[r,r=='bardella'?'Jordan Bardella':'Marine Le Pen']),RN.includes(Q.get('rn'))?Q.get('rn'):RN[0]);$('rn').parentElement.hidden=RN.length<2;$('scelte').hidden=F==3;
   // la striscia in alto compare sopra il punto in cui si trova il lettore: si corregge lo scorrimento, cosi' l'interruttore resta sotto il dito
@@ -267,5 +270,5 @@ Promise.all([pub,sondaggi.catch(()=>null)]).then(([J,D])=>{
   $('sc').onchange=$('rn').onchange=()=>{const u=new URL(location);u.searchParams.set('scenario',$('sc').value);u.searchParams.set('rn',$('rn').value);history.replaceState(null,'',u);disegna()};disegna();
   let largo=innerWidth;addEventListener('resize',()=>{if(innerWidth!=largo){largo=innerWidth;disegna()}});          // sul telefono la barra degli indirizzi cambia solo l'altezza
   if(F<3)new IntersectionObserver(([e])=>$('fissa').classList.toggle('su',!e.isIntersecting&&!$('kpi').hidden),{rootMargin:'0px 0px 99999px 0px'}).observe($('kpi'));   // il margine sotto conta anche i salti: in cima la barra si spegne sempre
-  if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e?.tagName=='DETAILS')e.open=true;e?.scrollIntoView({behavior:'instant'})}
-}).catch(async e=>{console.error(e);if(await riparti(e))return;indice();$('agg').textContent='Le previsioni del modello non sono al momento disponibili. Puoi comunque consultare i sondaggi riportati qui sotto.'});
+  if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e?.tagName=='DETAILS')e.open=true;apri(e?.id);e?.scrollIntoView({behavior:'instant'})}
+}).catch(async e=>{console.error(e);if(await riparti(e))return;indice();apri('s4');$('agg').textContent='Le previsioni del modello non sono al momento disponibili. Puoi comunque consultare i sondaggi riportati qui sotto.'});
