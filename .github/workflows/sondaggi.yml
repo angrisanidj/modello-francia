@@ -24,7 +24,7 @@ jobs:
         with: {python-version: '3.12'}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-          pip install -q pdfplumber==0.11.*
+          pip install -q pdfplumber==0.11.* numpy==2.*
       - name: Registra le risposte
         if: github.event_name == 'issue_comment'
         env:
@@ -59,3 +59,9 @@ jobs:
           elif [ "$(date +%u)" = 1 ] || [ "${{ github.event_name }}" = workflow_dispatch ] || { [[ ! "$OGGI" < 2027-03-18 ]] && [[ ! "$OGGI" > 2027-05-02 ]]; }; then
             gh issue create --label sondaggi --assignee "${{ github.repository_owner }}" --title "Sondaggi da controllare ($OGGI)" --body-file avvisi/avviso.md
           fi
+      # per ultima: se il calcolo si blocca, sondaggi e avviso sono gia' salvati e il giro risulta fallito
+      - name: Media dei sondaggi
+        run: |
+          python3 scripts/media.py
+          git add dati/medie.csv dati/effetti_istituto.csv
+          git diff --cached --quiet || { git commit -qm "Media dei sondaggi: aggiornamento $(date +%F)"; git push -q; }
