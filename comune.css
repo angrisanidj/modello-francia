@@ -4,12 +4,16 @@
 --serif:Newsreader,Georgia,"Times New Roman",serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
 body{margin:0;background:linear-gradient(#13215a,var(--bg)) 0 0/100% 640px no-repeat var(--bg);color:var(--fg);font:16px/1.5 var(--sans);font-variant-numeric:tabular-nums;overflow-x:clip;position:relative}
+/* barre di scorrimento: tricolore quella della pagina, blu quelle dentro i riquadri */
+::-webkit-scrollbar{width:10px;height:10px;background:transparent}::-webkit-scrollbar-thumb{background:var(--blu);border-radius:99px}::-webkit-scrollbar-corner{background:transparent}
+:is(html,body)::-webkit-scrollbar{width:13px;background:var(--bg)}:is(html,body)::-webkit-scrollbar-thumb{background:linear-gradient(var(--blu) 33.33%,#fff 33.33% 66.67%,var(--rosso) 66.67%);border:2px solid var(--bg)}
+@supports not selector(::-webkit-scrollbar){*{scrollbar-color:var(--blu) transparent}html{scrollbar-color:var(--blu) var(--bg)}}
 /* striscia e bandiera */
 body::before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--blu) 33.33%,#fff 33.33% 66.67%,var(--rosso) 66.67%)}
 .bandiera{position:absolute;z-index:-1;top:6px;right:0;width:min(760px,62vw);aspect-ratio:5/3;opacity:.34;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 54% 54% at 54% 46%,#000 40%,#0008 72%,transparent 100%);mask-image:radial-gradient(ellipse 54% 54% at 54% 46%,#000 40%,#0008 72%,transparent 100%)}
 main{max-width:1120px;margin:auto;padding:30px 20px 56px}
 h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;letter-spacing:-.01em}h1{font-size:clamp(32px,4.6vw,46px);line-height:1.04;margin:6px 0 12px;letter-spacing:-.025em;max-width:17em}h2{font-size:27px;line-height:1.15;margin:52px 0 6px}h3{font-size:18px;line-height:1.3;margin:0 0 4px}
-p{margin:0 0 12px;max-width:68ch}.m{color:var(--mut);font-size:15px}a{color:var(--acc);text-underline-offset:3px}.w{overflow-x:auto}[hidden]{display:none!important}
+p{margin:0 0 12px;text-wrap:pretty}#intro{max-width:68ch}.m{color:var(--mut);font-size:15px}a{color:var(--acc);text-underline-offset:3px}.w{overflow-x:auto}[hidden]{display:none!important}
 .sopra{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--mut);margin:0}.sopra::before{content:"";width:21px;height:14px;border-radius:2px;background:linear-gradient(90deg,var(--blu) 33.33%,#fff 33.33% 66.67%,var(--rosso) 66.67%)}
 .card{background:#121b36e6;border:1px solid var(--line);border-radius:6px;padding:20px 22px;margin:16px 0 0;min-width:0}.due{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:16px;margin-top:16px}.due>.card{margin:0}.due.sola{grid-template-columns:minmax(0,1fr)}
 .testa{display:flex;justify-content:space-between;align-items:flex-start;gap:8px 16px;flex-wrap:wrap;margin-bottom:14px}.testa p{margin:0}.testa>div:first-child{flex:1 1 170px}
@@ -51,6 +55,7 @@ footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);font-si
 .t1 td:first-child small{display:block;color:var(--mut);font-size:14px;line-height:1.2}
 /* passaggio del mouse: solo dove il mouse c'e' davvero, altrimenti sul telefono lo stato resta appiccicato dopo il tocco. :where tiene bassa la precedenza: chi ha uno stile suo (schede, pulsante acceso) lo conserva */
 @media(hover:hover){button:where(:not(:disabled,[aria-pressed=true],.pieno)):hover,.bot:hover{background:var(--trk);border-color:var(--mut)}button[aria-pressed=true]:hover,.pieno:where(:not(:disabled)):hover{background:#fff;border-color:#fff}.sch button:hover{background:none;color:var(--fg);border-color:transparent transparent var(--line2)}.sch button[aria-selected=true]:hover{border-bottom-color:var(--pieno)}select:hover,input:not([type=range]):hover{border-color:var(--mut)}summary:hover{text-decoration:underline;text-underline-offset:3px}a:not(.bot):hover{text-decoration-thickness:2px}.l label:hover{color:#fff}}
+@media(min-width:821px){.lungo{columns:2;column-gap:40px}}
 @media(max-width:820px){.due{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){main{padding:26px 14px 48px}h2{font-size:24px;margin-top:44px}.card{padding:16px 14px}.b.volti{grid-template-columns:minmax(0,1fr) auto 44px;gap:8px 10px}.b.volti .t{grid-column:1/-1;height:10px;margin-bottom:10px}.b.volti b{grid-column:3}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}button,.bot{transition:none}}
