@@ -42,6 +42,13 @@ jobs:
         run: |
           python3 scripts/candidati.py ${{ github.event_name == 'workflow_dispatch' && '--link' || '' }}
           bash scripts/salva.sh "Candidati: controllo $(date +%F)" dati/candidati.json dati/candidati_stato.json
+      # se il browser o i caratteri non rispondono restano le immagini di prima, e il giro prosegue
+      - name: Immagini per i social
+        continue-on-error: true
+        run: |
+          python3 scripts/anteprime.py
+          python3 scripts/versioni.py
+          bash scripts/salva.sh "Immagini per i social: aggiornamento $(date +%F)" immagini index.html candidati.html riservato/index.html
       - name: Avvisi
         env:
           GH_TOKEN: ${{ github.token }}
