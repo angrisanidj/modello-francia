@@ -3,7 +3,7 @@
 Primo turno: scenario ampia. Secondo turno: ogni coppia con almeno tre sondaggi precedenti.
 L'attesa tiene conto dell'istituto; i margini comprendono campione e arrotondamento. Verifica la media dei sondaggi, non il voto."""
 import datetime as dt
-from concurrent.futures import ProcessPoolExecutor
+from processi import processi
 import numpy as np,media as M,secondo as Z
 CAMPI='sondaggio istituto data turno chi osservato atteso min90 max90 media5 ultimo reattivo'.split()   # reattivo: una variante della media che cambia piu' in fretta
 NORMALE=M.Curva.TIPICI;REATTIVA=(.25,.25,.15)
@@ -43,7 +43,7 @@ def aggiorna(righe,oggi,da=dt.date(2026,10,1)):
     """righe gia' in archivio + quelle dei sondaggi nuovi; cio' che e' gia' scritto non si ricalcola: e' la previsione di allora"""
     P=[p for p in M.carica(M.D/'sondaggi.csv') if p['al']<=oggi];gia={r[0] for r in righe if r[3]==1};nuovi=[p['id'] for p in P if p['al']>=da and p['id'] not in gia]
     if nuovi:
-        with ProcessPoolExecutor() as ex:righe=righe+[r for x in ex.map(primo,[(P,s) for s in nuovi]) for r in x]
+        with processi() as ex:righe=righe+[r for x in ex.map(primo,[(P,s) for s in nuovi]) for r in x]
     PB,_=Z.attuali(oggi);righe=righe+secondi(PB,{(r[0],'-'.join(sorted(r[4].split('/')))) for r in righe if r[3]==2},da)
     return sorted(righe,key=lambda r:(r[2],r[0],r[3]))
 def sintesi(righe,turno,minimo=5.):

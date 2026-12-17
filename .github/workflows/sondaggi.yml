@@ -75,9 +75,11 @@ jobs:
           git add dati/medie.csv dati/effetti_istituto.csv
           git diff --cached --quiet || { git commit -qm "Media dei sondaggi: aggiornamento $(date +%F)"; git push -q; }
       - name: Pagina pubblica e pannello
+        timeout-minutes: 25
         env:
           MODELLO_CHIAVE: ${{ secrets.MODELLO_CHIAVE }}
           MODELLO_TOKEN: ${{ secrets.MODELLO_TOKEN }}
+          OPENBLAS_NUM_THREADS: 1   # il calcolo e' gia' diviso in processi
         run: |
           python3 scripts/pubblica.py
           git add dati/pubblico.json riservato

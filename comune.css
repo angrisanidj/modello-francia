@@ -21,3 +21,5 @@ table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:ta
 details{margin-top:12px}summary{cursor:pointer;color:var(--acc);font-size:14px}
 .b+.m,div:has(>.b)+.m{margin-top:12px}
 .b+h3{margin-top:18px}
+/* schede */
+.sch{display:flex;flex-wrap:wrap;gap:0 4px;border-bottom:1px solid var(--line);margin:0 0 12px}.sch button{flex:none;border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--mut);padding:8px 12px;min-height:44px}.sch button[aria-selected=true]{color:var(--fg);border-bottom-color:var(--acc)}.sch button:focus-visible{outline-offset:-2px}#altri{margin-top:12px;font-size:14px}

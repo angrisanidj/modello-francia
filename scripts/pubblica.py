@@ -16,6 +16,7 @@ from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.hashes import SHA256
 from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
+import processi                                                                  # prima di numpy
 import media as M,secondo as Z,simula as S,verifica as V
 from consigli import NOMI,SCENARI,consiglia,giorno,it,nome,pronti
 import svolta
@@ -79,7 +80,7 @@ def main():
             try:arch=decifra(vecchio,parola)['archivio']
             except InvalidTag:raise SystemExit('La chiave non apre l\'archivio esistente: non lo sovrascrivo. Per cambiarla: python scripts/pubblica.py --cambia')
         else:arch['evoluzione']=[list(map(str,r)) for r in S.ricostruisci(oggi,t)]   # prima volta: l'archivio parte dalla ricostruzione
-    F1,F2,IS=S.previsione(oggi,t,prova=True);F1=[list(map(str,r)) for r in F1];F2=[list(map(str,r)) for r in F2];scrivi(PUB,pubblico(oggi,fase,F1,F2,IS));print(f"pagina pubblica: fase {fase['fase']}, {len(F1)} righe")
+    F1,F2,IS=S.previsione(oggi,t,prova=True,insieme=True);F1=[list(map(str,r)) for r in F1];F2=[list(map(str,r)) for r in F2];scrivi(PUB,pubblico(oggi,fase,F1,F2,IS));print(f"pagina pubblica: fase {fase['fase']}, {len(F1)} righe")
     if not parola:print('MODELLO_CHIAVE non impostata: pannello riservato non aggiornato');return
     for k,r,tieni in(('evoluzione',F1,lambda x:float(x[11])>=1),('coppie',F2,lambda x:float(x[5])>=1)):arch[k]=sorted([x for x in arch[k] if x[2]!=str(oggi) and tieni(x)]+[x for x in r if tieni(x)],key=lambda x:x[2])
     arch['verifica']=V.aggiorna(arch['verifica'],oggi);test=leggi(D/'test.json',None);cons=consiglia(oggi,arch['verifica'],F1,F2,arch['evoluzione'],test,fase,t)

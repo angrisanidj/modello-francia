@@ -24,7 +24,7 @@ certa e contano i sondaggi usciti dopo quella sera. Secondo turno: vedi secondo.
 Le elezioni sono cinque: le probabilita' sono ordini di grandezza. Vanno in cache/simulazione (fuori da git) e NON si pubblicano
 prima del test retrospettivo del punto 5."""
 import argparse,collections as C,csv,datetime as dt,json,math,sys
-from concurrent.futures import ProcessPoolExecutor
+from processi import processi
 import numpy as np,media as M,secondo as Z
 from storico import VOTO
 D=M.D;OUT=M.Q/'cache'/'simulazione';VOTO27=dt.date(2027,4,18);BALL27=dt.date(2027,5,2);PRIMO=D/'primo_turno_2027.csv'
@@ -161,6 +161,7 @@ def scenari(oggi):
 def istogramma(x,centro,passo,lato):
     """quante simulazioni su cento in ogni barra; 'lato' barre per parte, le estreme raccolgono anche cio' che sta oltre"""
     k=np.clip(np.floor((x-centro)/passo),-lato,lato-1).astype(int)+lato;return [round(float(v),2) for v in 100*np.bincount(k,minlength=2*lato)/len(x)]
+N=1000000;N_STORIA=200000;QUOTA_PROVA=4                                                  # simulazioni per scenario; per i comandi della pagina una su QUOTA_PROVA
 MARGINE=(0,2.5,16);QUOTA=(50,2,15)                                                # centro, larghezza e numero di barre per parte
 PASSI=tuple(range(-10,11));LARGHEZZE=(60,100,140,180);PASSI3=tuple(x/2 for x in range(-12,13))   # comandi della pagina: punti spostati, ampiezza dell'errore in %
 ESEMPI=((2002,'le-pen','Le Pen nel 2002'),(2017,'macron','Macron nel 2017'),(2002,'jospin','Jospin nel 2002'),(2017,'fillon','Fillon nel 2017'))
@@ -173,7 +174,7 @@ def esempi(giorni):
 def sposta(X,i,d):
     """in ogni simulazione il candidato i prende d punti in piu'; gli altri cedono, o guadagnano, in proporzione"""
     x=np.clip(X[:,i]+d,0,99.);Y=X*((100-x)/np.maximum(100-X[:,i],1e-6))[:,None];Y[:,i]=x;return Y
-def alla_prova(m,giorni,t,extra,nomi,chi,base,R,E,g2,n=50000):
+def alla_prova(m,giorni,t,extra,nomi,chi,base,R,E,g2,n):
     """passa e vince per ogni ampiezza dell'errore, candidato spostato e passo: [ampiezza][spostato][passo][candidato], in %"""
     k=[nomi.index(c) for c in chi];par2=(t['legame'],t['c'],t['d']);P=[];V=[]
     for l in LARGHEZZE:
@@ -186,46 +187,53 @@ def alla_prova(m,giorni,t,extra,nomi,chi,base,R,E,g2,n=50000):
             p.append(a);v.append(b)
         P.append(p);V.append(v)
     return dict(chi=chi,passa=P,vince=V)
-def previsione(oggi,t,n=200000,prova=False):
+def uno_scenario(a):
+    """primo turno, coppie e istogrammi di un solo scenario; None se non contiene i due candidati passati davvero"""
+    sc,rn,m_,e_,oggi,t,n,prova,PB,piu,sb,fatto=a;F1=[];F2=[];H=dict(margine={},quota={},prova={})
+    giorni=(VOTO27-oggi).days;g2=(BALL27-oggi).days;par2=(t['legame'],t['c'],t['d']);rn_=t['rn']
+    nomi=sorted(m_,key=lambda c:-m_[c]);m=np.array([m_[c] for c in nomi]);come=['le-pen' if c=='bardella' else c for c in nomi];R,E=Z.medie(PB,come,oggi.toordinal(),rn_)
+    if rn=='bardella':
+        i=nomi.index(rn);j=[k for k in range(len(nomi)) if k!=i];R[i,j]+=piu;R[j,i]-=piu;E[i,j]=E[j,i]=np.hypot(E[i,j],sb)
+    if fatto:
+        if set(sorted(fatto,key=lambda c:-fatto[c])[:2])-set(nomi):return None
+        X=np.tile([fatto.get(c,0.) for c in nomi],(n,1));nuovi=any(h['al']>=VOTO27 for h in PB.get(tuple(sorted(sorted(fatto,key=lambda c:-fatto[c])[:2])),[]));base=X[0] if nuovi else m
+    else:
+        extra=[max(0,e_[c]**2-.8**2)**.5 if c=='bardella' else 0. for c in nomi]   # il passaggio da Le Pen a Bardella e' un'incertezza che la storia non contiene
+        X=con_piccoli(correggi(m,nomi,giorni,t['sinistra']),giorni,(t['a'],t['b']),n,extra);base=m   # base: le medie non corrette, su cui e' misurato il legame
+    T=primi_due(X);q=Z.simula(X,base,T,R,E,g2,par2);w=np.where(q>50,T[:,0],T[:,1]);primo=X.argmax(1)
+    alto=np.sort(X,axis=1)[:,::-1][:,:3]
+    for i,c in enumerate(nomi):
+        if not fatto and (T==i).any(1).mean()>=.01:H['margine'].setdefault(f'{sc}/{rn}',{})[c]=istogramma(np.where(X[:,i]>=alto[:,1],X[:,i]-alto[:,2],X[:,i]-alto[:,1]),*MARGINE)
+        z=np.percentile(X[:,i],[5,25,50,75,95]);ok=(T==i).any(1);F1.append([sc,rn,oggi,giorni,c,f'{m[i]:.1f}',*[f'{x:.1f}' for x in z],f'{100*ok.mean():.1f}',f'{100*(primo==i).mean():.1f}',f'{100*(w==i).mean():.1f}'])
+    for (i,j),k in C.Counter(map(tuple,T.tolist())).most_common():
+        s=(T==(i,j)).all(1)
+        if k>=.01*n:H['quota'].setdefault(f'{sc}/{rn}',{})[f'{nomi[i]}/{nomi[j]}']=istogramma(q[s],*QUOTA)
+        z=np.percentile(q[s],[5,50,95]);F2.append([sc,rn,oggi,nomi[i],nomi[j],f'{100*k/n:.1f}',f'{R[i,j]:.1f}',*[f'{x:.1f}' for x in z],f'{100*(q[s]>50).mean():.0f}'])
+    if prova and not fatto:
+        chi=[r[4] for r in F1 if (r[0],r[1])==(sc,rn) and float(r[11])>=1]
+        g=H['prova'][f'{sc}/{rn}']=alla_prova(correggi(m,nomi,giorni,t['sinistra']),giorni,t,extra,nomi,chi,base,R,E,g2,max(1,n//QUOTA_PROVA))
+        uf={r[4]:r for r in F1 if (r[0],r[1])==(sc,rn)}                      # a comandi fermi, gli stessi numeri della previsione (che usa piu' simulazioni)
+        for k,v in(('passa',11),('vince',13)):
+            for x in g[k][LARGHEZZE.index(100)]:x[PASSI.index(0)]=[float(uf[c][v]) for c in chi]
+    if prova and fatto:                                                     # dopo il primo turno si sposta la quota del primo nome
+        i,j=T[0];z=np.median(q);H['prova'][f'{sc}/{rn}']=dict(a=nomi[i],b=nomi[j],vince=[[round(100*float((z+(q-z)*l/100+d>50).mean())) for d in PASSI3] for l in LARGHEZZE])
+        H['prova'][f'{sc}/{rn}']['vince'][LARGHEZZE.index(100)][PASSI3.index(0)]=round(100*float((q>50).mean()),1)
+    return F1,F2,H
+def previsione(oggi,t,n=N,prova=False,insieme=False):
     """[righe candidati], [righe coppie], istogrammi. margine: punti sopra o sotto la soglia per passare (il secondo tra gli altri candidati);
     quota: voti al ballottaggio del primo nome della coppia; prova=True aggiunge gli scenari per i comandi della pagina"""
-    H=dict(margine={},quota={},prova={})
-    giorni=(VOTO27-oggi).days;g2=(BALL27-oggi).days;PB,(piu,sb)=Z.attuali(oggi);F1=[];F2=[];par2=(t['legame'],t['c'],t['d']);rn_=t['rn'];fatto={r['candidat_id']:float(r['score']) for r in csv.DictReader(PRIMO.open(encoding='utf-8'))} if PRIMO.exists() and oggi>=VOTO27 else None
+    PB,(piu,sb)=Z.attuali(oggi);fatto={r['candidat_id']:float(r['score']) for r in csv.DictReader(PRIMO.open(encoding='utf-8'))} if PRIMO.exists() and oggi>=VOTO27 else None
     if fatto:PB={k:[h for h in v if h['al']>=VOTO27] or v for k,v in PB.items()}   # dopo il primo turno contano i sondaggi nuovi, se ci sono
-    for (sc,rn),(m_,e_) in scenari(min(oggi,VOTO27-dt.timedelta(1))).items():
-        nomi=sorted(m_,key=lambda c:-m_[c]);m=np.array([m_[c] for c in nomi]);come=['le-pen' if c=='bardella' else c for c in nomi];R,E=Z.medie(PB,come,oggi.toordinal(),rn_)
-        if rn=='bardella':
-            i=nomi.index(rn);j=[k for k in range(len(nomi)) if k!=i];R[i,j]+=piu;R[j,i]-=piu;E[i,j]=E[j,i]=np.hypot(E[i,j],sb)
-        if fatto:
-            if set(sorted(fatto,key=lambda c:-fatto[c])[:2])-set(nomi):continue
-            X=np.tile([fatto.get(c,0.) for c in nomi],(n,1));nuovi=any(h['al']>=VOTO27 for h in PB.get(tuple(sorted(sorted(fatto,key=lambda c:-fatto[c])[:2])),[]));base=X[0] if nuovi else m
-        else:
-            extra=[max(0,e_[c]**2-.8**2)**.5 if c=='bardella' else 0. for c in nomi]   # il passaggio da Le Pen a Bardella e' un'incertezza che la storia non contiene
-            X=con_piccoli(correggi(m,nomi,giorni,t['sinistra']),giorni,(t['a'],t['b']),n,extra);base=m   # base: le medie non corrette, su cui e' misurato il legame
-        T=primi_due(X);q=Z.simula(X,base,T,R,E,g2,par2);w=np.where(q>50,T[:,0],T[:,1]);primo=X.argmax(1)
-        alto=np.sort(X,axis=1)[:,::-1][:,:3]
-        for i,c in enumerate(nomi):
-            if not fatto and (T==i).any(1).mean()>=.01:H['margine'].setdefault(f'{sc}/{rn}',{})[c]=istogramma(np.where(X[:,i]>=alto[:,1],X[:,i]-alto[:,2],X[:,i]-alto[:,1]),*MARGINE)
-            z=np.percentile(X[:,i],[5,25,50,75,95]);ok=(T==i).any(1);F1.append([sc,rn,oggi,giorni,c,f'{m[i]:.1f}',*[f'{x:.1f}' for x in z],f'{100*ok.mean():.1f}',f'{100*(primo==i).mean():.1f}',f'{100*(w==i).mean():.1f}'])
-        for (i,j),k in C.Counter(map(tuple,T.tolist())).most_common():
-            s=(T==(i,j)).all(1)
-            if k>=.01*n:H['quota'].setdefault(f'{sc}/{rn}',{})[f'{nomi[i]}/{nomi[j]}']=istogramma(q[s],*QUOTA)
-            z=np.percentile(q[s],[5,50,95]);F2.append([sc,rn,oggi,nomi[i],nomi[j],f'{100*k/n:.1f}',f'{R[i,j]:.1f}',*[f'{x:.1f}' for x in z],f'{100*(q[s]>50).mean():.0f}'])
-        if prova and not fatto:
-            chi=[r[4] for r in F1 if (r[0],r[1])==(sc,rn) and float(r[11])>=1]
-            g=H['prova'][f'{sc}/{rn}']=alla_prova(correggi(m,nomi,giorni,t['sinistra']),giorni,t,extra,nomi,chi,base,R,E,g2)
-            uf={r[4]:r for r in F1 if (r[0],r[1])==(sc,rn)}                      # a comandi fermi, gli stessi numeri della previsione (che usa piu' simulazioni)
-            for k,v in(('passa',11),('vince',13)):
-                for x in g[k][LARGHEZZE.index(100)]:x[PASSI.index(0)]=[float(uf[c][v]) for c in chi]
-        if prova and fatto:                                                     # dopo il primo turno si sposta la quota del primo nome
-            i,j=T[0];z=np.median(q);H['prova'][f'{sc}/{rn}']=dict(a=nomi[i],b=nomi[j],vince=[[round(100*float((z+(q-z)*l/100+d>50).mean())) for d in PASSI3] for l in LARGHEZZE])
-            H['prova'][f'{sc}/{rn}']['vince'][LARGHEZZE.index(100)][PASSI3.index(0)]=round(100*float((q>50).mean()),1)
-        if fatto:break                                                          # l'offerta e' ormai quella vera
-    return F1,F2,H
+    L=[(sc,rn,m,e,oggi,t,n,prova,PB,piu,sb,fatto) for (sc,rn),(m,e) in scenari(min(oggi,VOTO27-dt.timedelta(1))).items()]
+    if fatto:R=[next(x for x in map(uno_scenario,L) if x)]                      # l'offerta e' ormai quella vera: basta il primo scenario che la contiene
+    elif insieme:
+        with processi() as ex:R=list(ex.map(uno_scenario,L))   # uno scenario per processo: il risultato non dipende dall'ordine
+    else:R=list(map(uno_scenario,L))
+    return [r for x in R for r in x[0]],[r for x in R for r in x[1]],{k:{s:v for x in R for s,v in x[2][k].items()} for k in('margine','quota','prova')}
 def ricostruisci(oggi,t):
     """previsioni del primo turno che il modello avrebbe fatto, una a settimana da meta' ottobre, con i soli sondaggi noti a ogni data"""
     date=[oggi-dt.timedelta(7*i) for i in range(40) if dt.date(2026,10,18)<=oggi-dt.timedelta(7*i)<VOTO27][::-1]
-    with ProcessPoolExecutor() as ex:return [r for f1,_,_ in ex.map(previsione,date,[t]*len(date)) for r in f1]
+    with processi() as ex:return [r for f1,_,_ in ex.map(previsione,date,[t]*len(date),[N_STORIA]*len(date)) for r in f1]
 def scrivi(f,te,r,chiave=None):
     """con chiave (indice della data) aggiunge all'archivio, sostituendo le righe delle stesse date"""
     OUT.mkdir(parents=True,exist_ok=True);p=OUT/f;r=[list(map(str,x)) for x in r]
@@ -236,14 +244,14 @@ TE1='scenario candidato_rn data giorni candidat_id media min90 min50 mediana max
 def main():
     A=argparse.ArgumentParser();A.add_argument('--taratura',action='store_true');A.add_argument('--storia',action='store_true');A.add_argument('--oggi');A=A.parse_args();oggi=dt.date.fromisoformat(A.oggi) if A.oggi else dt.date.today()
     if A.taratura:
-        with ProcessPoolExecutor() as ex:R=[r for x in ex.map(errore,[(a,h) for a in VOTO for h in GIORNI]) for r in x]
+        with processi() as ex:R=[r for x in ex.map(errore,[(a,h) for a in VOTO for h in GIORNI]) for r in x]
         with (D/'errori_storici.csv').open('w',newline='',encoding='utf-8') as f:w=csv.writer(f);w.writerow('anno giorni sondaggi candidat_id media risultato'.split());w.writerows(R)
         casi=storia();ball=Z.storia();prova(casi,ball);a,b,sp=taratura(casi);l,c,d,rn=Z.taratura(ball)
         (D/'taratura.json').write_text(json.dumps(dict(a=round(a,2),b=round(b,2),legame=l,c=c,d=d,rn=rn,giorni=list(GIORNI),sinistra=sp,gradi_liberta=GDL,soglia=SOGLIA,elezioni=list(VOTO)))+'\n',encoding='utf-8',newline='\n');print(f'taratura finale: a={a:.2f} b={b:.2f} legame={l} c={c} d={d} rn={rn} sinistra={sp}')
     t=json.loads((D/'taratura.json').read_text(encoding='utf-8'))
     if A.storia:
         scrivi('evoluzione.csv',TE1,ricostruisci(oggi,t),2)
-    F1,F2,_=previsione(oggi,t);scrivi('candidati.csv',TE1,F1);scrivi('coppie.csv','scenario candidato_rn data candidato_1 candidato_2 probabilita media_1 min90_1 mediana_1 max90_1 vince_1',F2);scrivi('evoluzione.csv',TE1,F1,2)
+    F1,F2,_=previsione(oggi,t,insieme=True);scrivi('candidati.csv',TE1,F1);scrivi('coppie.csv','scenario candidato_rn data candidato_1 candidato_2 probabilita media_1 min90_1 mediana_1 max90_1 vince_1',F2);scrivi('evoluzione.csv',TE1,F1,2)
     for k in dict.fromkeys((r[0],r[1]) for r in F1):
         a=[r for r in F1 if (r[0],r[1])==k];b=[r for r in F2 if (r[0],r[1])==k];print(f"\n{k[0]} / {k[1]} ({a[0][3]} giorni al voto)")
         print('  '+' | '.join(f"{r[4]} {r[5]} [{r[6]}-{r[10]}] passa {float(r[11]):.0f}% vince {float(r[13]):.0f}%" for r in a if float(r[11])>=1));print('  coppie: '+', '.join(f"{r[3]}-{r[4]} {float(r[5]):.0f}% (vince {r[3]} {r[10]}%)" for r in b[:5]))

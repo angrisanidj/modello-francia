@@ -12,16 +12,15 @@
 <section id="prova" hidden><h2>Metti alla prova la previsione</h2><p class="m"><span id="pt"></span> I comandi non cambiano la previsione del modello: mostrano quanto è fragile.</p><div class="qui"></div></section>
 <section id="s1" hidden><h2>La media dei sondaggi</h2><p class="m">Percentuale al primo turno con Le Pen candidata, corretta per le differenze abituali tra istituti. Non è una previsione del voto.</p><div id="med"></div></section>
 <section id="s2" hidden><h2>I sondaggi sui ballottaggi</h2><p class="m">Ultimi sondaggi per ogni sfida, negli ultimi 90 giorni. Ogni cerchio è un sondaggio, quello pieno è il più recente. Sono sondaggi, non previsioni.</p><div id="duelli"></div></section>
-<h2>Gli ultimi sondaggi verificati</h2><p class="m" id="s">Carico i sondaggi…</p><div id="tab"></div>
-<p class="m" style="margin-top:8px">Percentuali sui voti espressi, nell'ipotesi principale di ogni sondaggio. La base è il numero di intervistati su cui sono calcolate; ≈ indica una base calcolata o stimata.</p>
+<h2>Tutti i sondaggi verificati</h2><p class="m" id="s">Carico i sondaggi…</p><div id="schede" role="tablist" aria-label="Tipo di sondaggio" class="sch"></div><div id="pan" role="tabpanel" hidden><p class="m" id="sd"></p><div class="f" id="sfi" hidden><label>Sfida<select id="sf"></select></label></div><div id="tab"></div><button id="altri" hidden></button></div>
+<p class="m" style="margin-top:8px">Percentuali sui voti espressi. Uno stesso sondaggio può provare più ipotesi, quindi può comparire più volte. La base è il numero di intervistati su cui sono calcolate; ≈ indica una base calcolata o stimata.</p>
 <h2>Come funziona</h2>
-<p>Il modello fa la media dei sondaggi verificati, dando più peso ai recenti. Poi simula il voto migliaia di volte, con errori grandi quanto quelli commessi dai sondaggi francesi alla stessa distanza dal voto, dal 2002 al 2022.</p>
+<p>Il modello fa la media dei sondaggi verificati, dando più peso ai recenti. Poi simula il voto un milione di volte per ogni scenario, con errori grandi quanto quelli commessi dai sondaggi francesi alla stessa distanza dal voto, dal 2002 al 2022.</p>
 <p>Corregge anche un errore che si è ripetuto. Nel 2012, 2017 e 2022, a mesi dal voto, i sondaggi sottovalutavano Mélenchon e davano troppo ai socialisti. Per questo la sua probabilità è più alta di quanto suggerisca la media. La correzione si basa su poche elezioni e si riduce con l'avvicinarsi del voto.</p>
 <p>A mesi dal voto i sondaggi hanno sbagliato spesso, e di molto. Per questo le probabilità sono ordini di grandezza e cambieranno. L'incertezza si riduce man mano che il voto si avvicina.</p>
 <p>Il modello è stato provato sulle cinque elezioni passate, ognuna prevista con le regole ricavate dalle altre quattro. <span id="cop"></span> Le grandi sorprese, come quella del 2002, restano quasi imprevedibili.</p>
 <p class="m" style="margin-top:20px">Fonte: <a href="https://sondax.fr">Sondax</a>, d'après Wikipédia, con verifiche e correzioni sulle schede della <a href="https://www.commission-des-sondages.fr/notices/">Commission des sondages</a>. Elaborazione di Daniele Angrisani. <a href="dati/sondaggi.csv">Scarica i dati</a> (<a href="https://creativecommons.org/licenses/by-sa/4.0/deed.it">CC BY-SA 4.0</a>).</p>
 </main><script src="comune.js"></script><script>
-const C=[['le-pen','Le Pen'],['melenchon','Mélenchon'],['lisnard','Lisnard'],['glucksmann','Glucksmann'],['philippe','Philippe']];
 const riga=l=>{const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const x=l[i];if(q){if(x=='"'){if(l[i+1]=='"'){c+='"';i++}else q=false}else c+=x}else if(x=='"')q=true;else if(x==','){o.push(c);c=''}else c+=x}o.push(c);return o};
 
 function duelli(J){
@@ -62,10 +61,31 @@ fetch('dati/pubblico.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return 
   $('sc').onchange=$('rn').onchange=f;f();addEventListener('resize',f);
 }).catch(e=>{console.error(e);$('agg').textContent='Le probabilità non sono disponibili in questo momento. Qui sotto trovi i sondaggi.'});
 
+// schede dei sondaggi: ogni ipotesi del primo turno sta nello scenario che la descrive, il resto in "altre"
+const SCHEDE=[['ampia','Offerta ampia','Lisnard e Philippe candidati, con almeno uno tra Attal e Retailleau.'],['lisnard-philippe','Lisnard e Philippe','Lisnard e Philippe candidati, senza Attal e Retailleau.'],['solo-lisnard','Solo Lisnard','Lisnard candidato, senza Philippe, Attal e Retailleau.'],['solo-philippe','Solo Philippe','Philippe candidato, senza Lisnard, Attal e Retailleau.'],['altre','Altre ipotesi','Le altre combinazioni provate dagli istituti, comprese quelle con Bardella o Hollande.'],['ball','Ballottaggio','I sondaggi sul secondo turno. Scegli una sfida per vederne la serie.']];
+const tipo=y=>{const h=c=>c in y,l=h('lisnard'),p=h('philippe'),d=h('attal')||h('retailleau');if(!h('le-pen')||h('hollande')||h('faure'))return'altre';return l&&p?(d?'ampia':'lisnard-philippe'):d||!(l||p)?'altre':l?'solo-lisnard':'solo-philippe'};
+const cognome=x=>x.startsWith('Candidato')?'Candidato RN':x.replace(/^\S+ (de )?/,'');
 fetch('dati/sondaggi.csv',{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{
-  const L=t.trim().split(/\r?\n/).map(riga),H=L.shift(),R=L.map(r=>Object.fromEntries(H.map((h,i)=>[h,r[i]]))),P={};
-  R.filter(r=>r.stato=='verificato'&&r.tour=='1'&&r.configuration_principale=='1').forEach(r=>{(P[r.sondage_id]??={...r,p:{}}).p[r.candidat_id]=r.score});
-  const v=new Set(R.filter(r=>r.stato=='verificato').map(r=>r.sondage_id)),u=new Set(R.map(r=>r.sondage_id));$('s').textContent=`${v.size} sondaggi verificati su ${u.size} raccolti. Qui gli ultimi venti sul primo turno.`;
-  tabella($('tab'),['Istituto','Rilevazione','Base',...C.map(c=>c[1])],Object.values(P).sort((a,b)=>b.terrain_fin.localeCompare(a.terrain_fin)).slice(0,20).map(x=>[x.institut,gm(x.terrain_debut)+' – '+gm(x.terrain_fin),(x.base_fonte=='documento'?'':'≈ ')+Number(x.base_reale).toLocaleString('it-IT'),...C.map(c=>x.p[c[0]]?String(x.p[c[0]]).replace('.',','):'–')]),'t2')
-}).catch(()=>{$('s').textContent='Non riesco a caricare i sondaggi. Riprova tra poco.'});
+  const L=t.trim().split(/\r?\n/).map(riga),H=L.shift(),R=L.map(r=>Object.fromEntries(H.map((h,i)=>[h,r[i]]))),V=R.filter(r=>r.stato=='verificato'),I={},N={},G=Object.fromEntries(SCHEDE.map(s=>[s[0],[]]));
+  V.forEach(r=>{N[r.candidat_id]??=cognome(r.candidat);(I[r.sondage_id+'|'+r.tour+'|'+r.configuration]??={...r,p:{}}).p[r.candidat_id]=+r.score});
+  Object.values(I).sort((a,b)=>b.terrain_fin.localeCompare(a.terrain_fin)||a.institut.localeCompare(b.institut)||a.configuration-b.configuration).forEach(x=>{
+    if(x.tour=='2'){const rn=['le-pen','bardella','rn-generico'],k=Object.keys(x.p);x.a=k.find(c=>rn.includes(c))||k.sort()[0];x.b=k.find(c=>c!=x.a);if(x.b)G.ball.push(x)}else G[tipo(x.p)].push(x)});
+  const u=new Set(R.map(r=>r.sondage_id));$('s').textContent=`${new Set(V.map(r=>r.sondage_id)).size} sondaggi verificati su ${u.size} raccolti.`;
+  const q=v=>v==null?'–':v.toLocaleString('it-IT'),chi=x=>[x.institut,gm(x.terrain_debut)+' – '+gm(x.terrain_fin)],base=x=>((x.base_fonte=='documento'?'':'≈ ')+Number(x.base_reale).toLocaleString('it-IT')),sfida=x=>`${N[x.a]} – ${N[x.b]}`;
+  const n={};G.ball.forEach(x=>n[sfida(x)]=(n[sfida(x)]||0)+1);scelta($('sf'),[['','Tutte'],...Object.entries(n).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[k,`${k} (${v})`])],'');
+  let k='ampia',tutti=false;
+  const mostra=()=>{
+    const s=SCHEDE.find(s=>s[0]==k),b=k=='ball',X=b&&$('sf').value?G.ball.filter(x=>sfida(x)==$('sf').value):G[k],Y=tutti?X:X.slice(0,20);
+    $('sd').textContent=s[2];$('sfi').hidden=!b;$('tab').replaceChildren();$('pan').setAttribute('aria-labelledby','sch-'+k);
+    [...$('schede').children].forEach(e=>{const o=e.id=='sch-'+k;e.setAttribute('aria-selected',o);e.tabIndex=o?0:-1});
+    if(b&&$('sf').value)tabella($('tab'),['Istituto','Rilevazione',N[X[0].a],N[X[0].b],'Base'],Y.map(x=>[...chi(x),q(x.p[x.a]),q(x.p[x.b]),base(x)]),'t2');
+    else if(b)tabella($('tab'),['Sfida','Risultato','Istituto','Rilevazione','Base'],Y.map(x=>[sfida(x),`${q(x.p[x.a])} – ${q(x.p[x.b])}`,...chi(x),base(x)]),'t2');
+    else{const m={};Y.forEach(x=>Object.entries(x.p).forEach(([c,v])=>m[c]=Math.max(m[c]||0,v)));const md=c=>Y.reduce((a,x)=>a+(x.p[c]||0),0),C=Object.keys(m).filter(c=>m[c]>=5).sort((a,b)=>md(b)-md(a));
+      tabella($('tab'),['Istituto','Rilevazione',...C.map(c=>N[c]),'Base'],Y.map(x=>[...chi(x),...C.map(c=>q(x.p[c])),base(x)]),'t2')}
+    $('altri').hidden=X.length<=20;$('altri').textContent=tutti?'Mostra solo gli ultimi 20':`Mostra tutti (${X.length})`};
+  const vai=(x,f)=>{k=x;tutti=false;mostra();if(f)$('sch-'+k).focus()},S=SCHEDE.filter(s=>G[s[0]].length);
+  $('schede').replaceChildren(...S.map(([id,te])=>{const b=el('button',te);b.id='sch-'+id;b.type='button';b.setAttribute('role','tab');b.setAttribute('aria-controls','pan');b.onclick=()=>vai(id);return b}));
+  $('schede').onkeydown=e=>{const d={ArrowRight:1,ArrowLeft:-1}[e.key];if(d){e.preventDefault();vai(S[(S.findIndex(s=>s[0]==k)+d+S.length)%S.length][0],true)}};
+  $('altri').onclick=()=>{tutti=!tutti;mostra()};$('sf').onchange=()=>{tutti=false;mostra()};$('pan').hidden=false;mostra();
+}).catch(e=>{console.error(e);$('s').textContent='Non riesco a caricare i sondaggi. Riprova tra poco.'});
 </script></body></html>
