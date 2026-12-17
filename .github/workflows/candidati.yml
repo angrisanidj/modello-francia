@@ -44,6 +44,7 @@ jobs:
           bash scripts/salva.sh "Candidati: controllo $(date +%F)" dati/candidati.json dati/candidati_stato.json
       # se il browser o i caratteri non rispondono restano le immagini di prima, e il giro prosegue
       - name: Immagini per i social
+        id: immagini
         continue-on-error: true
         run: |
           python3 scripts/anteprime.py
@@ -65,3 +66,8 @@ jobs:
           else
             gh issue create --label candidati --assignee "${{ github.repository_owner }}" --title "Candidati da controllare ($(date +%F))" --body-file cache/candidati_avviso.md
           fi
+      - name: Esito delle immagini
+        if: steps.immagini.outcome == 'failure'
+        run: |
+          echo "Le immagini per i social non si sono aggiornate: restano quelle di prima. Il resto e' aggiornato."
+          exit 1

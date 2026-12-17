@@ -103,6 +103,14 @@ jobs:
         run: |
           python3 scripts/pubblica.py
           bash scripts/salva.sh "Pagina: aggiornamento $(date +%F)" dati/pubblico.json riservato
+      # la card dei social cambia con la fase: prima del voto, risultati in arrivo, ballottaggio, fine. Se il browser o i caratteri non rispondono restano le immagini di prima
+      - name: Immagini per i social
+        id: immagini
+        continue-on-error: true
+        run: |
+          python3 scripts/anteprime.py
+          python3 scripts/versioni.py
+          bash scripts/salva.sh "Immagini per i social: aggiornamento $(date +%F)" immagini index.html candidati.html riservato/index.html
       - name: Esito della raccolta
         if: steps.raccolta.outcome == 'failure'
         run: |
@@ -112,4 +120,9 @@ jobs:
         if: steps.conferma.outcome == 'failure' || steps.avviso.outcome == 'failure'
         run: |
           echo "Un avviso su GitHub non e' riuscito. I dati e la pagina sono aggiornati."
+          exit 1
+      - name: Esito delle immagini
+        if: steps.immagini.outcome == 'failure'
+        run: |
+          echo "Le immagini per i social non si sono aggiornate: restano quelle di prima. Il resto e' aggiornato."
           exit 1

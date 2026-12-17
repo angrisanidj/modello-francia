@@ -28,6 +28,7 @@ function scheda(c,J,T){
 function tema(C,k,t){const s=el('div',null,'card');s.append(el('h3',t));const g=el('div',null,'tema');g.style.marginTop='16px';C.forEach(c=>{const d=el('div'),p=el('p');p.append(frase(c,k,t));d.append(testata(c),p);g.append(d)});s.append(g);return s}
 Promise.all([prendi('dati/candidati.json'),prendi('dati/pubblico.json').catch(()=>null)]).then(([D,J])=>{
   const C=D.candidati,A=J?.medie?.[J.riferimento]||{},Q=Object.fromEntries((J?.fase>0&&J.fase<3?J.previsioni?.[J.riferimento+'/'+(J.rn||'le-pen')]:null)?.map(x=>[x.id,x.passa])||[]);
+  if(J&&(J.fase==3||Date.now()>=+new Date(J.calendario.primo+'T18:00Z')))document.querySelector('h1').textContent='I candidati all’Eliseo';   // dopo il primo turno nessuno si candida piu'
   C.forEach(c=>{c.media=A[c.id]??null;c.passa=Q[c.id]??null;c.f=['le-pen','arthaud','polony'].includes(c.id)});
   const ordina={s:(a,b)=>(b.media??-1)-(a.media??-1)||(b.passa??-1)-(a.passa??-1)||(a.data||'9').localeCompare(b.data||'9'),d:(a,b)=>(a.data||'9').localeCompare(b.data||'9'),n:(a,b)=>cognome(a).localeCompare(cognome(b),'it')};
   let vista='c';const voci=[['c','I candidati'],...Object.entries(D.temi)];

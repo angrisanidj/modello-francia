@@ -194,7 +194,7 @@ def alla_prova(m,giorni,t,extra,nomi,chi,base,R,E,g2,n):
     return dict(chi=chi,passa=P,vince=V)
 def uno_scenario(a):
     """primo turno, coppie e istogrammi di un solo scenario; None se non contiene i due candidati passati davvero"""
-    sc,rn,m_,e_,oggi,t,n,prova,PB,piu,sb,fatto=a;F1=[];F2=[];H=dict(margine={},quota={},prova={},senza={})
+    sc,rn,m_,e_,oggi,t,n,prova,PB,piu,sb,fatto=a;F1=[];F2=[];H=dict(margine={},quota={},prova={})
     giorni=max(0,(VOTO27-oggi).days);g2=max(0,(BALL27-oggi).days);par2=(t['legame'],t['c'],t['d']);rn_=t['rn']
     nomi=sorted(m_,key=lambda c:-m_[c]);m=np.array([m_[c] for c in nomi]);vivo=rn=='bardella' and sum((oggi-h['al']).days<=45 for k,v in PB.items() if 'bardella' in k for h in v)>=(1 if fatto else 3)   # sondaggi recenti su Bardella al ballottaggio: allora valgono i suoi
     come=[c if vivo or c!='bardella' else 'le-pen' for c in nomi];R,E=Z.medie(PB,come,oggi.toordinal(),rn_)
@@ -216,7 +216,6 @@ def uno_scenario(a):
         if k>=.01*n:H['quota'].setdefault(f'{sc}/{rn}',{})[f'{nomi[i]}/{nomi[j]}']=istogramma(q[s],*QUOTA)
         z=np.percentile(q[s],[5,50,95]);F2.append([sc,rn,oggi,nomi[i],nomi[j],f'{100*k/n:.1f}',f'{R[i,j]:.1f}',*[f'{x:.1f}' for x in z],f'{100*(q[s]>50).mean():.0f}'])
     if prova and not fatto:
-        T0=primi_due(con_piccoli(m,giorni,(t['a'],t['b']),max(1,n//QUOTA_PROVA),extra));H['senza'][f'{sc}/{rn}']={c:round(100*float((T0==i).any(1).mean())) for i,c in enumerate(nomi)}   # chi passerebbe senza la correzione sulla sinistra
         chi=[r[4] for r in F1 if (r[0],r[1])==(sc,rn) and float(r[11])>=1]
         g=H['prova'][f'{sc}/{rn}']=alla_prova(correggi(m,nomi,giorni,t['sinistra']),giorni,t,extra,nomi,chi,base,R,E,g2,max(1,n//QUOTA_PROVA))
         uf={r[4]:r for r in F1 if (r[0],r[1])==(sc,rn)}                      # a comandi fermi, gli stessi numeri della previsione (che usa piu' simulazioni)
@@ -250,7 +249,7 @@ def previsione(oggi,t,n=N,prova=False,insieme=False):
     elif insieme:
         with processi() as ex:R=list(ex.map(uno_scenario,L))   # uno scenario per processo: il risultato non dipende dall'ordine
     else:R=list(map(uno_scenario,L))
-    return [r for x in R for r in x[0]],[r for x in R for r in x[1]],{k:{s:v for x in R for s,v in x[2][k].items()} for k in('margine','quota','prova','senza')}
+    return [r for x in R for r in x[0]],[r for x in R for r in x[1]],{k:{s:v for x in R for s,v in x[2][k].items()} for k in('margine','quota','prova')}
 def ricostruisci(oggi,t):
     """previsioni del primo turno che il modello avrebbe fatto, una a settimana da meta' ottobre, con i soli sondaggi noti a ogni data"""
     date=[oggi-dt.timedelta(7*i) for i in range(40) if dt.date(2026,10,18)<=oggi-dt.timedelta(7*i)<VOTO27][::-1]

@@ -105,8 +105,9 @@ function forchette(box,righe,{min=0,max,riga,passo=10,segno}={}){
 // comandi per mettere alla prova la previsione: si sposta un candidato e si legge lo scenario gia' calcolato.
 // P: J.prova; k: scenario; misure: [[campo, titolo]]. Lo stato resta quando cambia lo scenario.
 const STATO={};
-function allaProva(box,P,k,n,misure){
-  const G=P.griglia[k];box.hidden=!G;if(!G)return;if(STATO.k===k)return;STATO.k=k;   // un ridimensionamento non deve rifare i cursori mentre si trascinano
+// senza: i numeri vengono dalla simulazione senza correzione, e i testi non devono chiamarla previsione
+function allaProva(box,P,k,n,misure,senza=false){
+  const G=P.griglia[k];box.hidden=!G;if(!G)return;const ks=k+(senza?' senza':''),PR=senza?'della simulazione senza correzione':'della previsione del modello';if(STATO.k===ks)return;STATO.k=ks;   // un ridimensionamento non deve rifare i cursori mentre si trascinano
   const zero=P.passi.indexOf(0),cento=P.larghezze.indexOf(100),duello=!G.chi,S=STATO;
   S.p??=zero;S.l??=cento;
   if(!duello&&!G.chi.includes(S.c)){                                             // il candidato non c'e' in questo scenario: si riparte da zero, salvo Le Pen e Bardella
@@ -115,7 +116,7 @@ function allaProva(box,P,k,n,misure){
   const corpo=el('div'),cmd=el('div',null,'cmd'),es=el('div',null,'es'),frase=el('p'),ris=el('div');frase.setAttribute('role','status');
   const cursore=(id,testo,max,v,sotto,cambia)=>{const d=el('div'),l=el('label',testo),b=el('b'),i=el('input'),s=el('div',null,'sc');l.htmlFor=i.id=box.id+id;l.append(b);Object.assign(i,{type:'range',min:0,max,step:1});i.value=v;i.style.setProperty('--z',(id=='p'?zero:cento)/max);sotto.forEach(x=>s.append(el('span',x)));i.oninput=()=>{cambia(+i.value);disegna()};d.append(l,i,s);cmd.append(d);return{i,b}};
   let sel;if(!duello){const d=el('div'),l=el('label','Candidato');l.style.display='block';sel=el('select');scelta(sel,G.chi.map(c=>[c,n[c]]),S.c);sel.onchange=()=>{S.c=sel.value;disegna()};l.append(sel);d.append(l);cmd.append(d)}
-  const m=P.passi.at(-1),A=cursore('p',duello?`Voti di ${n[G.a]}`:'Variazione rispetto alla previsione',P.passi.length-1,S.p,[`−${m} punti`,'0',`+${m} punti`],v=>S.p=v);
+  const m=P.passi.at(-1),A=cursore('p',duello?`Voti di ${n[G.a]}`:senza?'Variazione rispetto alla simulazione':'Variazione rispetto alla previsione',P.passi.length-1,S.p,[`−${m} punti`,'0',`+${m} punti`],v=>S.p=v);
   const B=cursore('l','Ampiezza dei possibili errori',P.larghezze.length-1,S.l,['Minore incertezza','Maggiore incertezza'],v=>S.l=v);
   const bot=P.esempi.map(([te,d])=>{const b=el('button',`Come ${te} (${d>0?'+':'−'}${Math.abs(d)})`);b.onclick=()=>{S.p=P.passi.indexOf(d);disegna()};es.append(b);return[b,d]});
   const az=el('button','Ripristina');az.onclick=()=>{S.p=zero;S.l=cento;disegna()};es.append(az);const ord=G.chi?.map((c,i)=>i).sort((a,b)=>G.passa[cento][0][zero][b]-G.passa[cento][0][zero][a]);
@@ -127,8 +128,8 @@ function allaProva(box,P,k,n,misure){
       frase.textContent=mosso?`${n[G.a]} vince in ${quanti(su100(v),'simulazione','simulazioni')} su 100, rispetto alle ${su100(o)} della previsione del modello.`:'Questi sono i risultati della previsione del modello, senza modifiche.'}
     else{const j=G.chi.indexOf(S.c),v=G.passa[S.l][j][S.p][j],o=G.passa[cento][j][zero][j];
       ris.replaceChildren(...misure.flatMap(([q,te])=>{const a=G[q][S.l][j][S.p],z=G[q][cento][j][zero];return[...(te?[el('h3',te)]:[]),barra(ord.map(i=>[n[G.chi[i]],a[i],z[i],G.chi[i]]))]}));
-      frase.textContent=mosso?`${n[S.c]} si qualifica in ${quanti(su100(v),'simulazione','simulazioni')} su 100, rispetto alle ${su100(o)} della previsione del modello.`:'Questi sono i risultati della previsione del modello, senza modifiche.'}};
-  corpo.append(cmd,es,frase,ris,el('p','La tacca indica la previsione ufficiale del modello, il cui valore è riportato tra parentesi quando differisce da quello dello scenario modificato.','m'));box.querySelector('.qui').replaceChildren(corpo);disegna()}
+      frase.textContent=mosso?`${n[S.c]} si qualifica in ${quanti(su100(v),'simulazione','simulazioni')} su 100, rispetto alle ${su100(o)} ${PR}.`:senza?'Questi sono i risultati della simulazione senza correzione. Non hai ancora modificato nulla.':'Questi sono i risultati della previsione del modello, senza modifiche.'}};
+  corpo.append(cmd,es,frase,ris,el('p',`La tacca indica ${senza?'la simulazione senza correzione':'la previsione ufficiale del modello'}, il cui valore è riportato tra parentesi quando differisce da quello dello scenario modificato.`,'m'));box.querySelector('.qui').replaceChildren(corpo);disegna()}
 
 // ---------- immagini da salvare ----------
 // blocchi: [[titolo o '', svg]]; il colore e i caratteri si copiano dentro l'immagine, che fuori dalla pagina non li troverebbe
