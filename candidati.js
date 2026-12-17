@@ -9,16 +9,16 @@ function ext(t,u,classe){const a=el('a',t,classe);a.href=u;a.target='_blank';a.r
 const testata=c=>{const d=el('div',null,'chi'),t=el('div');t.append(el('span',c.nome,'n'),el('span',c.partito,'p'));d.append(foto(c),t);return d};
 const fonte=(u,chi)=>{const a=ext('Fonte',u,'fnt');a.setAttribute('aria-label',`Fonte: ${chi}`);return a};
 function frase(c,k,nome){
-  const t=c.temi[k],p=el('span',t?t.t+' ':'Non abbiamo trovato una proposta per il 2027.',t?null:'vuoto');if(t)p.append(fonte(t.u,`${c.nome}, ${nome}`));return p}
+  const t=c.temi[k],p=el('span',t?t.t+' ':c.rivisto?'Non abbiamo trovato una proposta per il 2027.':'Programma ancora da riassumere.',t?null:'vuoto');if(t)p.append(fonte(t.u,`${c.nome}, ${nome}`));return p}
 function scheda(c,J,T){
   const s=el('article',null,'card scheda');s.id=c.id;const sx=el('div'),dx=el('div',null,'prog'),capo=el('div',null,'capo'),n=el('div');
   n.append(el('h3',c.nome),el('p',c.partito,'m'));capo.append(foto(c),n);sx.append(capo);
   const eta=c.nascita?`Nat${c.f?'a':'o'} nel ${c.nascita}`:'',prec=c.precedenti?(c.precedenti.length?`si è già candidat${c.f?'a':'o'} nel ${c.precedenti.join(', ').replace(/, (?=[^,]*$)/,' e ')}`:'alla prima candidatura all’Eliseo'):'';
   if(c.incarico||eta)sx.append(el('p',[c.incarico,[eta,prec].filter(Boolean).join(', ')].filter(Boolean).map(x=>x.replace(/\.$/,'')).join('. ')+'.'));
   const f=el('dl',null,'fatti'),v=(t,d,i)=>{const b=el('div',null,i?'intero':null);b.append(el('dt',t),el('dd',d));f.append(b)};
-  v('Candidatura annunciata',lungo(c.data),c.media!=null||c.passa==null);if(c.media!=null)v('Media dei sondaggi',num(c.media)+'%');if(c.passa!=null)v('Passa il turno',su100(c.passa)+' su 100');sx.append(f);
-  const come=el('p',c.come+' ');come.append(fonte(c.fonte,`annuncio di ${c.nome}`));sx.append(come);if(c.nota){const q=el('p',c.nota+' ','m');q.append(fonte(c.nota_fonte,`situazione di ${c.nome}`));sx.append(q)}
-  const az=el('div',null,'az');az.append(ext(`Guarda il video (${c.canale})`,c.video,'bot'));sx.append(az);
+  v('Candidatura annunciata',c.data?lungo(c.data):'Data da confermare',c.media!=null||c.passa==null);if(c.media!=null)v('Media dei sondaggi',num(c.media)+'%');if(c.passa!=null)v('Passa il turno',su100(c.passa)+' su 100');sx.append(f);
+  const come=el('p',c.come?c.come+' ':'');come.append(fonte(c.fonte,`annuncio di ${c.nome}`));sx.append(come);if(c.nota){const q=el('p',c.nota+' ','m');q.append(fonte(c.nota_fonte,`situazione di ${c.nome}`));sx.append(q)}
+  const az=el('div',null,'az');if(c.video){az.append(ext(`Guarda il video (${c.canale})`,c.video,'bot'));sx.append(az)}
   dx.append(el('h4','Che cosa propone'));const d=el('dl');Object.entries(T).forEach(([k,t])=>{const b=el('dd');b.append(frase(c,k,t));const r=el('div');r.append(el('dt',t),b);d.append(r)});dx.append(d);
   if(c.programma_url){const a=el('div',null,'az');a.append(ext(({completo:'Leggi il programma',parziale:'Leggi le prime proposte'})[c.programma_stato]||'Vai al sito della campagna',c.programma_url,'bot'));dx.append(a)}
   s.append(sx,dx);return s}
@@ -26,7 +26,7 @@ function tema(C,k,t){const s=el('div',null,'card');s.append(el('h3',t));const g=
 Promise.all([prendi('dati/candidati.json'),prendi('dati/pubblico.json').catch(()=>null)]).then(([D,J])=>{
   const C=D.candidati,A=J?.andamento?.[J.riferimento]?.serie||{},Q=Object.fromEntries((J?.fase>0&&J.fase<3?J.previsioni?.[J.riferimento+'/le-pen']:null)?.map(x=>[x.id,x.passa])||[]);
   C.forEach(c=>{c.media=A[c.id]?.at(-1)??null;c.passa=Q[c.id]??null;c.f=['le-pen','arthaud','polony'].includes(c.id)});
-  const ordina={s:(a,b)=>(b.media??-1)-(a.media??-1)||(b.passa??-1)-(a.passa??-1)||a.data.localeCompare(b.data),d:(a,b)=>a.data.localeCompare(b.data),n:(a,b)=>cognome(a).localeCompare(cognome(b),'it')};
+  const ordina={s:(a,b)=>(b.media??-1)-(a.media??-1)||(b.passa??-1)-(a.passa??-1)||(a.data||'9').localeCompare(b.data||'9'),d:(a,b)=>(a.data||'9').localeCompare(b.data||'9'),n:(a,b)=>cognome(a).localeCompare(cognome(b),'it')};
   let vista='c';const voci=[['c','I candidati'],...Object.entries(D.temi)];
   const disegna=()=>{
     const L=[...C].sort(ordina[$('ord').value]);[...$('vista').children].forEach((b,i)=>b.setAttribute('aria-pressed',voci[i][0]==vista));
@@ -35,7 +35,7 @@ Promise.all([prendi('dati/candidati.json'),prendi('dati/pubblico.json').catch(()
   $('vista').replaceChildren(...voci.map(([k,t])=>{const b=el('button',t);b.type='button';b.onclick=()=>{vista=k;disegna()};return b}));$('ord').onchange=disegna;disegna();
   const riga=(c,t)=>{const d=el('div'),p=el('p',t+' ');d.id=c.id;p.append(fonte(c.fonte,c.nome));d.append(testata(c),p);return d};
   $('rit').replaceChildren(...D.ritirati.map(c=>riga(c,`${c.dal?`In corsa dal ${lungo(c.dal)}, fuori`:'Fuori'} dal ${lungo(c.ritiro)}. ${c.testo}`)));$('non').replaceChildren(...D.non_dichiarati.map(c=>riga(c,c.testo)));
-  $('stato').textContent=`${C.length} candidati. Informazioni controllate il ${lungo(D.verificato)}.`+(J?` Media e probabilità al ${lungo(J.data)}, scenario «${J.scenari[J.riferimento]}».`:'');$('tutto').hidden=false;
+  $('stato').textContent=`${C.length} candidati. Candidature controllate il ${lungo(D.controllo)}, programmi riletti a partire dal ${lungo(C.map(c=>c.rivisto).filter(Boolean).sort()[0])}.`+(J?` Media e probabilità al ${lungo(J.data)}, scenario «${J.scenari[J.riferimento]}».`:'');$('tutto').hidden=false;
   // un indirizzo con #candidato apre la sua scheda anche dalla vista per tema, e si rimette a posto quando arrivano i caratteri
   const vaiA=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id)return;if(vista!='c'&&C.some(c=>c.id==id)){vista='c';disegna()}document.getElementById(id)?.scrollIntoView({behavior:'instant'})};
   addEventListener('hashchange',()=>{if(vista!='c')vaiA()});vaiA();document.fonts?.ready.then(vaiA);

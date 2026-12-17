@@ -1,5 +1,5 @@
 {
- "verificato": "2026-12-17",
+ "controllo": "2026-12-17",
  "temi": {
   "lavoro": "Pensioni e lavoro",
   "tasse": "Tasse e spesa pubblica",
@@ -48,7 +48,8 @@
      "u": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-nations-de-marine-le-pen/",
      "d": "2026-12-09"
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "melenchon",
@@ -89,7 +90,8 @@
      "u": "https://lcp.fr/actualites/presidentielle-legislatives-ukraine-6e-republique-ce-que-contient-l-accord-entre-les",
      "d": "2026-12-01"
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "lisnard",
@@ -126,7 +128,8 @@
      "u": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-projets-de-david-lisnard/",
      "d": "2026-12-14"
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "philippe",
@@ -163,7 +166,8 @@
      "u": "https://www.edouardphilippe.fr/programme/defense",
      "d": "2026-11-18"
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "glucksmann",
@@ -200,7 +204,8 @@
      "u": "https://www.sauvonsleurope.eu/raphael-glucksmann-je-ne-ferai-pas-campagne-en-mexcusant-detre-europeen/",
      "d": "2026-12-08"
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "retailleau",
@@ -237,7 +242,8 @@
      "u": "https://www.avecretailleau.fr/projet/mesure/investir-toutes-les-autorites-publiques-francaises-du",
      "d": "2026-09-22"
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "attal",
@@ -274,7 +280,8 @@
      "u": "https://attalpresident.fr/programme/mesures/etats-unis-d-europe",
      "d": "2026-09-17"
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "villepin",
@@ -311,7 +318,8 @@
      "u": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html",
      "d": "2026-11-20"
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "zemmour",
@@ -346,7 +354,8 @@
      "d": "2026-11-10"
     },
     "europa": null
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "roussel",
@@ -385,7 +394,8 @@
      "u": "https://www.fabienroussel2027.fr/",
      "d": null
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "dupont-aignan",
@@ -426,7 +436,8 @@
      "u": "https://www.debout-la-france.fr/projet/affaires-europeennes/",
      "d": null
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "arthaud",
@@ -467,7 +478,8 @@
      "u": "https://travailleur-alpin.fr/2026/12/11/presidentielle-nathalie-arthaud-lo-encore-candidate-pour-le-camp-des-travailleurs/",
      "d": "2026-12-11"
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "riner",
@@ -500,7 +512,8 @@
      "u": "https://fr.news.yahoo.com/semaine-horribilis-teddy-riner-douloureux-130129554.html",
      "d": "2026-11-29"
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   },
   {
    "id": "polony",
@@ -537,7 +550,8 @@
      "u": "https://www.npolony.fr/projet",
      "d": "2026-12"
     }
-   }
+   },
+   "rivisto": "2026-12-17"
   }
  ],
  "ritirati": [
