@@ -14,7 +14,9 @@ on:
 permissions:
   contents: write
   issues: write
-concurrency: sondaggi
+concurrency:
+  # i commenti di estranei non devono annullare un giro in attesa: hanno un gruppo tutto loro (e il lavoro non parte)
+  group: ${{ github.event_name == 'issue_comment' && github.event.comment.user.login != github.repository_owner && github.run_id || 'sondaggi' }}
 jobs:
   aggiorna:
     if: >-
@@ -22,38 +24,50 @@ jobs:
       (github.event.comment.user.login == github.repository_owner &&
        contains(github.event.issue.labels.*.name, 'sondaggi'))
     runs-on: ubuntu-latest
-    env:
-      GH_TOKEN: ${{ github.token }}
+    defaults:
+      run: {shell: bash}   # con pipefail: un errore prima di una | non passa inosservato
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with: {ref: main}   # l'ultima versione, non quella di quando il giro e' stato messo in coda
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
         with: {python-version: '3.12'}
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
-          pip install -q pdfplumber==0.11.* numpy==2.* cryptography==51.*
+          pip install -q -r requirements.txt
       - name: Registra le risposte
         if: github.event_name == 'issue_comment'
         env:
           COMMENTO: ${{ github.event.comment.body }}
-        run: python3 scripts/applica.py | tee /tmp/esito.md
+        run: |
+          python3 scripts/applica.py | tee /tmp/esito.md
+          bash scripts/salva.sh "Correzioni: $(date +%F)" dati
       - name: Cambia la fase
         if: inputs.fase == '1' || inputs.fase == '2'
-        run: python3 scripts/pubblica.py --fase ${{ inputs.fase }}
-      - run: python3 scripts/aggiorna.py
-      - run: python3 scripts/avviso.py
-      - name: Salva i dati
         run: |
-          git config user.name 'github-actions[bot]'
-          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          python3 scripts/pubblica.py --fase ${{ inputs.fase }}
+          bash scripts/salva.sh "Fase pubblica: ${{ inputs.fase }}" dati/fase.json
+      # se la raccolta fallisce (Sondax non risponde, file anomalo) la pagina si aggiorna lo stesso con i dati gia' verificati; il giro risulta fallito alla fine
+      - name: Raccolta e verifica
+        id: raccolta
+        continue-on-error: true
+        run: |
+          python3 scripts/aggiorna.py
+          python3 scripts/avviso.py
           mkdir -p avvisi && touch avvisi/.gitkeep   # senza casi aperti la cartella non esiste e git add fallisce
-          git add -A dati avvisi
-          git diff --cached --quiet || { git commit -qm "Sondaggi: aggiornamento $(date +%F)"; git push -q; }
+          bash scripts/salva.sh "Sondaggi: aggiornamento $(date +%F)" dati avvisi
+      - name: Scarta i dati incompleti
+        if: steps.raccolta.outcome == 'failure'
+        run: git checkout -q -- . && git clean -fdq dati avvisi
       - name: Conferma la risposta
         if: github.event_name == 'issue_comment'
         env:
+          GH_TOKEN: ${{ github.token }}
           N: ${{ github.event.issue.number }}
         run: gh issue comment "$N" --body-file /tmp/esito.md
       - name: Avviso
+        if: steps.raccolta.outcome == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           gh label create sondaggi --color 1f6feb 2>/dev/null || true
           N=$(gh issue list --label sondaggi --state open --json number -q '.[0].number')
@@ -72,8 +86,7 @@ jobs:
       - name: Media dei sondaggi
         run: |
           python3 scripts/media.py
-          git add dati/medie.csv dati/effetti_istituto.csv
-          git diff --cached --quiet || { git commit -qm "Media dei sondaggi: aggiornamento $(date +%F)"; git push -q; }
+          bash scripts/salva.sh "Media dei sondaggi: aggiornamento $(date +%F)" dati/medie.csv dati/effetti_istituto.csv
       - name: Pagina pubblica e pannello
         timeout-minutes: 25
         env:
@@ -82,5 +95,9 @@ jobs:
           OPENBLAS_NUM_THREADS: 1   # il calcolo e' gia' diviso in processi
         run: |
           python3 scripts/pubblica.py
-          git add dati/pubblico.json riservato
-          git diff --cached --quiet || { git commit -qm "Pagina: aggiornamento $(date +%F)"; git push -q; }
+          bash scripts/salva.sh "Pagina: aggiornamento $(date +%F)" dati/pubblico.json riservato
+      - name: Esito della raccolta
+        if: steps.raccolta.outcome == 'failure'
+        run: |
+          echo "La raccolta dei sondaggi non e' riuscita. La pagina usa gli ultimi dati verificati."
+          exit 1

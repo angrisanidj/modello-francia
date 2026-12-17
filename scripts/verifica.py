@@ -1,11 +1,12 @@
 """Come sta andando il modello: ogni sondaggio nuovo si confronta con cio' che il modello si aspettava PRIMA di vederlo. Lo usa pubblica.py.
 
-Primo turno: scenario ampia. Secondo turno: ogni coppia con almeno tre sondaggi precedenti.
+Primo turno: scenario di riferimento. Secondo turno: ogni coppia con almeno tre sondaggi precedenti.
 L'attesa tiene conto dell'istituto; i margini comprendono campione e arrotondamento. Verifica la media dei sondaggi, non il voto."""
-import datetime as dt
+import datetime as dt,json
 from processi import processi
 import numpy as np,media as M,secondo as Z
 CAMPI='sondaggio istituto data turno chi osservato atteso min90 max90 media5 ultimo reattivo'.split()   # reattivo: una variante della media che cambia piu' in fretta
+RIF=json.loads((M.D/'fase.json').read_text(encoding='utf-8')).get('riferimento') if (M.D/'fase.json').exists() else None;SCEN=M.SCENARI.get(RIF) or next(iter(M.SCENARI.values()))   # lo scenario di riferimento
 NORMALE=M.Curva.TIPICI;REATTIVA=(.25,.25,.15)
 def attesa(k,t,ist,base,fatt,passo,extra=0.):
     m,e=k.media(t,ist);m=float(m[0]);v=(10*M.scala(max(m,.5)))**2/base*fatt+passo**2/12+extra**2+(k.par[2]*k.k)**2;s=1.645*(float(e[0])**2+v)**.5;return m,max(0.,m-s),m+s
@@ -17,7 +18,7 @@ def primo(a):
     return [r+[y.get(r[4],r[6])] for r in x]
 def righe_primo(a):
     """righe di un sondaggio di primo turno, dai soli sondaggi finiti prima che cominciasse"""
-    P,sid=a;p=next(p for p in P if p['id']==sid);prima=[q for q in P if q['al']<p['dal']];da=M.comparsa(prima);scen=[c for c in M.SCENARI['ampia'] if da.get(c,1e9)<p['dal'].toordinal()]
+    P,sid=a;p=next(p for p in P if p['id']==sid);prima=[q for q in P if q['al']<p['dal']];da=M.comparsa(prima);scen=[c for c in SCEN if da.get(c,1e9)<p['dal'].toordinal()]
     tr=M.Trasferimenti(prima);vivi=M.comparsa([q for q in prima if (p['dal']-q['al']).days<60]);scen=[c for c in scen if c in vivi]
     try:O,cur=M.modello(prima,scen,tr)
     except SystemExit:return []

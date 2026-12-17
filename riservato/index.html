@@ -1,20 +1,20 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<title>Pannello</title><link rel="stylesheet" href="../comune.css"><style>
+<meta name="color-scheme" content="dark"><title>Pannello</title><link rel="stylesheet" href="../comune.css"><style>
 .c{border-top:1px solid var(--line);padding:14px 0}.c p{margin:0 0 4px}.tag{display:inline-block;font-size:13px;font-weight:600;margin-bottom:2px}.intervento .tag{color:var(--int)}.attenzione .tag{color:var(--att)}.bene .tag{color:var(--ok)}.k{list-style:none;padding:0;margin:8px 0}.k li{padding:4px 0}
-#stato{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:16px;margin:20px 0 0}#stato h2{margin:0 0 6px}#stato p:last-child{margin:0}#az{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.pieno{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+#stato{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:16px;margin:20px 0 0}#stato h2{margin:0 0 6px}#stato p:last-child{margin:0}#az{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 #pr{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.5 ui-monospace,Consolas,monospace;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:14px;max-height:420px;overflow:auto}
 #porta{max-width:360px;margin:15vh auto 0}#porta input{width:100%;margin:4px 0 12px}</style></head><body><main>
-<form id="porta"><h1>Pannello</h1><label class="m" for="ch">Chiave</label><input id="ch" type="password" autocomplete="current-password" required><button id="ap">Apri</button><p class="m" id="er" role="alert" style="margin-top:12px"></p></form>
+<form id="porta" hidden><h1>Pannello</h1><label class="m" for="ch">Chiave</label><input id="ch" type="password" autocomplete="current-password" required><button id="ap">Apri</button><p class="m" style="margin-top:12px">Questo browser la ricorderà, finché non cancelli i dati del sito.</p><p class="m" id="er" role="alert" style="margin-top:12px"></p></form>
 <div id="dentro" hidden>
-<h1>Come sta andando il modello</h1><p class="m" id="agg"></p>
+<h1>Come sta andando il modello</h1><p class="m" id="agg"></p><button id="esci" type="button">Dimentica la chiave in questo browser</button>
 <section id="stato"><h2>Previsione del primo turno</h2><p id="pro"></p><ul class="k" id="cond"></ul><div id="az"></div><p class="m" id="esito" role="status"></p></section>
 <section id="svolta" hidden><h2>Segnali di svolta</h2><p class="m">Dove i sondaggi si stanno allontanando da quello che il modello prevedeva un mese fa. Un segnale dice dove guardare, non cambia i numeri: in passato circa due su cinque erano falsi allarmi.</p><div id="svo"></div>
 <h3 style="margin-top:20px">Chiedi un'analisi a Claude</h3><p class="m">La richiesta è già pronta, con i dati di oggi. Copiala e incollala in una conversazione nuova, meglio con la ricerca sul web attiva. Contiene anche le previsioni riservate.</p><button id="copia">Copia la richiesta</button> <span class="m" id="copiato" role="status"></span><details><summary>Leggi la richiesta</summary><pre id="pr"></pre></details></section>
 <h2>Consigli</h2><p class="m">Il modello non si modifica da solo: qui trovi cosa si vede nei dati e cosa conviene fare.</p><div id="cons"></div>
 <h2>La previsione completa</h2><div class="f"><label>Scenario<select id="sc"></select></label><label>Candidato RN<select id="rn"><option value="le-pen">Le Pen</option><option value="bardella">Bardella</option></select></label></div>
 <h3>Primo turno</h3><div id="forc"></div><div id="cand" style="margin-top:12px"></div>
-<h3 style="margin-top:28px">Chi passa il turno</h3><p class="m">Punti che separano il candidato dalla soglia per il ballottaggio.</p><div id="isto" class="ist"></div>
+<h3 style="margin-top:28px">Chi passa il turno</h3><p class="m">Punti che separano il candidato dalla soglia per il ballottaggio.</p><p class="m">«Senza correzione», nella tabella qui sopra, toglie la spinta a Mélenchon e il freno ai socialisti.</p><div id="isto" class="ist"></div>
 <h3 style="margin-top:28px">Ballottaggi possibili</h3><div id="cop"></div><div id="sfide" class="ist" style="margin-top:24px"></div>
 <section id="prova" hidden><h2>Metti alla prova la previsione</h2><p class="m">Gli stessi comandi della pagina pubblica; qui si vede anche chi vince. Non cambiano la previsione e non vengono salvati.</p><div class="qui"></div></section>
 <h2>Come è cambiata</h2><div class="f"><label>Probabilità di<select id="che"><option value="11">passare il turno</option><option value="13">vincere</option></select></label></div><p class="m">Segue lo scenario scelto sopra. Prima del 17 dicembre la serie è ricostruita con i soli sondaggi noti a ogni data; poi è la previsione fatta quel giorno.</p><div id="evo"></div>
@@ -23,16 +23,24 @@
 <section id="ris" hidden><h2>Previsione e risultato del primo turno</h2><div id="rist"></div></section>
 </div></main><script src="../comune.js"></script><script>
 const U=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
-async function apri(p){
+// la chiave resta in questo browser finche' non si cancellano i dati del sito. Si conserva un oggetto che sa aprire il pannello ma da cui la chiave non si puo' rileggere
+const importa=p=>crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
+const memoria=(modo,f)=>new Promise((ok,no)=>{const r=indexedDB.open('pannello-francia',1);r.onupgradeneeded=()=>r.result.createObjectStore('chiave');r.onerror=()=>no(r.error);r.onsuccess=()=>{const d=r.result,t=d.transaction('chiave',modo),q=f(t.objectStore('chiave'));t.oncomplete=()=>{d.close();ok(q.result)};t.onerror=t.onabort=()=>{d.close();no(t.error)}}});
+const ricorda=k=>memoria('readwrite',o=>o.put(k,'k')).then(()=>navigator.storage?.persist?.()).catch(()=>{}),ricordata=()=>memoria('readonly',o=>o.get('k')).catch(()=>null),dimentica=()=>memoria('readwrite',o=>o.delete('k')).catch(()=>{});
+async function apri(base){
   const j=await fetch('dati.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('file');return r.json()});
-  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:U(j.sale),iterations:j.giri},await crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']),{name:'AES-GCM',length:256},false,['decrypt']);
+  const k=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:U(j.sale),iterations:j.giri},base,{name:'AES-GCM',length:256},false,['decrypt']);
   const x=await crypto.subtle.decrypt({name:'AES-GCM',iv:U(j.iv)},k,U(j.dati));
   return JSON.parse(await new Response(new Blob([x]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}
+const entra=J=>{$('ch').value='';$('er').textContent='';$('porta').hidden=true;$('dentro').hidden=false;mostra(J)};
+const errore=(x,salvata)=>{$('porta').hidden=false;$('er').textContent=x.message=='file'?'Il pannello non è disponibile in questo momento.':x.name=='OperationError'?(salvata?'La chiave salvata in questo browser non vale più: inserisci quella nuova.':'Chiave sbagliata.'):'Non riesco ad aprire il pannello: '+x.message};
 $('porta').addEventListener('submit',async e=>{
-  e.preventDefault();$('er').textContent='Apro…';$('ap').disabled=true;
-  try{const J=await apri($('ch').value.trim());$('ch').value='';$('porta').hidden=true;$('dentro').hidden=false;mostra(J)}
-  catch(x){$('er').textContent=x.message=='file'?'Il pannello non è ancora stato generato.':x.name=='OperationError'?'Chiave sbagliata.':'Non riesco ad aprire il pannello: '+x.message}
-  $('ap').disabled=false});
+  e.preventDefault();$('er').textContent='Apro…';$('ap').disabled=true;let J;
+  try{const k=await importa($('ch').value.trim());J=await apri(k);await ricorda(k)}catch(x){errore(x)}
+  $('ap').disabled=false;if(J)entra(J)});
+$('esci').onclick=async()=>{await dimentica();location.reload()};
+(async()=>{const k=await ricordata();let J;if(k)try{J=await apri(k)}catch(x){if(x.name=='OperationError')await dimentica();errore(x,true);return}
+  if(J)entra(J);else $('porta').hidden=false})();
 // cambio di fase: avvia il flusso su GitHub, che aggiorna la pagina pubblica
 function azione(J,nuova,tutte){
   const b=$('az'),e=$('esito'),{repo,token}=J.azione,nome=nuova==2?'Attiva la previsione':'Nascondi la previsione';
@@ -54,14 +62,14 @@ function mostra(J){
     $('copia').onclick=async()=>{try{await navigator.clipboard.writeText(J.prompt);$('copiato').textContent='Copiata.'}catch{const s=getSelection(),r=document.createRange();$('pr').parentElement.open=true;r.selectNodeContents($('pr'));s.removeAllRanges();s.addRange(r);$('copiato').textContent='Il testo è selezionato: copialo a mano.'}}}
   const ok=J.condizioni.filter(c=>c.ok).length;
   const tutte=ok==J.condizioni.length,F=J.fase.fase;
-  $('pro').textContent=F==3?'Il primo turno c\'è stato: la pagina mostra la previsione del ballottaggio.':F==2?(tutte?'È pubblica, e le condizioni sono ancora rispettate.':'È pubblica, ma qualche condizione non è più rispettata.'):tutte?'Si può attivare: tutte le condizioni sono rispettate.':`Non la attiverei ancora: ${ok} condizioni rispettate su ${J.condizioni.length}.`;
-  if(F<3)azione(J,F==2?1:2,tutte);
+  $('pro').textContent=!F?'Si è votato: la pagina pubblica non mostra previsioni.':F==3?'Il primo turno c\'è stato: la pagina mostra la previsione del ballottaggio.':F==2?(tutte?'È pubblica, e le condizioni sono ancora rispettate.':'È pubblica, ma qualche condizione non è più rispettata.'):tutte?'Si può attivare: tutte le condizioni sono rispettate.':`Non la attiverei ancora: ${ok} condizioni rispettate su ${J.condizioni.length}.`;
+  if(F==1||F==2)azione(J,F==2?1:2,tutte);
   $('cond').replaceChildren(...J.condizioni.map(c=>el('li',(c.ok?'✓ ':'○ ')+c.testo)));
   const sc=[...new Set(J.candidati.map(r=>r[0]))];scelta($('sc'),sc.map(s=>[s,J.scenari[s]]),sc.includes(J.fase.riferimento)?J.fase.riferimento:sc[0]);
   const f=()=>{
     const s=$('sc').value,rn=$('rn').value,q=r=>r[0]==s&&r[1]==rn,c=J.candidati.filter(q).filter(r=>+r[5]>=2);
     forchette($('forc'),c.map(r=>({nome:n[r[4]],min90:+r[6],min50:+r[7],mediana:+r[8],max50:+r[9],max90:+r[10],nota:`passa ${pct(+r[11])}, vince ${pct(+r[13])}`})));
-    $('cand').replaceChildren();tabella($('cand'),['Candidato','Media sondaggi','Previsione','Forchetta 90%','Passa','Primo','Vince'],c.map(r=>[n[r[4]],num(r[5]),num(r[8]),`${num(r[6])} – ${num(r[10])}`,pct(+r[11]),pct(+r[12]),pct(+r[13])]));
+    $('cand').replaceChildren();tabella($('cand'),['Candidato','Media sondaggi','Previsione','Forchetta 90%','Passa','Passa senza correzione','Primo','Vince'],c.map(r=>[n[r[4]],num(r[5]),num(r[8]),`${num(r[6])} – ${num(r[10])}`,pct(+r[11]),J.senza?.[s+'/'+rn]?pct(J.senza[s+'/'+rn][r[4]]||0):'–',pct(+r[12]),pct(+r[13])]));
     $('cop').replaceChildren();tabella($('cop'),['Sfida','Probabilità','Sondaggi corretti','Forchetta 90%','Chi è favorito'],J.coppie.filter(q).filter(r=>+r[5]>=1).map(r=>[`${n[r[3]]} – ${n[r[4]]}`,pct(+r[5]),num(r[6]),`${num(r[7])} – ${num(r[9])}`,+r[10]>=50?`${n[r[3]]} ${r[10]}%`:`${n[r[4]]} ${100-r[10]}%`]));
     $('cop').append(el('p','Percentuali del primo nome. Forchetta e favorito valgono solo nelle simulazioni in cui quella sfida si verifica: se un candidato oggi indietro arriva al ballottaggio, vuol dire che è cresciuto, e parte più forte di quanto dicano i sondaggi di oggi.','m'));
     const I=J.istogrammi,M=I.margine[s+'/'+rn]||{},Q=I.quota[s+'/'+rn]||{},col=c=>COL[c]||'--no';
@@ -69,7 +77,7 @@ function mostra(J){
     $('sfide').replaceChildren(...J.coppie.filter(q).filter(r=>Q[r[3]+'/'+r[4]]).slice(0,4).map(r=>isSfida(n[r[3]],n[r[4]],col(r[3]),col(r[4]),+r[10],Q[r[3]+'/'+r[4]])));
     if(J.prova)allaProva($('prova'),J.prova,s+'/'+rn,n,[['passa','Passa il turno'],['vince','Vince le elezioni']]);
     const E=A.evoluzione.filter(q),d=[...new Set(E.map(r=>r[2]))].sort(),i=+$('che').value,S={};
-    ['le-pen','bardella','melenchon','lisnard','glucksmann','philippe'].forEach(k=>{const m=Object.fromEntries(E.filter(r=>r[4]==k).map(r=>[r[2],+r[i]]));if(Object.keys(m).length)S[k]=d.map(x=>m[x]??0)});
+    [...new Set(E.map(r=>r[4]))].forEach(k=>{const m=Object.fromEntries(E.filter(r=>r[4]==k).map(r=>[r[2],+r[i]]));if(COL[k]||Math.max(...Object.values(m))>=5)S[k]=d.map(x=>m[x]??0)});
     linee($('evo'),d,S,n,{max:100,dec:0})};
   ['sc','rn','che'].forEach(k=>$(k).onchange=f);f();
   const g={};A.verifica.filter(r=>r[6]>=5).forEach(r=>(g[r[3]+'|'+r[4]]??=[]).push(r));
@@ -82,13 +90,14 @@ function mostra(J){
     [-m,-m/2,0,m/2,m].forEach(a=>s.append(sv('line',{x1:L,x2:W,y1:y(a),y2:y(a),stroke:a?'var(--line)':'var(--mut)'}),sv('text',{x:L-6,y:y(a)+4,'text-anchor':'end'},(a>0?'+':'')+num(a,0))));
     [0,R.length-1].forEach((i,k)=>s.append(sv('text',{x:x(t[i]),y:H-6,'text-anchor':k?'end':'start'},gm(R[i][2]))));
     R.forEach((r,i)=>{const d=dentro(r),c=sv('circle',{cx:x(t[i]),cy:y(r[5]-r[6]),r:6,fill:d?'var(--bar)':'var(--bg)',stroke:d?'var(--bg)':'var(--bar)','stroke-width':2});
-      c.addEventListener('pointermove',e=>fumetto(q,e,[`${r[1]}, ${gm(r[2])}`,`uscito ${num(r[5])}, atteso ${num(r[6])}`,`margine: da ${num(r[7])} a ${num(r[8])}`],null));c.addEventListener('pointerleave',()=>via(q));s.append(c)});
+      tocca(c,e=>fumetto(q,e,[`${r[1]}, ${gm(r[2])}`,`uscito ${num(r[5])}, atteso ${num(r[6])}`,`margine: da ${num(r[7])} a ${num(r[8])}`],null),()=>via(q));s.append(c)});
     q.append(s);box.replaceChildren(q)};
-  $('vc').onchange=v;v();addEventListener('resize',()=>{f();v()});
+  $('vc').onchange=v;v();let largo=innerWidth;addEventListener('resize',()=>{if(innerWidth!=largo){largo=innerWidth;f();v()}});
   tabella($('vert'),['Candidato o sfida','Sondaggi','Scarto medio','Nei margini'],K.map(k=>{const r=g[k],d=r.reduce((a,x)=>a+x[5]-x[6],0)/r.length;return[nm(k),r.length,(d>0?'+':'')+num(d),Math.round(100*r.filter(dentro).length/r.length)+'%']}));
   if(J.test){const a=['2002','2007','2012','2017','2022'],p=J.test.punteggi;
     ['coppia','vince'].forEach(k=>{$('test').append(el('h3',k=='coppia'?'Coppia vera':'Vincitore vero'));tabella($('test'),['Giorni al voto',...a],J.test.righe.map(r=>[r.giorni,...a.map(x=>r[x][k]+'%')]));$('test').append(el('br'))});
-    $('testp').textContent=`Punteggio (più vicino a zero è meglio): coppia ${num(p.cm,2)} contro ${num(p.cs,2)} della previsione semplice; vincitore ${num(p.vm,2)} contro ${num(p.vs,2)}. Errore tipico al primo turno ${num(J.test.errore[1],2)} punti, contro ${num(J.test.errore[0],2)} della sola media dei sondaggi. Forchette al 90%: ${J.test.copertura[1][90]}% al primo turno, ${J.test.copertura[2][90]}% al secondo.`}
-  if(J.risultato){$('ris').hidden=false;const s=J.fase.riferimento,P=A.evoluzione.filter(r=>r[0]==s&&r[1]=='le-pen'&&+r[3]>0),d=P.map(r=>r[2]).sort().at(-1);
+    $('testp').textContent=`Punteggio (più vicino a zero è meglio): coppia ${num(p.cm,2)} contro ${num(p.cs,2)} della previsione semplice; vincitore ${num(p.vm,2)} contro ${num(p.vs,2)}. Errore tipico al primo turno ${num(J.test.errore[1],2)} punti, contro ${num(J.test.errore[0],2)} della sola media dei sondaggi. Forchette al 90%: ${J.test.copertura[1][90]}% al primo turno, ${J.test.copertura[2][90]}% al secondo.`;
+    if(J.test.per_elezione){$('test').append(el('h3','Elezione per elezione'));tabella($('test'),['',...a],[['Coppia, modello','cm'],['Coppia, previsione semplice','cs'],['Vincitore, modello','vm'],['Vincitore, previsione semplice','vs'],['Forchette al 90%','copertura']].map(([te,k])=>[te,...a.map(x=>num(J.test.per_elezione[x][k],k=='copertura'?0:2)+(k=='copertura'?'%':''))]))}}
+  if(J.risultato){$('ris').hidden=false;const s=J.fase.riferimento||'ampia',P=A.evoluzione.filter(r=>r[0]==s&&r[1]=='le-pen'&&+r[3]>0),d=P.map(r=>r[2]).sort().at(-1);
     tabella($('rist'),['Candidato','Previsto','Forchetta 90%','Risultato','Dentro'],P.filter(r=>r[2]==d&&J.risultato[r[4]]!=null).map(r=>{const x=J.risultato[r[4]];return[n[r[4]],num(r[8]),`${num(r[6])} – ${num(r[10])}`,num(x),x>=+r[6]&&x<=+r[10]?'sì':'no']}))}}
 </script></body></html>

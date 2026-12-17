@@ -30,8 +30,10 @@ def consiglia(oggi,ver,F1,F2,evo,test,fase,tar=None):
         if len(v)<5:continue
         d=float(np.mean([r[5]-r[6] for r in v]));z=float(np.mean([(r[5]-r[6])/((r[8]-r[7])/3.29) for r in v]))*len(v)**.5
         if abs(d)>=1 and abs(z)>=2.5:
-            e=lambda i:float(np.mean([(r[5]-r[i])**2 for r in v]))**.5;g=1-e(11)/e(6);x=f"Negli ultimi {len(v)} sondaggi è uscito in media {it(abs(d))} punti {'sopra' if d>0 else 'sotto'} l'attesa: la media {'insegue la salita' if d>0 else 'scende in ritardo'}. Nei margini {sum(r[7]<=r[5]<=r[8] for r in v)} su {len(v)}."
-            ag('intervento' if abs(d)>=2 else 'attenzione',f"{nome(c)} {'sottostimato' if d>0 else 'sopravvalutato'} dalla media",x+f" Una media più reattiva avrebbe {'ridotto' if g>0 else 'aumentato'} l'errore del {abs(100*g):.0f}%.",'Passare alla media più reattiva (TIPICI in media.py), dopo aver rifatto il test.' if g>=.1 else 'Una media più reattiva aiuta poco, e prolungare la tendenza non migliora la previsione delle elezioni passate (provato il 17 dicembre 2026). Conviene aspettare: il segnale sparisce quando i sondaggi nuovi rientrano. Fino ad allora non mostrerei altro.' if abs(d)>=2 else 'Per ora non cambierei nulla.')
+            x=f"Negli ultimi {len(v)} sondaggi è uscito in media {it(abs(d))} punti {'sopra' if d>0 else 'sotto'} l'attesa: la media {'insegue la salita' if d>0 else 'scende in ritardo'}. Nei margini {sum(r[7]<=r[5]<=r[8] for r in v)} su {len(v)}."
+            # conta se il ritardo c'e' ancora oggi: la media, vista la salita, di solito l'ha gia' recuperato
+            u=float(np.mean([r[5] for r in v[-5:]]));ora=next((float(r[5]) for r in F1 if r[0]==fase.get('riferimento','ampia') and r[1]=='le-pen' and r[4]==c),u);resta=abs(u-ora)>=1.5 and (u>ora)==(d>0)
+            ag('intervento' if abs(d)>=2 and resta else 'attenzione',f"{nome(c)} {'sottostimato' if d>0 else 'sopravvalutato'} dalla media" if resta else f"{nome(c)}: la media ha inseguito i sondaggi",x+f" Oggi la media è a {it(ora)}, gli ultimi cinque sondaggi stanno in media a {it(u)}: il ritardo {'resta' if resta else 'è recuperato'}.",('Guardare i sondaggi uno per uno prima di mostrare altro. ' if resta else '')+'Nei calcoli non cambierei nulla: una media che segue il ritmo di crescita prevede meglio il sondaggio successivo, ma non il voto (provata il 17 dicembre 2026 sulle cinque elezioni passate).')
     if s1 and s1['errore_reattivo'] and s1['errore_reattivo']<.95*s1['errore']:ag('attenzione','La media più reattiva sta andando meglio',f"Errore {it(s1['errore_reattivo'],2)} contro {it(s1['errore'],2)} su tutti i candidati.",'Adottarla (TIPICI in media.py) se il test retrospettivo non peggiora.')
     # 3. offerta: chi manca, chi e' sparito, quale scenario e' il piu' sondato
     sond=C.defaultdict(list)
@@ -74,11 +76,15 @@ def consiglia(oggi,ver,F1,F2,evo,test,fase,tar=None):
     # 8. calendario
     g=(dt.date(2027,4,18)-oggi).days
     if 0<g<=45 and not fase.get('lista_ufficiale'):ag('intervento','Serve la lista ufficiale dei candidati',f'Mancano {g} giorni al voto.','Appena il Consiglio costituzionale la pubblica: lasciare un solo scenario in media.py e mettere lista_ufficiale a true in dati/fase.json.')
-    if -14<g<=0 and not (M.D/'primo_turno_2027.csv').exists():ag('intervento','Inserire il risultato del primo turno','Il voto c\'è stato, ma il modello sta ancora simulando il primo turno.','Scrivere dati/primo_turno_2027.csv (candidat_id,score).')
+    if g<0 and not (M.D/'primo_turno_2027.csv').exists():ag('intervento','Inserire il risultato del primo turno','Il voto c\'è stato, ma il modello sta ancora simulando il primo turno.','Scrivere dati/primo_turno_2027.csv (candidat_id,score).')
     # 9. limiti noti
     if test:
         if test['copertura']['1']['90']<85 or test['punteggi']['cm']<=test['punteggi']['cs'] or test['punteggi']['vm']<=test['punteggi']['vs']:ag('intervento','Il test retrospettivo non è superato',f"Forchette al 90%: {test['copertura']['1']['90']}%.",'Non pubblicare altre previsioni finché non si corregge.')
-        if test['copertura']['2']['90']>=98:ag('attenzione','Secondo turno: forchette troppo larghe',f"Nel test quelle al 90% hanno contenuto il risultato nel {test['copertura']['2']['90']}% dei casi: il modello è troppo prudente.",'Non urgente: il secondo turno si mostra solo dopo il 18 aprile. Da rivedere prima di allora.')
+        if test['copertura']['2']['90']>=98:ag('attenzione','Secondo turno: forchette forse larghe',f"Nel test quelle al 90% hanno contenuto il risultato nel {test['copertura']['2']['90']}% dei casi, ma le elezioni sono solo quattro: può essere un caso.",'Non le restringerei: quattro elezioni non bastano a dirlo.')
+        e=test.get('per_elezione')
+        if e:
+            a=min(e,key=lambda x:e[x]['copertura']);v=[x for x in e.values()];s=lambda k,z:sum(x[k] for x in z)/len(z);z=[x for q,x in e.items() if q!='2002']
+            ag('attenzione','Il test sul passato è una prova debole',f"Sono cinque elezioni. Le forchette al 90% hanno contenuto il risultato {test['copertura']['1']['90']} volte su cento, ma nel {a} solo {e[a]['copertura']}. Sul vincitore il vantaggio sulla previsione semplice si riduce molto senza il 2002: {it(s('vm',z),2)} contro {it(s('vs',z),2)}, invece di {it(test['punteggi']['vm'],2)} contro {it(test['punteggi']['vs'],2)}.",'Nessuna modifica: va detto quando si pubblica.')
     if tar:
         ag('attenzione','Correzione sul RN al ballottaggio: si regge su tre casi',f"Nel 2002, 2017 e 2022 i sondaggi lo davano 3-4 punti troppo alto. Il modello gliene toglie {it(-tar['rn'])}.",'Se i sondaggi dopo il 18 aprile mostrano un quadro diverso, va ridiscussa.')
         h=tar['giorni'];g=min(h,key=lambda x:abs(x-(dt.date(2027,4,18)-oggi).days));s=tar['sinistra']['radicale'][h.index(g)]

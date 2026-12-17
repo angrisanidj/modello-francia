@@ -5,6 +5,7 @@ La fase sta in dati/fase.json:
   1  medie dei sondaggi, sondaggi sui ballottaggi, probabilita' di passare il turno
   2  in piu', la previsione del primo turno (forchette)
   3  scatta da sola quando c'e' dati/primo_turno_2027.csv: previsione del ballottaggio
+  0  da sola, quando si e' votato e manca il risultato, o a elezioni finite: nessuna previsione, solo i sondaggi
 Nel file pubblico entra SOLO quello che la fase permette: cio' che manca non e' nascosto nella pagina, non c'e'.
 
 Il pannello si apre con la chiave della variabile MODELLO_CHIAVE (su GitHub un "secret", mai scritta nei file). Senza chiave si aggiorna solo la pagina
@@ -36,7 +37,7 @@ def ballottaggi(oggi):
     P,_=Z.attuali(oggi);out=[]
     for k,v in P.items():
         a=next((c for c in k if c in Z.RN),k[0]);b=next(c for c in k if c!=a);v=[h for h in v if (oggi-h['al']).days<=90]
-        if len(v)>=2:out.append(dict(a=a,b=b,sondaggi=[[str(h['al']),h['ist'],h['y'][a]] for h in v[-8:]]))
+        if len(v)>=2:out.append(dict(a=a,b=b,totale=len(v),sondaggi=[[str(h['al']),h['ist'],h['y'][a]] for h in v[-8:]]))
     return sorted(out,key=lambda x:-len(x['sondaggi']))
 def ultimi(oggi,n=12):
     """ultimi sondaggi del primo turno, ipotesi principale, cosi' come sono usciti"""
@@ -53,11 +54,33 @@ def andamento(oggi):
     for s,g in A.items():
         d=sorted(g)[::-1][::3][::-1];c=sorted({c for x in d for c,m in g[x].items() if m>=5},key=lambda c:-g[d[-1]].get(c,0));out[s]=dict(date=d,serie={k:[g[x].get(k) for x in d] for k in c})
     return out
+def istituti(an):
+    """di quanto ogni istituto si scosta di solito dalla media, per i candidati del grafico: {scenario: {candidato: [[istituto, sondaggi, punti, errore]]}}"""
+    out={}
+    for r in csv.DictReader((D/'effetti_istituto.csv').open(encoding='utf-8')):
+        if r['candidat_id'] in an.get(r['scenario'],{}).get('serie',{}) and int(r['sondaggi'])>=2:out.setdefault(r['scenario'],{}).setdefault(r['candidat_id'],[]).append([r['institut'],int(r['sondaggi']),round(float(r['effetto']),2),round(float(r['errore']),2)])
+    return {s:{c:sorted(v[c],key=lambda x:-x[2]) for c in an[s]['serie'] if c in v} for s,v in out.items()}
+def probabilita(oggi,F1,vecchio,t):
+    """come sono cambiate le probabilita' di passare il turno. Continua la serie gia' pubblicata; se manca, o se e' cambiata l'offerta, la ricostruisce"""
+    off={k:sorted(v) for k,v in M.SCENARI.items()};ok=vecchio.get('storia') and vecchio.get('offerta')==off;P=C.defaultdict(dict)
+    if ok:
+        for k,v in vecchio['storia'].items():
+            for c,z in v['serie'].items():
+                for d,x in zip(v['date'],z):
+                    if x is not None:P[k,d][c]=x
+    else:
+        for r in S.ricostruisci(oggi,t):P[f'{r[0]}/{r[1]}',str(r[2])][r[4]]=round(float(r[11]),1)
+    for k in {k for k,d in P if d==str(oggi)}:del P[k,str(oggi)]
+    for r in F1:P[f'{r[0]}/{r[1]}',str(oggi)][r[4]]=round(float(r[11]),1)
+    out={}
+    for k in sorted({k for k,_ in P}):
+        d=sorted(d for q,d in P if q==k);out[k]=dict(date=d,serie={c:[P[k,x].get(c) for x in d] for c in P[k,d[-1]] if max(P[k,x].get(c,0) for x in d)>=5})
+    return dict(storia=out,offerta=off,ricostruita=vecchio.get('ricostruita') if ok else str(oggi))
 def comandi(oggi,IS,f,tutto=False):
     """scenari per i comandi «metti alla prova»; al pubblico, prima del primo turno, solo le probabilita' di passare"""
     g={k:v if tutto or f==3 else {x:v[x] for x in('chi','passa')} for k,v in IS['prova'].items()}
     return dict(passi=S.PASSI3 if f==3 else S.PASSI,larghezze=S.LARGHEZZE,esempi=[] if f==3 else S.esempi((S.VOTO27-oggi).days),griglia=g)
-def pubblico(oggi,fase,F1,F2,IS):
+def pubblico(oggi,fase,F1,F2,IS,piu):
     f=fase['fase'];s=C.defaultdict(list);b=C.defaultdict(list)
     for r in F1:
         x=dict(id=r[4],passa=round(float(r[11]),1))
@@ -69,10 +92,12 @@ def pubblico(oggi,fase,F1,F2,IS):
     if f==3:
         for r in F2:b[r[0]+'/'+r[1]].append(dict(a=r[3],b=r[4],media=float(r[6]),min90=float(r[7]),mediana=float(r[8]),max90=float(r[9]),quota=IS['quota'][r[0]+'/'+r[1]].get(r[3]+'/'+r[4])))
     ids={x['id'] for v in s.values() for x in v};bl=ballottaggi(oggi);an=andamento(oggi);ids|={c for x in bl for c in(x['a'],x['b'])}|{c for v in an.values() for c in v['serie']}
-    return dict(data=str(oggi),copertura=leggi(D/'test.json',dict(copertura={'1':{'90':None}}))['copertura']['1']['90'],fase=f,giorni=(S.VOTO27-oggi).days,riferimento=fase.get('riferimento','ampia'),nomi={c:nome(c) for c in sorted(ids)},scenari=SCENARI,previsioni=s,ballottaggio=b,prova=comandi(oggi,IS,f),andamento=an,ballottaggi=bl)
+    return dict(data=str(oggi),copertura=leggi(D/'test.json',dict(copertura={'1':{'90':None}}))['copertura']['1']['90'],copertura_peggiore=min(([v['copertura'],a] for a,v in leggi(D/'test.json',{}).get('per_elezione',{}).items()),default=None),fase=f,giorni=(S.VOTO27-oggi).days,riferimento=fase['riferimento'],nomi={c:nome(c) for c in sorted(ids)},scenari=nomi_scenari(),previsioni=s,ballottaggio=b,prova=comandi(oggi,IS,f) if f else None,andamento=an,ballottaggi=bl,test=dict(righe=leggi(D/'test.json',dict(righe=[]))['righe']),
+        **({} if f in(0,3) else dict(istituti=istituti(an),senza={k:{c:x for c,x in v.items() if x>=1} for k,v in IS['senza'].items()},**piu)))
+def nomi_scenari():return {k:SCENARI.get(k,k.replace('-',' ').capitalize()) for k in M.SCENARI}
 
 def main():
-    oggi=dt.date.fromisoformat(sys.argv[1]) if len(sys.argv)>1 else dt.date.today();fase=leggi(D/'fase.json',dict(fase=1));fase['fase']=3 if S.PRIMO.exists() and oggi>=S.VOTO27 else max(1,min(2,int(fase['fase'])));t=leggi(D/'taratura.json',None);parola=os.environ.get('MODELLO_CHIAVE','').strip()
+    oggi=dt.date.fromisoformat(sys.argv[1]) if len(sys.argv)>1 else dt.date.today();fase=leggi(D/'fase.json',dict(fase=1));fase['fase']=0 if oggi>S.BALL27 or (oggi>S.VOTO27 and not S.PRIMO.exists()) else 3 if S.PRIMO.exists() and oggi>=S.VOTO27 else max(1,min(2,int(fase['fase'])));fase['riferimento']=fase.get('riferimento') if fase.get('riferimento') in M.SCENARI else next(iter(M.SCENARI));t=leggi(D/'taratura.json',None);parola=os.environ.get('MODELLO_CHIAVE','').strip()
     vecchio=leggi(RIS,None);arch=dict(evoluzione=[],coppie=[],verifica=[])
     if parola:
         if len(parola)<MINIMA:raise SystemExit(f'La chiave deve avere almeno {MINIMA} caratteri: il file cifrato e\' pubblico e una chiave corta si indovina.')
@@ -80,15 +105,26 @@ def main():
             try:arch=decifra(vecchio,parola)['archivio']
             except InvalidTag:raise SystemExit('La chiave non apre l\'archivio esistente: non lo sovrascrivo. Per cambiarla: python scripts/pubblica.py --cambia')
         else:arch['evoluzione']=[list(map(str,r)) for r in S.ricostruisci(oggi,t)]   # prima volta: l'archivio parte dalla ricostruzione
-    F1,F2,IS=S.previsione(oggi,t,prova=True,insieme=True);F1=[list(map(str,r)) for r in F1];F2=[list(map(str,r)) for r in F2];scrivi(PUB,pubblico(oggi,fase,F1,F2,IS));print(f"pagina pubblica: fase {fase['fase']}, {len(F1)} righe")
+    if not fase['fase']:
+        scrivi(PUB,pubblico(oggi,fase,[],[],{},{}));print('si e\' votato: nessuna previsione pubblicata')
+        if parola and vecchio:
+            j=decifra(vecchio,parola);j.update(data=str(oggi),giorni=(S.VOTO27-oggi).days,fase=fase,svolte=[],prompt=None,condizioni=[],consigli=[dict(livello='intervento',titolo='Inserire il risultato del primo turno',perche='Il voto c\'è stato. La pagina pubblica è in attesa e non mostra previsioni.',proposta='Scrivere dati/primo_turno_2027.csv (candidat_id,score) e rilanciare il flusso.')] if oggi<=S.BALL27 else [dict(livello='bene',titolo='Le elezioni sono finite',perche='Il modello non fa più previsioni. Qui resta l\'ultima, con tutto l\'archivio.',proposta='')]);scrivi(RIS,cifra(j,parola))
+        return
+    F1,F2,IS=S.previsione(oggi,t,prova=True,insieme=True);F1=[list(map(str,r)) for r in F1];F2=[list(map(str,r)) for r in F2];scrivi(PUB,pubblico(oggi,fase,F1,F2,IS,probabilita(oggi,F1,leggi(PUB,{}),t) if fase['fase']<3 else {}));print(f"pagina pubblica: fase {fase['fase']}, {len(F1)} righe")
     if not parola:print('MODELLO_CHIAVE non impostata: pannello riservato non aggiornato');return
-    for k,r,tieni in(('evoluzione',F1,lambda x:float(x[11])>=1),('coppie',F2,lambda x:float(x[5])>=1)):arch[k]=sorted([x for x in arch[k] if x[2]!=str(oggi) and tieni(x)]+[x for x in r if tieni(x)],key=lambda x:x[2])
-    arch['verifica']=V.aggiorna(arch['verifica'],oggi);test=leggi(D/'test.json',None);cons=consiglia(oggi,arch['verifica'],F1,F2,arch['evoluzione'],test,fase,t)
-    rif=fase.get('riferimento','ampia');bl=ballottaggi(oggi);av=[] if fase['fase']==3 else svolta.svolte(oggi,F1,arch['evoluzione'],bl,rif,nome,it,giorno)
-    pr=None if fase['fase']==3 or not test else svolta.prompt(oggi,(S.VOTO27-oggi).days,F1,F2,arch['evoluzione'],arch['verifica'],bl,av,cons,t,test,rif,SCENARI[rif],nome,it,giorno,ultimi(oggi))
+    for k,r,tieni in(('evoluzione',F1,lambda x:float(x[11])>=1 or float(x[5])>=3),('coppie',F2,lambda x:float(x[5])>=1)):arch[k]=sorted([x for x in arch[k] if x[2]!=str(oggi) and tieni(x)]+[x for x in r if tieni(x)],key=lambda x:x[2])
+    # segnali e confronti valgono solo tra previsioni fatte con la stessa offerta: se cambia la lista dei candidati, i numeri si muovono senza che sia successo niente
+    rif=fase['riferimento'];off={k:sorted(v) for k,v in M.SCENARI.items()};O=arch.setdefault('offerte',{});prima=min(O.items())[1] if O else off
+    for d in {r[2] for r in arch['evoluzione']}:O.setdefault(d,prima)
+    O[str(oggi)]=off;peso=C.defaultdict(float)
+    for r in arch['evoluzione']:peso[r[2],r[0],r[4]]=max(peso[r[2],r[0],r[4]],float(r[5]))
+    stessa=lambda d,s:not any(max(peso[d,s,c],peso[str(oggi),s,c])>=3 for c in set(O[d].get(s,[]))^set(off.get(s,[])));evo=[r for r in arch['evoluzione'] if stessa(r[2],r[0])]
+    arch['verifica']=V.aggiorna(arch['verifica'],oggi);test=leggi(D/'test.json',None);cons=consiglia(oggi,arch['verifica'],F1,F2,evo,test,fase,t)
+    bl=ballottaggi(oggi);av=[] if fase['fase']==3 else svolta.svolte(oggi,F1,evo,bl,rif,nome,it,giorno)
+    pr=None if fase['fase']==3 or not test else svolta.prompt(oggi,(S.VOTO27-oggi).days,F1,F2,arch['evoluzione'],arch['verifica'],bl,av,cons,t,test,rif,nomi_scenari()[rif],nome,it,giorno,ultimi(oggi))
     ids={r[4] for r in F1}|{c for r in arch['verifica'] for c in r[4].split('/')}|{c for r in arch['coppie'] for c in r[3:5]}
-    RIS.parent.mkdir(exist_ok=True);scrivi(RIS,cifra(dict(data=str(oggi),ora=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),giorni=(S.VOTO27-oggi).days,fase=fase,azione=dict(repo=os.environ.get('GITHUB_REPOSITORY','angrisanidj/modello-francia'),token=os.environ.get('MODELLO_TOKEN','').strip()),nomi={c:nome(c) for c in ids},scenari=SCENARI,candidati=F1,coppie=F2,istogrammi={k:IS[k] for k in('margine','quota')},prova=comandi(oggi,IS,fase['fase'],True),svolte=av,prompt=pr,consigli=cons,condizioni=pronti(arch['verifica'],cons,test,fase),
-        sintesi=[V.sintesi(arch['verifica'],1),V.sintesi(arch['verifica'],2)],test=test,risultato={r['candidat_id']:float(r['score']) for r in csv.DictReader(S.PRIMO.open(encoding='utf-8'))} if S.PRIMO.exists() else None,archivio=arch),parola));print(f"pannello riservato: {len(av)} avvisi, {len(cons)} consigli, {len(arch['verifica'])} valori verificati, {RIS.stat().st_size//1024} KB")
+    RIS.parent.mkdir(exist_ok=True);scrivi(RIS,cifra(dict(data=str(oggi),ora=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),giorni=(S.VOTO27-oggi).days,fase=fase,azione=dict(repo=os.environ.get('GITHUB_REPOSITORY','angrisanidj/modello-francia'),token=os.environ.get('MODELLO_TOKEN','').strip()),nomi={c:nome(c) for c in ids},scenari=nomi_scenari(),senza=IS['senza'],candidati=F1,coppie=F2,istogrammi={k:IS[k] for k in('margine','quota')},prova=comandi(oggi,IS,fase['fase'],True),svolte=av,prompt=pr,consigli=cons,condizioni=pronti(arch['verifica'],cons,test,fase),
+        sintesi=[V.sintesi(arch['verifica'],1),V.sintesi(arch['verifica'],2)],test=test,risultato=S.risultato() if S.PRIMO.exists() else None,archivio=arch),parola));print(f"pannello riservato: {len(av)} avvisi, {len(cons)} consigli, {len(arch['verifica'])} valori verificati, {RIS.stat().st_size//1024} KB")
 def imposta(f):
     """cambia la fase pubblica: la usa il flusso quando si preme il pulsante del pannello"""
     if f not in('1','2'):raise SystemExit('La fase si sceglie tra 1 e 2; la 3 scatta con il risultato del primo turno.')
@@ -97,5 +133,5 @@ def cambia():
     """nuova chiave: vecchia in MODELLO_CHIAVE, nuova in MODELLO_CHIAVE_NUOVA"""
     v,n=(os.environ.get(k,'').strip() for k in('MODELLO_CHIAVE','MODELLO_CHIAVE_NUOVA'))
     if len(n)<MINIMA:raise SystemExit(f'La nuova chiave deve avere almeno {MINIMA} caratteri.')
-    scrivi(RIS,cifra(decifra(leggi(RIS,None),v),n));print('chiave cambiata')
+    scrivi(RIS,cifra(decifra(leggi(RIS,None),v),n));print('chiave cambiata. Le versioni vecchie del file restano nella storia di git e si aprono ancora con la chiave vecchia: se era conosciuta da altri, revocare su GitHub anche il permesso MODELLO_TOKEN e crearne uno nuovo.')
 if __name__=='__main__':imposta(sys.argv[-1]) if '--fase' in sys.argv else cambia() if '--cambia' in sys.argv else main()

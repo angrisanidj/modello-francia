@@ -181,8 +181,12 @@ def main():
     a=argparse.ArgumentParser();a.add_argument('--oggi');a=a.parse_args();oggi=dt.date.fromisoformat(a.oggi) if a.oggi else dt.date.today()
     P=[p for p in carica(D/'sondaggi.csv') if p['al']<=oggi];tr=Trasferimenti(P);ef=effetto_bardella(P);M=[];E=[]
     print(f"sondaggi {len(P)} | coppie per i trasferimenti {tr.n}, errore per punto spostato {tr.sig:.3f} | Bardella {ef[0]:+.1f} (scarto {ef[1]:.1f}) da {ef[3]} coppie in {ef[4]} sondaggi")
+    da=comparsa(P)
     for nome,scen in SCENARI.items():
-        O,cur=modello(P,scen,tr);print(f"{nome}: {len(O)} sondaggi dal {O[0]['al']} al {O[-1]['al']}, punti spostati in media {np.mean([o['spostati'] for o in O[-8:]]):.1f} (ultimi 8)")
+        scen=[c for c in scen if c in da]                                       # un candidato appena aggiunto e non ancora sondato non deve bloccare il calcolo
+        try:O,cur=modello(P,scen,tr)
+        except SystemExit as e:print(f'{nome}: saltato. {e}');continue
+        print(f"{nome}: {len(O)} sondaggi dal {O[0]['al']} al {O[-1]['al']}, punti spostati in media {np.mean([o['spostati'] for o in O[-8:]]):.1f} (ultimi 8)")
         inizio=max(k.t0 for k in cur.values() if k.media(k.t.max())[0][0]>=PICCOLO)   # da quando tutti i candidati di peso sono sondati
         giorni=list(range(int(inizio),oggi.toordinal()+1))
         val={c:k.media(giorni) for c,k in cur.items()}

@@ -38,7 +38,7 @@ PRUDENZA=3                                                                      
 def carica(anno,fine,giorni=200):
     """(sondaggi noti a quella data, nella forma di media.py; risultato)"""
     P=C.OrderedDict();R={}
-    for r in csv.DictReader((D/'storico.csv').open(encoding='utf-8')):
+    for r in csv.DictReader((D/('storico.csv' if anno>=2002 else 'storico_vecchie.csv')).open(encoding='utf-8')):
         if int(r['anno'])!=anno or r['tour']!='1':continue
         if r['institut']=='Risultato':R[r['candidat_id']]=float(r['score']);continue
         a,b=map(dt.date.fromisoformat,(r['terrain_debut'],r['terrain_fin']))
@@ -127,21 +127,23 @@ def prova(casi,ball):
         U[a,h]=dict(coppia=tv.mean(),vince=(w==v).mean(),semplice=vera==oggi,fav=fav==v,ncop=len(nomi)*(len(nomi)-1)//2,nomi=len(nomi),q=q[tv],r2=R2[nomi[vera[0]]],sondata=tuple(sorted(R2)) in P)
         for i in range(len(nomi)):pas.append(((T==i).any(1).mean(),i in vera))
         for l in(50,80,90):
-            lo,hi=np.percentile(X[:,:-1],[50-l/2,50+l/2],axis=0);cop[1,h,l]+=list((c['r'][:-1]>=lo)&(c['r'][:-1]<=hi))
+            lo,hi=np.percentile(X[:,:-1],[50-l/2,50+l/2],axis=0);den=list((c['r'][:-1]>=lo)&(c['r'][:-1]<=hi));cop[1,h,l]+=den;cop[a,l]+=den
             if U[a,h]['sondata'] and tv.sum()>500:lo,hi=np.percentile(U[a,h]['q'],[50-l/2,50+l/2]);cop[2,h,l].append(lo<=U[a,h]['r2']<=hi)
-    som=C.Counter()
+    som=C.Counter();per={a:C.Counter() for a in VOTO}
     print("giorni | coppia vera (* = primi due della media) | vincitore vero | punteggio coppia e vincitore: modello contro semplice (piu' alto e' meglio)")
     for h in GIORNI:
         s=C.Counter()
         for a in VOTO:
             u=U[a,h];al=[U[b,h] for b in VOTO if b!=a];f=(sum(x['semplice'] for x in al)+.5)/5;g=(sum(x['fav'] for x in al)+.5)/5
-            s['cm']+=logp(u['coppia'])/5;s['cs']+=logp(f if u['semplice'] else (1-f)/(u['ncop']-1))/5;s['vm']+=logp(u['vince'])/5;s['vs']+=logp(g if u['fav'] else (1-g)/(u['nomi']-1))/5
+            x=dict(cm=logp(u['coppia']),cs=logp(f if u['semplice'] else (1-f)/(u['ncop']-1)),vm=logp(u['vince']),vs=logp(g if u['fav'] else (1-g)/(u['nomi']-1)));per[a].update(x)
+            for k in x:s[k]+=x[k]/5
         som.update(s);print(f"{h:>6} | {'  '.join(str(a)+' '+format(100*U[a,h]['coppia'],'.0f')+'%'+('*' if U[a,h]['semplice'] else '') for a in VOTO)} | {'  '.join(str(a)+' '+format(100*U[a,h]['vince'],'.0f')+'%'+('*' if U[a,h]['fav'] else '') for a in VOTO)} | {s['cm']:.2f}/{s['cs']:.2f}  {s['vm']:.2f}/{s['vs']:.2f}")
     print('punteggio medio: coppia %.2f contro %.2f, vincitore %.2f contro %.2f'%tuple(som[k]/len(GIORNI) for k in('cm','cs','vm','vs')))
     print('errore tipico al primo turno: %.2f punti, media dei sondaggi senza correzione %.2f'%(np.mean(err[1])**.5,np.mean(err[0])**.5))
     for k in(1,2):print(f'turno {k}, quante volte la forchetta contiene il risultato:',' '.join(f"{l}% -> {100*np.mean([x for h in GIORNI for x in cop[k,h,l]]):.0f}%" for l in(50,80,90)),f"({len([x for h in GIORNI for x in cop[k,h,90]])} casi)")
     righe=[dict(giorni=h,**{str(a):dict(coppia=round(100*float(U[a,h]['coppia'])),vince=round(100*float(U[a,h]['vince'])),semplice=bool(U[a,h]['semplice'])) for a in VOTO}) for h in GIORNI]
-    (D/'test.json').write_text(json.dumps(dict(punteggi={k:round(som[k]/len(GIORNI),2) for k in('cm','cs','vm','vs')},copertura={str(k):{str(l):round(100*float(np.mean([x for h in GIORNI for x in cop[k,h,l]]))) for l in(50,80,90)} for k in(1,2)},errore=[round(float(np.mean(x))**.5,2) for x in err],righe=righe),ensure_ascii=False,indent=1)+'\n',encoding='utf-8',newline='\n')
+    (D/'test.json').write_text(json.dumps(dict(punteggi={k:round(som[k]/len(GIORNI),2) for k in('cm','cs','vm','vs')},copertura={str(k):{str(l):round(100*float(np.mean([x for h in GIORNI for x in cop[k,h,l]]))) for l in(50,80,90)} for k in(1,2)},per_elezione={str(a):dict({k:round(v/len(GIORNI),2) for k,v in per[a].items()},copertura=round(100*float(np.mean(cop[a,90])))) for a in VOTO},errore=[round(float(np.mean(x))**.5,2) for x in err],righe=righe),ensure_ascii=False,indent=1)+'\n',encoding='utf-8',newline='\n')
+    print('per elezione (punteggi e forchette al 90%):',{a:(*(round(per[a][k]/len(GIORNI),2) for k in('cm','cs','vm','vs')),round(100*float(np.mean(cop[a,90])))) for a in VOTO})
     p=np.array([x for x,_ in pas]);v=np.array([x for _,x in pas])
     for lo,hi in((0,.05),(.05,.25),(.25,.5),(.5,.8),(.8,.95),(.95,1.01)):
         k=(p>=lo)&(p<hi)
@@ -189,8 +191,8 @@ def alla_prova(m,giorni,t,extra,nomi,chi,base,R,E,g2,n):
     return dict(chi=chi,passa=P,vince=V)
 def uno_scenario(a):
     """primo turno, coppie e istogrammi di un solo scenario; None se non contiene i due candidati passati davvero"""
-    sc,rn,m_,e_,oggi,t,n,prova,PB,piu,sb,fatto=a;F1=[];F2=[];H=dict(margine={},quota={},prova={})
-    giorni=(VOTO27-oggi).days;g2=(BALL27-oggi).days;par2=(t['legame'],t['c'],t['d']);rn_=t['rn']
+    sc,rn,m_,e_,oggi,t,n,prova,PB,piu,sb,fatto=a;F1=[];F2=[];H=dict(margine={},quota={},prova={},senza={})
+    giorni=max(0,(VOTO27-oggi).days);g2=max(0,(BALL27-oggi).days);par2=(t['legame'],t['c'],t['d']);rn_=t['rn']
     nomi=sorted(m_,key=lambda c:-m_[c]);m=np.array([m_[c] for c in nomi]);come=['le-pen' if c=='bardella' else c for c in nomi];R,E=Z.medie(PB,come,oggi.toordinal(),rn_)
     if rn=='bardella':
         i=nomi.index(rn);j=[k for k in range(len(nomi)) if k!=i];R[i,j]+=piu;R[j,i]-=piu;E[i,j]=E[j,i]=np.hypot(E[i,j],sb)
@@ -210,6 +212,7 @@ def uno_scenario(a):
         if k>=.01*n:H['quota'].setdefault(f'{sc}/{rn}',{})[f'{nomi[i]}/{nomi[j]}']=istogramma(q[s],*QUOTA)
         z=np.percentile(q[s],[5,50,95]);F2.append([sc,rn,oggi,nomi[i],nomi[j],f'{100*k/n:.1f}',f'{R[i,j]:.1f}',*[f'{x:.1f}' for x in z],f'{100*(q[s]>50).mean():.0f}'])
     if prova and not fatto:
+        T0=primi_due(con_piccoli(m,giorni,(t['a'],t['b']),max(1,n//QUOTA_PROVA),extra));H['senza'][f'{sc}/{rn}']={c:round(100*float((T0==i).any(1).mean())) for i,c in enumerate(nomi)}   # chi passerebbe senza la correzione sulla sinistra
         chi=[r[4] for r in F1 if (r[0],r[1])==(sc,rn) and float(r[11])>=1]
         g=H['prova'][f'{sc}/{rn}']=alla_prova(correggi(m,nomi,giorni,t['sinistra']),giorni,t,extra,nomi,chi,base,R,E,g2,max(1,n//QUOTA_PROVA))
         uf={r[4]:r for r in F1 if (r[0],r[1])==(sc,rn)}                      # a comandi fermi, gli stessi numeri della previsione (che usa piu' simulazioni)
@@ -219,17 +222,31 @@ def uno_scenario(a):
         i,j=T[0];z=np.median(q);H['prova'][f'{sc}/{rn}']=dict(a=nomi[i],b=nomi[j],vince=[[round(100*float((z+(q-z)*l/100+d>50).mean())) for d in PASSI3] for l in LARGHEZZE])
         H['prova'][f'{sc}/{rn}']['vince'][LARGHEZZE.index(100)][PASSI3.index(0)]=round(100*float((q>50).mean()),1)
     return F1,F2,H
+def risultato():
+    """{candidato: percentuale} scritto a mano la sera del voto: un errore di battitura deve fermare tutto, con un messaggio chiaro"""
+    R=list(csv.reader(PRIMO.open(encoding='utf-8-sig')));noti={r['candidat_id'] for r in csv.DictReader((D/'sondaggi.csv').open(encoding='utf-8'))};male=lambda x:SystemExit(f'{PRIMO.name}: {x}')
+    if not R or [x.strip() for x in R[0]]!=['candidat_id','score']:raise male('la prima riga deve essere candidat_id,score')
+    out={}
+    for r in R[1:]:
+        if not ''.join(r).strip():continue
+        if len(r)!=2:raise male(f'riga «{",".join(r)}»: servono nome e percentuale, con il punto decimale (30.5)')
+        if r[0].strip() not in noti:raise male(f'candidato «{r[0]}» sconosciuto: usare i nomi della colonna candidat_id di sondaggi.csv')
+        out[r[0].strip()]=float(r[1].replace(',','.'))
+    if not 97<=sum(out.values())<=103:raise male(f'le percentuali sommano {sum(out.values()):.1f}, non 100')
+    return out
 def previsione(oggi,t,n=N,prova=False,insieme=False):
     """[righe candidati], [righe coppie], istogrammi. margine: punti sopra o sotto la soglia per passare (il secondo tra gli altri candidati);
     quota: voti al ballottaggio del primo nome della coppia; prova=True aggiunge gli scenari per i comandi della pagina"""
-    PB,(piu,sb)=Z.attuali(oggi);fatto={r['candidat_id']:float(r['score']) for r in csv.DictReader(PRIMO.open(encoding='utf-8'))} if PRIMO.exists() and oggi>=VOTO27 else None
+    PB,(piu,sb)=Z.attuali(oggi);fatto=risultato() if PRIMO.exists() and oggi>=VOTO27 else None
     if fatto:PB={k:[h for h in v if h['al']>=VOTO27] or v for k,v in PB.items()}   # dopo il primo turno contano i sondaggi nuovi, se ci sono
     L=[(sc,rn,m,e,oggi,t,n,prova,PB,piu,sb,fatto) for (sc,rn),(m,e) in scenari(min(oggi,VOTO27-dt.timedelta(1))).items()]
-    if fatto:R=[next(x for x in map(uno_scenario,L) if x)]                      # l'offerta e' ormai quella vera: basta il primo scenario che la contiene
+    if fatto:
+        R=[next((x for x in map(uno_scenario,L) if x),None)]                      # l'offerta e' ormai quella vera: basta il primo scenario che la contiene
+        if not R[0]:raise SystemExit('I due qualificati non stanno insieme in nessuno scenario di media.py: aggiungerli in testa al file.')
     elif insieme:
         with processi() as ex:R=list(ex.map(uno_scenario,L))   # uno scenario per processo: il risultato non dipende dall'ordine
     else:R=list(map(uno_scenario,L))
-    return [r for x in R for r in x[0]],[r for x in R for r in x[1]],{k:{s:v for x in R for s,v in x[2][k].items()} for k in('margine','quota','prova')}
+    return [r for x in R for r in x[0]],[r for x in R for r in x[1]],{k:{s:v for x in R for s,v in x[2][k].items()} for k in('margine','quota','prova','senza')}
 def ricostruisci(oggi,t):
     """previsioni del primo turno che il modello avrebbe fatto, una a settimana da meta' ottobre, con i soli sondaggi noti a ogni data"""
     date=[oggi-dt.timedelta(7*i) for i in range(40) if dt.date(2026,10,18)<=oggi-dt.timedelta(7*i)<VOTO27][::-1]

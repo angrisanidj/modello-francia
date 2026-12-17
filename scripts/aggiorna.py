@@ -22,8 +22,9 @@ nums=lambda s:[float(x.replace(',','.')) for x in re.findall(r'(?<![\d,.])\d{1,2
 
 # ---------- rete ----------
 def curl(url,dest):
+    if not url.startswith('https://'):return False                             # gli indirizzi arrivano da dati esterni: solo https, mai letti come opzioni o file locali
     dest.parent.mkdir(exist_ok=True,parents=True)
-    r=subprocess.run(['curl','-sSL','-m','60','-o',str(dest),'-w','%{http_code}',url],capture_output=True,text=True,encoding='utf-8',errors='replace')
+    r=subprocess.run(['curl','-sSL','-m','60','--proto','=https','--proto-redir','=https','-o',str(dest),'-w','%{http_code}','--url',url],capture_output=True,text=True,encoding='utf-8',errors='replace')
     time.sleep(.3);return r.stdout.strip()=='200'
 def poppler():
     """pdftotext di Poppler: Git per Windows ne contiene un altro (Xpdf), che dispone il testo in modo diverso"""
