@@ -90,8 +90,6 @@ jobs:
           gh issue view "$N" --json author,body,comments -q 'def bot: .author.login=="github-actions" or .author.login=="app/github-actions"; [select(bot)|.body] + [.comments[]|select(bot)|.body]' > /tmp/proposte.json
           PROPOSTE=/tmp/proposte.json python3 scripts/posizioni.py risposta | tee /tmp/esito.md
           bash scripts/salva.sh "Posizioni dei candidati: risposta di Daniele $(date +%F)" dati/posizioni.json dati/posizioni_scartate.json
-          if grep -q '^Registrate:' /tmp/esito.md; then
-            gh issue close "$N" --comment "$(cat /tmp/esito.md)"
-          else
-            gh issue comment "$N" --body-file /tmp/esito.md
-          fi
+          # l'esito si scrive sempre, anche se Daniele ha chiuso l'avviso insieme al commento
+          gh issue comment "$N" --body-file /tmp/esito.md
+          if grep -q '^Registrate:' /tmp/esito.md; then gh issue close "$N" 2>/dev/null || true; fi
