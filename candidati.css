@@ -78,3 +78,14 @@ html{scroll-padding-top:0}
   .qdet{padding:4px 0 16px}.qr li{grid-template-columns:16px minmax(0,1fr)}.qr li .qtu{grid-column:2;white-space:normal}}
 /* logo del partito nel risultato del test: piccolo, accanto al nome del partito solo nel riquadro principale */
 .qtop>div .logo{align-self:flex-start;width:auto;height:28px;max-width:96px;margin:4px 0 2px}
+/* risultato del test sulle risposte date: d'accordo a colore pieno, in disaccordo a righe, vuoto dove il candidato non ha preso posizione */
+.qbar{display:flex;gap:2px}.qbar i{flex:none;min-width:0;border-radius:0}.qbar i.no{background:repeating-linear-gradient(135deg,var(--mut) 0 2px,transparent 2px 5px)}
+.qanello .no{fill:none;stroke:url(#qrig);stroke-width:7;transition:opacity .5s 1.2s}.qanello.attesa .no{opacity:0}.qanello .rg{fill:var(--mut)}
+.qtop>.qtre{grid-column:2/4;display:flex;flex-direction:column;gap:6px;margin-top:12px}.qtre .qbar{height:10px}.qtre .m{font-size:14.5px}
+@media(max-width:560px){.qtop>.qtre{grid-column:1/-1;margin-top:4px}}
+/* legenda delle barre e conti brevi nelle righe: stesso simbolo, d'accordo pieno, disaccordo a righe, vuoto */
+.qsw{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:5px;vertical-align:baseline;background:var(--c,var(--acc))}
+.qsw.no{background:repeating-linear-gradient(135deg,var(--mut) 0 2px,transparent 2px 4px)}.qsw.vu{background:var(--trk);box-shadow:inset 0 0 0 1px var(--line2)}
+.qleg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;margin:-6px 0 10px}.qleg>span:first-child{width:100%}
+.qsu{display:inline-flex;gap:12px;font-variant-numeric:tabular-nums}.qn3{white-space:nowrap}
+.qvh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
