@@ -16,3 +16,5 @@ html{scroll-padding-top:0}
 @media(hover:hover){#volti a:hover{background:var(--su)}}
 @media(max-width:820px){.scheda{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){#corsa .su{width:44px;height:44px;padding:0;justify-content:center;margin-right:-8px;border-radius:50%}#corsa .su span{display:none}.scheda{padding:16px 14px}#volti{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 4px}#volti a{font-size:13px}.capo h3{font-size:21px}.f{display:grid;gap:14px}}
+/* «Come è realizzata questa pagina»: chiusa, si apre con il + */
+.come>summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;list-style:none;color:var(--fg);min-height:44px}.come>summary::-webkit-details-marker{display:none}.come>summary::after{content:"+";font:400 26px/1 var(--sans)}.come[open]>summary::after{content:"−"}.come>summary,.come>summary:hover{text-decoration:none}.come[open]>summary{margin-bottom:8px}@media(hover:hover){.come>summary:hover::after,.come>summary:hover h2{color:var(--acc)}}
