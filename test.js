@@ -11,7 +11,11 @@ Promise.all([prendi('dati/candidati.json'),prendi('dati/posizioni.json'),prendi(
     vai.textContent=pronto?'Vedi il risultato ↓':n?`Ancora ${MINIMO-n} per il risultato`:`Risultato dopo ${MINIMO} risposte`;
     vai.title=pronto?'':'Il risultato compare dopo almeno cinque risposte (sì o no)'};
   vai.onclick=()=>{const r=$('qris');r.scrollIntoView({block:'start'});r.focus({preventScroll:true})};
-  griglie(P,[...C].sort((a,b)=>(A[b.id]??-1)-(A[a.id]??-1)||cognome(a).localeCompare(cognome(b),'it')));questionario(P,C);
+  // chi puo' arrivare al ballottaggio secondo la previsione ufficiale (scenario di riferimento, con la correzione): almeno una simulazione su 100, come nella home;
+  // in fase 3 i due qualificati; senza previsioni (fase 0 o file non letto) nessuna scelta e tutti i candidati
+  const B=(()=>{if(!J?.fase)return null;if(J.fase==3){const b=Object.values(J.ballottaggio||{})[0]?.[0];return b?{ids:new Set([b.a,b.b]),fase:3,data:J.data}:null}
+    const p=J.previsioni?.[J.riferimento+'/'+J.rn];return p?.length?{ids:new Set(p.filter(x=>x.passa>=1).map(x=>x.id)),fase:J.fase,data:J.data}:null})();
+  griglie(P,[...C].sort((a,b)=>(A[b.id]??-1)-(A[a.id]??-1)||cognome(a).localeCompare(cognome(b),'it')));questionario(P,C,B);
   if('IntersectionObserver' in window){let dentro=false,fine=false;const mostra=()=>{const v=dentro&&!fine;barra.classList.toggle('vis',v);document.body.classList.toggle('qconbarra',v)};
     new IntersectionObserver(([e])=>{dentro=e.isIntersecting;mostra()},{rootMargin:'0px 0px -35% 0px'}).observe($('qdom'));
     new IntersectionObserver(([e])=>{fine=e.isIntersecting;mostra()},{rootMargin:'0px 0px -25% 0px'}).observe($('qris'))}
