@@ -82,7 +82,8 @@ function griglie(P,C){
     const a=el('thead');a.append(h);t.append(a,b);const w=el('div',null,'w');w.append(t);box.replaceChildren(w,tip);
     [...$('gtemi').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==tema))}
   $('gtemi').replaceChildren(...P.temi.map(t=>{const x=el('button',t.t);x.type='button';x.dataset.t=t.id;x.onclick=()=>{tema=t.id;disegna()};return x}));
-  $('gsalva').onclick=()=>immagineGriglia(P,C,P.temi.find(t=>t.id==tema)).catch(e=>console.error(e));
+  const T=()=>P.temi.find(t=>t.id==tema);conIcona($('gsalva'),'salva');$('gsalva').onclick=async()=>{try{await consegna(await immagineGriglia(P,C,T()),'chi-propone-cosa-'+tema,'Chi propone cosa: '+T().t)}catch(e){console.error(e)}};
+  pulsanteCopia($('gsalva'),'Copia l’immagine',()=>immagineGriglia(P,C,T()));
   $('gpiede').textContent=`Posizioni verificate ${pre('al',lungo(P.aggiornato))}. Ogni pallino ha la sua fonte; il trattino non significa che il candidato sia indifferente, ma che non ne ha parlato in modo esplicito.`;
   disegna();$('posizioni').hidden=false}
 // la stessa griglia in un'immagine 1080x1350 per i social, disegnata nel browser con le foto della pagina
@@ -108,9 +109,7 @@ async function immagineGriglia(P,C,T){
   const p=Q.findIndex((d,i)=>i&&d.q[0]!=Q[i-1].q[0]);if(p>0){x.fillStyle=V.line2;x.fillRect(X0+w*p,y0+20,1,hT-20+h*C.length)}
   const f=`400 21px ${SANS}`;let yy=H-140;righe(`Proposte dichiarate dal ${lungo(P.dal)} in programmi, siti della campagna e interviste. Ogni risposta ha la sua fonte, nella pagina dei candidati. Aggiornato ${pre('al',lungo(P.aggiornato))}.`,f,W-2*M).forEach(l=>{scrivi(l,M,yy,f,V.mut);yy+=28});
   x.fillStyle=V.line;x.fillRect(M,H-78,W-2*M,1);scrivi('Il modello sulle presidenziali francesi',M,H-40,`600 23px ${SANS}`,V.fg);scrivi('angrisanidj.github.io/modello-francia',W-M,H-40,`400 23px ${SANS}`,V.mut,'right');
-  const blob=await new Promise(ok=>cv.toBlob(ok,'image/png')),file=new File([blob],'chi-propone-cosa-'+T.id+'.png',{type:'image/png'});
-  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Chi propone cosa: '+T.t});return}catch(e){if(e.name=='AbortError')return}}
-  const a=el('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+  return new Promise(ok=>cv.toBlob(ok,'image/png'))}
 // Ritorno alla pagina principale: un pulsante fisso compare quando il link in alto esce dallo schermo. Se si arriva
 // dalla pagina principale si torna indietro nella cronologia, cosi' si ritrova il punto da cui si era partiti.
 (()=>{const b=$('indietro'),h=$('testa');if(!b||!h)return;b.hidden=false;

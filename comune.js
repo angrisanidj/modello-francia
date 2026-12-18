@@ -133,7 +133,7 @@ function allaProva(box,P,k,n,misure,senza=false){
 
 // ---------- immagini da salvare ----------
 // blocchi: [[titolo o '', svg]]; il colore e i caratteri si copiano dentro l'immagine, che fuori dalla pagina non li troverebbe
-async function salvaImmagine(nome,titolo,sotto,blocchi,fonte){
+async function immagine(titolo,sotto,blocchi,fonte){
   await document.fonts?.ready;const W=1600,M=70,C=getComputedStyle(document.documentElement),v=k=>C.getPropertyValue(k).trim(),cv=el('canvas'),x=cv.getContext('2d'),n=blocchi.length,col=n>4?3:n>1?2:1,w=(W-2*M-(col-1)*50)/col;
   const im=await Promise.all(blocchi.map(([,s])=>new Promise((ok,no)=>{const k=s.cloneNode(true),a=[s,...s.querySelectorAll('*')],b=[k,...k.querySelectorAll('*')];a.forEach((e,i)=>{const c=getComputedStyle(e);['fill','stroke','stroke-width','stroke-dasharray','opacity','font','text-anchor','visibility'].forEach(p=>b[i].style.setProperty(p,c.getPropertyValue(p)))});
     const te=a.flatMap((e,i)=>{if(e.tagName!='text')return[];b[i].remove();const c=getComputedStyle(e);return[{t:e.textContent,x:+e.getAttribute('x'),y:+e.getAttribute('y'),al:c.textAnchor,f:c.fill,p:c.fontWeight,g:parseFloat(c.fontSize)}]});   // le scritte si disegnano sul canvas: dentro l'SVG il carattere della pagina non c'e'
@@ -144,6 +144,22 @@ async function salvaImmagine(nome,titolo,sotto,blocchi,fonte){
   x.fillStyle=v('--fg');x.font=`600 50px ${v('--serif')}`;x.fillText(titolo,M,96);x.fillStyle=v('--mut');x.font=`400 27px ${v('--sans')}`;righe.forEach((r,i)=>x.fillText(r,M,142+i*36));
   let y=su;alt.forEach((h,r)=>{for(let k=0;k<col;k++){const j=r*col+k;if(!im[j])break;const X=M+k*(w+50),d=blocchi[j][0]?44:0;if(d){x.fillStyle=v('--fg');x.font=`600 28px ${v('--sans')}`;x.fillText(blocchi[j][0],X,y+26)}x.drawImage(im[j].i,X,y+d,w,im[j].h);im[j].te.forEach(q=>{x.font=`${q.p} ${q.g*im[j].z}px ${v('--sans')}`;x.fillStyle=q.f;x.textAlign={middle:'center',end:'right'}[q.al]||'left';x.fillText(q.t,X+q.x*im[j].z,y+d+q.y*im[j].z)});x.textAlign='left'}y+=h});
   x.fillStyle=v('--mut');x.font=`400 23px ${v('--sans')}`;x.fillText(fonte,M,cv.height-32);
-  const blob=await new Promise(ok=>cv.toBlob(ok,'image/png')),f=new File([blob],nome+'.png',{type:'image/png'});
+  return new Promise(ok=>cv.toBlob(ok,'image/png'))}
+const salvaImmagine=async(nome,titolo,sotto,blocchi,fonte)=>consegna(await immagine(titolo,sotto,blocchi,fonte),nome,titolo);
+// sul telefono il menu di condivisione, altrimenti lo scaricamento del file
+async function consegna(blob,nome,titolo){
+  const f=new File([blob],nome+'.png',{type:'image/png'});
   if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[f]})){try{await navigator.share({files:[f],title:titolo});return}catch(e){if(e.name=='AbortError')return}}
   const a=el('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
+// «Copia immagine» accanto al pulsante che la salva: la stessa immagine va negli appunti. L'oggetto per gli appunti nasce subito,
+// dentro il clic, con l'immagine ancora da disegnare: Safari rifiuta la copia se arriva dopo un'attesa. Senza appunti per immagini il pulsante non c'e'.
+// sul telefono i due pulsanti diventano icone (condividi e copia); il testo resta per i lettori di schermo e torna visibile per dire l'esito
+const SIMBOLI={salva:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',copia:'<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>'};
+function conIcona(b,tipo){if(b._testo)return;b._testo=b.textContent;b.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${SIMBOLI[tipo]}</svg>`;b.append(el('span',b._testo,'tx'));b.classList.add('icb')}
+function mostraEsito(b,m){const t=b.querySelector('.tx')||b;clearTimeout(b._fine);t.textContent=m;b.classList.add('esito');b._fine=setTimeout(()=>{t.textContent=b._testo||m;b.classList.remove('esito')},2000)}
+const puoCopiare=!!(window.ClipboardItem&&navigator.clipboard?.write&&isSecureContext);
+function pulsanteCopia(b,testo,fare){
+  if(!puoCopiare)return;let c=b._copia;
+  if(!c){c=el('button',testo);c.type='button';c.className=b.className;conIcona(c,'copia');const w=el('span',null,'azioni');b.before(w);w.append(b,c);b._copia=c}
+  c.onclick=async()=>{c.disabled=true;let m='Copiata';try{await navigator.clipboard.write([new ClipboardItem({'image/png':fare()})])}catch(e){console.error(e);m='Non riuscito'}
+    mostraEsito(c,m);c.disabled=false}}
