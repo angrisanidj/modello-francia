@@ -1,4 +1,9 @@
 // funzioni comuni alla pagina pubblica e al pannello
+// sempre l'ultima versione: GitHub Pages lascia l'HTML dieci minuti nella memoria del browser. Si chiede la pagina al server
+// (convalidando la copia in memoria) e, se il suo numero di versione (scripts/versioni.py) e' diverso, si ricarica una volta sola
+(()=>{const m=document.querySelector('meta[name=versione]'),u=location.href.split('#')[0];if(!m||!/^https?:$/.test(location.protocol))return;
+  fetch(u,{cache:'no-cache'}).then(r=>r.ok?r.text():'').then(t=>{const v=t.match(/<meta name="versione" content="(\w+)">/)?.[1];if(!v||v==m.content)return;
+    try{const k='versione:'+location.pathname;if(sessionStorage[k]==v)return;sessionStorage[k]=v}catch{return}location.reload()}).catch(()=>{})})();
 const COL={'le-pen':'--s1','bardella':'--s1','melenchon':'--s2','lisnard':'--s3','glucksmann':'--s4','philippe':'--s5'};
 const colore=c=>`var(${COL[c]||'--alt'})`;                                     // chi non ha un colore suo e' grigio, sempre con il nome accanto
 const TRATTO={philippe:'8 4',attal:'3 4'};                                       // linee tratteggiate: verde e rosa sono uguali per chi non distingue il rosso dal verde, e i grigi tra loro

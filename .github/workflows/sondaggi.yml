@@ -120,7 +120,7 @@ jobs:
         run: |
           python3 scripts/anteprime.py
           python3 scripts/versioni.py
-          bash scripts/salva.sh "Immagini per i social: aggiornamento $(date +%F)" immagini index.html candidati.html riservato/index.html
+          bash scripts/salva.sh "Immagini per i social: aggiornamento $(date +%F)" immagini index.html candidati.html test.html riservato/index.html
       - name: Esito della raccolta
         if: steps.raccolta.outcome == 'failure'
         run: |

@@ -1,0 +1,21 @@
+// pagina del test «Con chi sei più d'accordo?»: domande e posizioni da dati/posizioni.json, candidati da dati/candidati.json.
+// Griglia, questionario e immagini stanno in posizioni.js (comune con la pagina dei candidati). Qui la riga «Le tue risposte» e' accesa da subito.
+Promise.all([prendi('dati/candidati.json'),prendi('dati/posizioni.json'),prendi('dati/pubblico.json').catch(()=>null)]).then(([D,P,J])=>{
+  const C=D.candidati,A=J?.medie?.[J.riferimento]||{};
+  TOT=P.temi.reduce((s,t)=>s+t.domande.length,0);document.querySelectorAll('.nq').forEach(e=>e.textContent=TOT);dateVoto(J?.calendario);
+  MIE.vedi=true;$('gmiac').checked=true;
+  // barra fissa in basso: quante domande sono state affrontate e, dalla quinta risposta, il pulsante che porta al risultato.
+  // Compare solo mentre si scorrono le domande e sparisce quando il risultato e' sullo schermo. Nulla viene salvato.
+  const barra=$('qbarra'),vai=$('qvai');
+  MIE.avanza=(n,f)=>{$('qfatte').textContent=f;$('qriemp').style.width=(100*f/TOT)+'%';const pronto=n>=MINIMO;vai.disabled=!pronto;vai.classList.toggle('pieno',pronto);
+    vai.textContent=pronto?'Vedi il risultato ↓':n?`Ancora ${MINIMO-n} per il risultato`:`Risultato dopo ${MINIMO} risposte`;
+    vai.title=pronto?'':'Il risultato compare dopo almeno cinque risposte (sì o no)'};
+  vai.onclick=()=>{const r=$('qris');r.scrollIntoView({block:'start'});r.focus({preventScroll:true})};
+  griglie(P,[...C].sort((a,b)=>(A[b.id]??-1)-(A[a.id]??-1)||cognome(a).localeCompare(cognome(b),'it')));questionario(P,C);
+  if('IntersectionObserver' in window){let dentro=false,fine=false;const mostra=()=>{const v=dentro&&!fine;barra.classList.toggle('vis',v);document.body.classList.toggle('qconbarra',v)};
+    new IntersectionObserver(([e])=>{dentro=e.isIntersecting;mostra()},{rootMargin:'0px 0px -35% 0px'}).observe($('qdom'));
+    new IntersectionObserver(([e])=>{fine=e.isIntersecting;mostra()},{rootMargin:'0px 0px -25% 0px'}).observe($('qris'))}
+  $('stato').textContent=`${quanti(C.length,'candidato','candidati')}, ${quanti(TOT,'domanda','domande')}. Posizioni verificate ${pre('al',lungo(P.aggiornato))}.`;
+  const vaiA=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id)return;if(id=='posizioni'||id=='griglia')$('griglia').open=true;if(id=='regole'||id=='fonti')$(id).open=true;document.getElementById(id)?.scrollIntoView({behavior:'instant'})};
+  addEventListener('hashchange',vaiA);vaiA();document.fonts?.ready.then(vaiA);
+}).catch(async e=>{console.error(e);if(await riparti(e))return;$('stato').textContent='Impossibile caricare il test. Riprova tra poco.'});
