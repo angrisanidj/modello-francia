@@ -1,20 +1,20 @@
 sondage_id,ipotesi,stato,tipo,candidato,nostro,wikipedia,esito,fonte_wikipedia,revisione
-ifop-2026-11-16,1|6,esclusa,punteggio,dupont-aignan,2,3,da controllare,https://www.ifopgroup.com/wp-content/uploads/2026/11/122919-petit-dejeuner-electoral-intentions-de-vote-et-determinants-du-vote.pdf,242391289
-opinionway-2026-09-04,1|1,verificato,candidato,bonnal,assente,0.5,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/septembre/10264-pres-opinionway-facebook-15-septembre.pdf,242391289
-elabe-2026-03-27,1|2,verificato,candidato,hollande,8.5,assente,vale il documento,https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf,242391289
-elabe-2026-03-27,1|2,verificato,candidato,glucksmann,assente,8.5,vale il documento,https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf,242391289
-opinionway-2026-03-26,1|1,verificato,ipotesi assente da Wikipedia,,bardella=37 philippe=18 glucksmann=15 melenchon=13 retailleau=11 knafo=5 arthaud=1,,vale il documento,,242391289
-opinionway-2026-03-26,1|2,verificato,ipotesi assente da Wikipedia,,bardella=38 glucksmann=15 attal=15 melenchon=14 retailleau=12 knafo=5 arthaud=1,,vale il documento,,242391289
-opinionway-2026-03-26,1|3,verificato,ipotesi assente da Wikipedia,,bardella=37 philippe=20 melenchon=14 retailleau=13 hollande=11 knafo=4 arthaud=1,,vale il documento,,242391289
-opinionway-2026-03-26,1|4,verificato,ipotesi assente da Wikipedia,,bardella=38 attal=16 melenchon=14 hollande=13 retailleau=13 knafo=5 arthaud=1,,vale il documento,,242391289
-opinionway-2026-12-15,2|2 2|3 2|4,verificato,campione,,1032,1001,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf,242391289
-elabe-2026-12-11,1|1 1|2 1|3 1|4 1|5 2|6 2|7 2|8 2|9,verificato,campione,,1506,1420,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf,242391289
-odoxa-2026-12-03,1|1 1|2 1|3,verificato,campione,,1302,1032,da controllare,https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/,242391289
-odoxa-2026-12-03,2|7,verificato,campione,,1302,2103,da controllare,https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/,242391289
-harris-2026-11-19,2|4,verificato,campione,,2088,1208,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf,242391289
-ifop-2026-11-04,1|1 1|2 1|3 1|4,verificato,date,,2026-11-02 / 2026-11-04,2026-11-04 / 2026-11-05,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf,242391289
-ifop-2026-10-19,2|9 2|10 2|11 2|12 2|13,verificato,campione,,1928,2081,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf,242391289
-opinionway-2026-10-14,1|1 1|2 1|3,verificato,campione,,1043,1001,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf,242391289
-elabe-2026-08-28,2|7 2|8 2|9 2|10,verificato,campione,,1501,1503,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf,242391289
-odoxa-2026-03-26,2|3,verificato,campione,,1299,812,da controllare,https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/,242391289
-ifop-2026-09-11,1,,ipotesi assente dai nostri dati,,"rilevazione 2026-09-09 / 2026-09-11, campione 1548",arthaud=0.5 melenchon=16 roussel=2 tondelier=2.5 glucksmann=8 attal=6 philippe=13 retailleau=6 dupont-aignan=2 le-pen=34 zemmour=4 vote-blanc=6,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/octobre/10292-pres-vote-blanc-ifop-6-octobre.pdf,242391289
+ifop-2026-11-16,1|6,esclusa,punteggio,dupont-aignan,2,3,da controllare,https://www.ifopgroup.com/wp-content/uploads/2026/11/122919-petit-dejeuner-electoral-intentions-de-vote-et-determinants-du-vote.pdf,242421972
+opinionway-2026-09-04,1|1,verificato,candidato,bonnal,assente,0.5,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/septembre/10264-pres-opinionway-facebook-15-septembre.pdf,242421972
+elabe-2026-03-27,1|2,verificato,candidato,hollande,8.5,assente,vale il documento,https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf,242421972
+elabe-2026-03-27,1|2,verificato,candidato,glucksmann,assente,8.5,vale il documento,https://www.commission-des-sondages.fr/files/notices/2026/mars/10166-pres-elabe-28-mars.pdf,242421972
+opinionway-2026-03-26,1|1,verificato,ipotesi assente da Wikipedia,,bardella=37 philippe=18 glucksmann=15 melenchon=13 retailleau=11 knafo=5 arthaud=1,,vale il documento,,242421972
+opinionway-2026-03-26,1|2,verificato,ipotesi assente da Wikipedia,,bardella=38 glucksmann=15 attal=15 melenchon=14 retailleau=12 knafo=5 arthaud=1,,vale il documento,,242421972
+opinionway-2026-03-26,1|3,verificato,ipotesi assente da Wikipedia,,bardella=37 philippe=20 melenchon=14 retailleau=13 hollande=11 knafo=4 arthaud=1,,vale il documento,,242421972
+opinionway-2026-03-26,1|4,verificato,ipotesi assente da Wikipedia,,bardella=38 attal=16 melenchon=14 hollande=13 retailleau=13 knafo=5 arthaud=1,,vale il documento,,242421972
+opinionway-2026-12-15,2|2 2|3 2|4,verificato,campione,,1032,1001,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/decembre/10433-pres-iv-opinionway-cnews-15-decembre.pdf,242421972
+elabe-2026-12-11,1|1 1|2 1|3 1|4 1|5 2|6 2|7 2|8 2|9,verificato,campione,,1506,1420,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/decembre/10430-pres-les-francais-et-l-election-presidentielle-elabe-12-decembre.pdf,242421972
+odoxa-2026-12-03,1|1 1|2 1|3,verificato,campione,,1302,1032,da controllare,https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/,242421972
+odoxa-2026-12-03,2|7,verificato,campione,,1302,2103,da controllare,https://www.odoxa.fr/sondage/aujourdhui-david-lisnard-battrait-marine-le-pen-au-second-tour/,242421972
+harris-2026-11-19,2|4,verificato,campione,,2088,1208,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/novembre/10393-pres-iv-vague-10-toluna-harris-interactive-23-novembre.pdf,242421972
+ifop-2026-11-04,1|1 1|2 1|3 1|4,verificato,date,,2026-11-02 / 2026-11-04,2026-11-04 / 2026-11-05,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/novembre/10392-pres-iv-ifop-sud-radio-20-novembre.pdf,242421972
+ifop-2026-10-19,2|9 2|10 2|11 2|12 2|13,verificato,campione,,1928,2081,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/octobre/10327-pres-barometre-election-v7-ifop-20-octobre.pdf,242421972
+opinionway-2026-10-14,1|1 1|2 1|3,verificato,campione,,1043,1001,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/octobre/10318-pres-presitrack-v3-opinionway-15-octobre.pdf,242421972
+elabe-2026-08-28,2|7 2|8 2|9 2|10,verificato,campione,,1501,1503,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/aout/10245-pres-iv-elabe-29-aout.pdf,242421972
+odoxa-2026-03-26,2|3,verificato,campione,,1299,812,da controllare,https://www.odoxa.fr/sondage/spectaculaire-come-back-dedouard-philippe-il-remporterait-aujourdhui-la-presidentielle/,242421972
+ifop-2026-09-11,1,,ipotesi assente dai nostri dati,,"rilevazione 2026-09-09 / 2026-09-11, campione 1548",arthaud=0.5 melenchon=16 roussel=2 tondelier=2.5 glucksmann=8 attal=6 philippe=13 retailleau=6 dupont-aignan=2 le-pen=34 zemmour=4 vote-blanc=6,da controllare,https://www.commission-des-sondages.fr/files/notices/2026/octobre/10292-pres-vote-blanc-ifop-6-octobre.pdf,242421972
