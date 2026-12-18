@@ -57,7 +57,7 @@ function griglie(P,C){
   function apri(b){
     clearTimeout(attesa);const c=C.find(x=>x.id==b.dataset.c),d=P.temi.flatMap(t=>t.domande).find(x=>x.q==b.dataset.q),r=P.risposte[c.id]?.[d.q];
     const n=[el('strong',c.nome),el('div',d.testo,'m'),el('div',r?ESITO[r.r]:'Non si esprime','es')];
-    if(r){const q=el('q',r.cit);q.lang='fr';n.push(q);if(r.nota)n.push(el('p',r.nota));const f=el('p','Fonte: ','m');f.append(ext(sito(r.url),r.url),', '+quando(r.data));n.push(f)}
+    if(r){const q=el('q',r.cit);q.lang=r.lingua||'fr';n.push(q);if(r.it){const t=el('p',null,'tr');t.append(el('span','Traduzione: ','m'),el('q',r.it));n.push(t)}if(r.nota)n.push(el('p',r.nota));const f=el('p','Fonte: ','m');f.append(ext(sito(r.url),r.url),', '+quando(r.data));n.push(f)}
     else n.push(el('p',`Non abbiamo trovato una posizione esplicita in programmi, siti della campagna, interviste o risposte scritte dal ${lungo(P.dal)}.`));
     tip.replaceChildren(...n);tip.hidden=false;box.querySelectorAll('.pos[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded','true');
     const g=box.getBoundingClientRect(),q=b.getBoundingClientRect(),w=tip.offsetWidth;

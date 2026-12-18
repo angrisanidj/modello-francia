@@ -162,6 +162,7 @@
    "L1": {
     "r": "si",
     "cit": "La réforme Borne serait abrogée au 1er janvier 2028",
+    "it": "La riforma Borne sarebbe abrogata il 1° gennaio 2028",
     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen",
     "data": "2026-11-17",
     "nota": "Propone anche la pensione tra i 60 e i 62 anni."
@@ -169,6 +170,7 @@
    "L2": {
     "r": "si",
     "cit": "d'indexer toutes les retraites pour les cinq ans à venir",
+    "it": "indicizzare tutte le pensioni per i prossimi cinque anni",
     "url": "https://fr.euronews.com/2026/11/17/dose-de-capitalisation-depart-de-60-a-62-ans-marine-le-pen-devoile-sa-reforme-des-retraite",
     "data": "2026-11-17",
     "nota": "Riguarda solo le pensioni, per i cinque anni successivi; l'articolo non cita esplicitamente l'inflazione."
@@ -176,6 +178,7 @@
    "L4": {
     "r": "si",
     "cit": "Ce dispositif serait obligatoire et universel.",
+    "it": "Questo dispositivo sarebbe obbligatorio e universale.",
     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-que-contient-la-reforme-des-retraites-presentee-par-marine-le-pen",
     "data": "2026-11-17",
     "nota": "Si riferisce alla parte a capitalizzazione del suo piano per le pensioni."
@@ -183,6 +186,7 @@
    "F1": {
     "r": "si",
     "cit": "remplacement de l’impôt sur la fortune immobilière par un impôt sur la fortune financière, qui épargne l’immobilier et les biens professionnels",
+    "it": "sostituzione dell'imposta sul patrimonio immobiliare con un'imposta sul patrimonio finanziario, che risparmia gli immobili e i beni professionali",
     "url": "https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france",
     "data": "2026-10-06",
     "nota": "Sostituisce l'IFI con un'imposta sul patrimonio finanziario; immobili e beni professionali esenti."
@@ -190,6 +194,7 @@
    "F2": {
     "r": "no",
     "cit": "un Pacte Dutreil renforcé",
+    "it": "un Patto Dutreil rafforzato",
     "url": "https://www.marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france",
     "data": "2026-10-06",
     "nota": "Propone di ridurre le imposte sulla trasmissione delle imprese e, in un'intervista del 14 novembre, sulle case di famiglia fino a 850.000 euro."
@@ -197,6 +202,7 @@
    "F3": {
     "r": "si",
     "cit": "Les multinationales seront imposées sur le chiffre d’affaires réalisé en France.",
+    "it": "Le multinazionali saranno tassate sul fatturato realizzato in Francia.",
     "url": "https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france",
     "data": "2026-10-06",
     "nota": "Tassazione delle multinazionali in base al fatturato realizzato in Francia."
@@ -204,6 +210,7 @@
    "F4": {
     "r": "si",
     "cit": "140 milliards d'euros nets d'économies en 2032",
+    "it": "140 miliardi di euro netti di risparmi nel 2032",
     "url": "https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france",
     "data": "2026-10-06",
     "nota": "Risparmi netti rispetto al 2026."
@@ -211,12 +218,14 @@
    "F6": {
     "r": "si",
     "cit": "Au moins 30 milliards d’euros de baisses d’impôts nettes.",
+    "it": "Almeno 30 miliardi di euro di riduzioni nette delle imposte.",
     "url": "https://marinelepen.com/actualites/marine-le-pen-presente-un-plan-de-redressement-budgetaire-pour-la-france",
     "data": "2026-10-06"
    },
    "I2": {
     "r": "si",
     "cit": "la suppression du droit du sol",
+    "it": "l'abolizione dello ius soli",
     "url": "https://la1ere.franceinfo.fr/mayotte/fregate-en-mer-fin-du-droit-du-sol-plus-de-crise-de-l-eau-dans-18-mois-les-annonces-de-marine-le-pen-lors-de-son-meeting-a-boueni-1767023.html",
     "data": "2026-12-13",
     "nota": "Annuncio del comizio di Bouéni (Mayotte), riportato da franceinfo."
@@ -224,6 +233,7 @@
    "I5": {
     "r": "si",
     "cit": "donner la priorité d'accès au logement social aux Français [...] leur réserver les aides personnelles au logement (APL)",
+    "it": "dare ai francesi la priorità di accesso alle case popolari [...] riservare loro gli aiuti personali per l'alloggio (APL)",
     "url": "https://lcp.fr/actualites/reserver-les-logements-hlm-aux-francais-la-proposition-de-marine-le-pen-provoque-une",
     "data": "2026-09-14",
     "nota": "Comizio di Hénin-Beaumont: «priorité nationale» per le case popolari e gli aiuti per l'alloggio."
@@ -231,6 +241,7 @@
    "E2": {
     "r": "no",
     "cit": "nous garderons la disposition exclusive de notre arme nucléaire",
+    "it": "manterremo la disponibilità esclusiva della nostra arma nucleare",
     "url": "https://www.marinelepen.com/actualites/discours-de-marine-le-pen-a-orleans",
     "data": "2026-10-25",
     "nota": "Discorso di Orléans: esclude di condividere la deterrenza nucleare. Il passaggio non parla di una difesa europea comune."
@@ -238,6 +249,7 @@
    "E3": {
     "r": "si",
     "cit": "Aucun texte, aucune autorité, et surtout pas étrangère, même européenne, ne lui sera supérieure",
+    "it": "Nessun testo, nessuna autorità, e soprattutto nessuna autorità straniera, nemmeno europea, le sarà superiore",
     "url": "https://www.france24.com/fr/france/20261025-marine-le-pen-veut-miser-sur-l-optimisme-pour-son-premier-meeting-de-campagne",
     "data": "2026-10-25",
     "nota": "Primo comizio della campagna: si riferisce alla Costituzione francese."
@@ -245,6 +257,7 @@
    "E4": {
     "r": "si",
     "cit": "réduire la contribution de la France à l'Union européenne",
+    "it": "ridurre il contributo della Francia all'Unione europea",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-nations-de-marine-le-pen/",
     "data": "2026-12-17",
     "nota": "Contributo netto non superiore a 5 miliardi."
@@ -252,6 +265,7 @@
    "E5": {
     "r": "si",
     "cit": "le fait de donner un droit à être en Allemagne ne donnera pas un droit à être en France",
+    "it": "il fatto di dare un diritto a stare in Germania non darà un diritto a stare in Francia",
     "url": "https://www.youtube.com/watch?v=ux3WEnVnaTU&t=1299s",
     "data": "2026-09-18",
     "nota": "Dalla trascrizione automatica dell'intervista a LCI (minuto 21): Schengen andrebbe riformato, e un permesso dato da un altro Stato non varrebbe in Francia."
@@ -259,6 +273,7 @@
    "P1": {
     "r": "si",
     "cit": "Nous continuerons à aider l'Ukraine en termes de formation de ses militaires, en termes de livraison d'armes défensives",
+    "it": "Continueremo ad aiutare l'Ucraina nella formazione dei suoi militari e nella consegna di armi difensive",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-nations-de-marine-le-pen/",
     "data": "2026-12-17",
     "nota": "Ferma gli aiuti finanziari bilaterali entro sei mesi, ma continua la formazione dei militari e la consegna di armi difensive."
@@ -266,6 +281,7 @@
    "P2": {
     "r": "si",
     "cit": "Marine Le Pen est favorable à une sortie du commandement militaire intégré de l'Otan",
+    "it": "Marine Le Pen è favorevole all'uscita dal comando militare integrato della NATO",
     "url": "https://www.franceinfo.fr/monde/otan/deux-candidats-bloques-dans-les-annees-70-jean-noel-barrot-barrot-denonce-la-volonte-de-jean-luc-melenchon-et-de-marine-le-pen-de-faire-sortir-la-france-de-l-otan_8310789.html",
     "data": "2026-12-02",
     "nota": "Solo il comando integrato, non l'Alleanza."
@@ -275,18 +291,21 @@
    "L1": {
     "r": "si",
     "cit": "Abroger la réforme Macron passant l'âge de départ à la retraite à 64 ans",
+    "it": "Abrogare la riforma Macron che ha portato l'età della pensione a 64 anni",
     "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1",
     "nota": "Obiettivo finale: pensione a 60 anni con 40 anni di contributi."
    },
    "L2": {
     "r": "si",
     "cit": "indexer les salaires sur l'inflation dans le privé comme dans la fonction publique",
+    "it": "indicizzare i salari all'inflazione, nel privato come nel pubblico impiego",
     "url": "https://melenchon2027.fr/programme/livre/une-economie-au-service-des-besoins/chapitre2",
     "nota": "Riguarda i salari; per le pensioni il programma non parla di indicizzazione."
    },
    "L4": {
     "r": "no",
     "cit": "Supprimer les avantages fiscaux de la retraite par capitalisation",
+    "it": "Abolire le agevolazioni fiscali della previdenza a capitalizzazione",
     "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1",
     "data": "2026-11-06",
     "nota": "Le risorse andrebbero al sistema a ripartizione."
@@ -294,18 +313,21 @@
    "L5": {
     "r": "si",
     "cit": "augmenter immédiatement le Smic à 1700 euros nets",
+    "it": "aumentare subito lo SMIC a 1.700 euro netti",
     "url": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841",
     "data": "2026-11-06"
    },
    "L6": {
     "r": "no",
     "cit": "Rétablir immédiatement la durée légale hebdomadaire du temps de travail à 35 heures",
+    "it": "Ripristinare subito la durata legale settimanale del lavoro a 35 ore",
     "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre1",
     "nota": "Propone anche maggiorazioni degli straordinari del 25% per le prime quattro ore e del 50% oltre."
    },
    "F1": {
     "r": "si",
     "cit": "rétablissement d'un ISF \"incluant un volet climatique\"",
+    "it": "ripristino di un'ISF «con una componente climatica»",
     "url": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841",
     "data": "2026-11-06",
     "nota": "Mantiene anche la tassa Zucman."
@@ -313,6 +335,7 @@
    "F2": {
     "r": "si",
     "cit": "création d'un héritage maximal de 12 millions d'euros",
+    "it": "creazione di un'eredità massima di 12 milioni di euro",
     "url": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841",
     "data": "2026-11-06",
     "nota": "Oltre i 12 milioni di euro l'eredità sarebbe interamente tassata."
@@ -320,6 +343,7 @@
    "F3": {
     "r": "si",
     "cit": "suppression de la flat tax",
+    "it": "abolizione della flat tax",
     "url": "https://lcp.fr/actualites/presidentielle-2027-ce-qui-change-dans-le-nouveau-programme-de-jean-luc-melenchon-444841",
     "data": "2026-11-06",
     "nota": "Anche contributi sociali estesi ai redditi da capitale."
@@ -327,6 +351,7 @@
    "I1": {
     "r": "no",
     "cit": "Faciliter l'accès aux visas et instituer la carte de séjour de dix ans comme titre de séjour de référence",
+    "it": "Facilitare l'accesso ai visti e fare del permesso di soggiorno di dieci anni il titolo di soggiorno di riferimento",
     "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3",
     "data": "2026-11-06",
     "nota": "Propone di facilitare i visti e di fare del permesso di dieci anni il titolo di soggiorno di riferimento."
@@ -334,12 +359,14 @@
    "I2": {
     "r": "no",
     "cit": "Garantir le droit du sol intégral à tous les enfants nés en France",
+    "it": "Garantire lo ius soli integrale a tutti i bambini nati in Francia",
     "url": "https://melenchon2027.fr/programme/livre/mettre-en-securite-sociale/chapitre4/",
     "data": "2026-11-06"
    },
    "I3": {
     "r": "si",
     "cit": "Fermer les centres de rétention administrative (CRA) en les remplaçant par des alternatives plus humaines",
+    "it": "Chiudere i centri di trattenimento amministrativo (CRA) sostituendoli con alternative più umane",
     "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3",
     "data": "2026-11-06",
     "nota": "Chiusura dei centri di trattenimento (CRA)."
@@ -347,12 +374,14 @@
    "I6": {
     "r": "si",
     "cit": "Régulariser les travailleurs, étudiants, parents d'enfants scolarisés sans papiers",
+    "it": "Regolarizzare i lavoratori, gli studenti e i genitori di bambini scolarizzati senza documenti",
     "url": "https://melenchon2027.fr/programme/livre/un-monde-ordonne/chapitre3",
     "data": "2026-11-06"
    },
    "E1": {
     "r": "si",
     "cit": "accroître les ressources propres de l'Union pour porter son budget à 2 % du PIB européen en 2035",
+    "it": "accrescere le risorse proprie dell'Unione per portare il suo bilancio al 2% del PIL europeo nel 2035",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-en-confrontation-de-jean-luc-melenchon/",
     "data": "2026-12-14",
     "nota": "Misura dell'accordo tra La France insoumise e gli ecologisti; nulla sul debito comune."
@@ -360,6 +389,7 @@
    "E2": {
     "r": "si",
     "cit": "la précision et l'organisation de la clause de défense mutuelle entre États membres",
+    "it": "la definizione e l'organizzazione della clausola di difesa reciproca tra Stati membri",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-en-confrontation-de-jean-luc-melenchon/",
     "data": "2026-12-14",
     "nota": "Accordo con gli ecologisti: capacità di difesa europee autonome prima dell'uscita dalla NATO."
@@ -367,6 +397,7 @@
    "E3": {
     "r": "si",
     "cit": "désobéissons aux règles bloquantes en parallèle",
+    "it": "disobbediamo in parallelo alle regole che bloccano",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-en-confrontation-de-jean-luc-melenchon/",
     "data": "2026-12-14",
     "nota": "Il programma prevede di disobbedire alle regole europee; l'accordo con gli ecologisti parla di clausole di salvaguardia."
@@ -374,6 +405,7 @@
    "E6": {
     "r": "si",
     "cit": "En cas d'accord, celui-ci serait soumis à un référendum.",
+    "it": "In caso di accordo, questo sarebbe sottoposto a referendum.",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-en-confrontation-de-jean-luc-melenchon/",
     "data": "2026-12-14",
     "nota": "Referendum sull'esito della rinegoziazione dei trattati; esclusa l'uscita dall'Unione."
@@ -381,6 +413,7 @@
    "P1": {
     "r": "si",
     "cit": "poursuivre l'aide financière et militaire à Kiev",
+    "it": "proseguire l'aiuto finanziario e militare a Kiev",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-en-confrontation-de-jean-luc-melenchon/",
     "data": "2026-12-14",
     "nota": "Accordo con gli ecologisti; contrario a missili a lungo raggio e truppe combattenti."
@@ -388,6 +421,7 @@
    "P2": {
     "r": "si",
     "cit": "se retirer immédiatement du commandement intégré de l'Otan",
+    "it": "ritirarsi subito dal comando integrato della NATO",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-en-confrontation-de-jean-luc-melenchon/",
     "data": "2026-12-14",
     "nota": "Poi uscita graduale dall'Alleanza, legata alla nascita di una difesa europea."
@@ -397,6 +431,7 @@
    "L2": {
     "r": "no",
     "cit": "la possibilité d'une revalorisation des pensions inférieure à l'inflation au-delà d'un certain niveau de retraite",
+    "it": "la possibilità di una rivalutazione delle pensioni inferiore all'inflazione oltre un certo livello di pensione",
     "url": "https://www.unenouvelleenergie.fr/david-lisnard-sur-bfmtv-le-figaro-je-veux-faire-le-menage-au-sommet-de-letat/",
     "data": "2026-11-23",
     "nota": "Ipotesi da usare solo se le altre misure non bastassero. Resoconto, pubblicato dal suo movimento, di un'intervista a BFMTV e al Figaro."
@@ -404,6 +439,7 @@
    "L3": {
     "r": "si",
     "cit": "l'instauration d'un âge légal de 65 ans pour tous",
+    "it": "l'introduzione di un'età legale di 65 anni per tutti",
     "url": "https://www.lesechos.fr/elections/programmes-dechiffres/retraites-ce-que-proposent-les-candidats-a-la-presidentielle-2263390",
     "data": "2026-11-18",
     "nota": "Les Echos riassume le «pistes esquissées» sul sito di Nouvelle Énergie."
@@ -411,12 +447,14 @@
    "L4": {
     "r": "si",
     "cit": "Un étage de capitalisation \"obligatoire et individuel, adossé à la croissance\"",
+    "it": "Un livello a capitalizzazione «obbligatorio e individuale, legato alla crescita»",
     "url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
     "data": "2026-12-14"
    },
    "L6": {
     "r": "si",
     "cit": "La sortie du \"carcan rigide\" des 35 heures",
+    "it": "L'uscita dalla «gabbia rigida» delle 35 ore",
     "url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
     "data": "2026-12-14",
     "nota": "L'articolo non precisa se intervenga sull'orario legale o sugli straordinari."
@@ -424,6 +462,7 @@
    "F2": {
     "r": "no",
     "cit": "La “libération” des droits de succession et des droits de donation du vivant",
+    "it": "La «liberazione» delle imposte di successione e di donazione in vita",
     "url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
     "data": "2026-12-14",
     "nota": "Propone di alleggerire le imposte di successione."
@@ -431,18 +470,21 @@
    "F4": {
     "r": "si",
     "cit": "Un plan de réduction des dépenses de 80 milliards d'euros en 2028",
+    "it": "Un piano di riduzione della spesa di 80 miliardi di euro nel 2028",
     "url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
     "data": "2026-12-14"
    },
    "F5": {
     "r": "si",
     "cit": "450.000 postes d'agents en moins à la fin du quinquennat",
+    "it": "450.000 posti di dipendenti pubblici in meno alla fine del mandato",
     "url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
     "data": "2026-12-14"
    },
    "F6": {
     "r": "si",
     "cit": "Une diminution de la CSG des actifs de trois points pour augmenter le salaire net de chaque actif",
+    "it": "Una riduzione di tre punti della CSG dei lavoratori per aumentare il salario netto di ciascuno",
     "url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
     "data": "2026-12-14",
     "nota": "Anche l'abolizione di C3S e CVAE per le imprese."
@@ -450,6 +492,7 @@
    "I1": {
     "r": "si",
     "cit": "immigration « choisie par quota », qui divisera par huit la délivrance des titres de séjour",
+    "it": "immigrazione «scelta per quote», che dividerà per otto il rilascio dei permessi di soggiorno",
     "url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
     "data": "2026-12-14",
     "nota": "Misure annunciate al comizio di Lione."
@@ -457,6 +500,7 @@
    "I2": {
     "r": "si",
     "cit": "La fin du droit du sol automatique",
+    "it": "La fine dello ius soli automatico",
     "url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
     "data": "2026-12-14",
     "nota": "Fine dell'acquisizione automatica della cittadinanza, non abolizione completa."
@@ -464,18 +508,21 @@
    "I4": {
     "r": "si",
     "cit": "La réduction du regroupement familial « par un véritable test d'assimilation »",
+    "it": "La riduzione del ricongiungimento familiare «con un vero test di assimilazione»",
     "url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
     "data": "2026-12-14"
    },
    "I5": {
     "r": "si",
     "cit": "Le conditionnement des prestations sociales non-contributives à dix ans de résidence régulière",
+    "it": "Il condizionamento delle prestazioni sociali non contributive a dieci anni di residenza regolare",
     "url": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
     "data": "2026-12-14"
    },
    "E3": {
     "r": "si",
     "cit": "la primauté du droit national en matière migratoire",
+    "it": "il primato del diritto nazionale in materia di immigrazione",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-projets-de-david-lisnard/",
     "data": "2026-12-14",
     "nota": "Limitata all'immigrazione, da scrivere nella Costituzione."
@@ -483,12 +530,14 @@
    "P1": {
     "r": "si",
     "cit": "la poursuite du soutien militaire à Kiev",
+    "it": "la prosecuzione del sostegno militare a Kiev",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-projets-de-david-lisnard/",
     "data": "2026-12-14"
    },
    "P2": {
     "r": "no",
     "cit": "Favorable au maintien de l'Otan",
+    "it": "Favorevole al mantenimento della NATO",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-projets-de-david-lisnard/",
     "data": "2026-12-14"
    }
@@ -497,6 +546,7 @@
    "L1": {
     "r": "no",
     "cit": "il reprendra d'abord la réforme de 2023 (64 ans et 43 ans)",
+    "it": "riprenderà prima la riforma del 2023 (64 anni e 43 anni di contributi)",
     "url": "https://lcp.fr/actualites/retraites-edouard-philippe-veut-porter-l-age-de-depart-a-65-ans-et-la-duree-de",
     "data": "2026-09-29",
     "nota": "Mantiene la riforma del 2023 e propone di andare oltre (65 anni)."
@@ -504,12 +554,14 @@
    "L3": {
     "r": "si",
     "cit": "Porter progressivement l'âge de départ à 65 ans et la durée de cotisation à 45 ans, en moins de dix ans.",
+    "it": "Portare gradualmente l'età della pensione a 65 anni e la durata dei contributi a 45 anni, in meno di dieci anni.",
     "url": "https://www.edouardphilippe.fr/programme/retraites",
     "data": "2026-11-18"
    },
    "L4": {
     "r": "si",
     "cit": "un volet de capitalisation, d'abord par un fonds collectif obligatoire",
+    "it": "una componente a capitalizzazione, prima con un fondo collettivo obbligatorio",
     "url": "https://www.publicsenat.fr/actualites/politique/reculer-ou-avancer-lage-legal-avec-ou-sans-capitalisation-ce-que-proposent-les-principaux-candidats-a-lelection-presidentielle-sur-les-retraites",
     "data": "2026-09-30",
     "nota": "Il sito del programma parla di «capitalisation collective» estesa a tutti i lavoratori dipendenti."
@@ -517,6 +569,7 @@
    "L5": {
     "r": "no",
     "cit": "augmenter le SMIC alors que l'économie française a un énorme problème de compétitivité [...] une solution illusoire",
+    "it": "aumentare lo SMIC quando l'economia francese ha un enorme problema di competitività [...] una soluzione illusoria",
     "url": "https://www.youtube.com/watch?v=MpamyXPbxak&t=303s",
     "data": "2026-11-01",
     "nota": "Dalla trascrizione automatica dell'intervista a TF1 (minuto 5). Propone invece di detassare gli straordinari."
@@ -524,6 +577,7 @@
    "L6": {
     "r": "si",
     "cit": "négocier une durée du temps de travail au-delà des 35 heures hebdomadaires",
+    "it": "negoziare una durata del lavoro oltre le 35 ore settimanali",
     "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-que-proposent-les-candidats-pour-augmenter-les-salaires",
     "data": "2026-10-30",
     "nota": "Orario fissato da accordi aziendali; ore oltre le 35 esenti da imposte e contributi a carico del lavoratore."
@@ -531,6 +585,7 @@
    "F1": {
     "r": "no",
     "cit": "Non. Édouard Philippe s'engage à ne créer aucun nouvel impôt pendant tout le quinquennat",
+    "it": "No. Édouard Philippe si impegna a non creare alcuna nuova imposta per tutto il mandato",
     "url": "https://www.edouardphilippe.fr/programme/comptes-publics",
     "data": "2026-11-18",
     "nota": "Alla domanda se aumenterà le imposte, esclude ogni nuova imposta."
@@ -538,6 +593,7 @@
    "F2": {
     "r": "no",
     "cit": "s'est lui aussi dit \"en désaccord frontal\" avec ces propositions",
+    "it": "si è detto anche lui «in disaccordo frontale» con queste proposte",
     "url": "https://lcp.fr/actualites/heritages-et-droits-de-succession-que-proposent-les-candidats-a-l-election",
     "data": "2026-08-27",
     "nota": "Contrario a tassare di più le eredità; propone di alzare i tetti delle donazioni."
@@ -545,6 +601,7 @@
    "F3": {
     "r": "no",
     "cit": "Non. Édouard Philippe s'engage à ne créer aucun nouvel impôt pendant tout le quinquennat",
+    "it": "No. Édouard Philippe si impegna a non creare alcuna nuova imposta per tutto il mandato",
     "url": "https://www.edouardphilippe.fr/programme/comptes-publics",
     "data": "2026-11-18",
     "nota": "Impegno generale a non aumentare le imposte."
@@ -552,6 +609,7 @@
    "F4": {
     "r": "si",
     "cit": "près de 150 milliards d’économies",
+    "it": "quasi 150 miliardi di risparmi",
     "url": "https://www.edouardphilippe.fr/programme/comptes-publics",
     "data": "2026-11-18",
     "nota": "Per portare il deficit sotto il 2,5% del PIL."
@@ -559,12 +617,14 @@
    "F5": {
     "r": "si",
     "cit": "Réduire de 250 000 le nombre de postes de fonctionnaires sur le quinquennat",
+    "it": "Ridurre di 250.000 i posti di dipendenti pubblici nel corso del mandato",
     "url": "https://www.edouardphilippe.fr/programme/comptes-publics",
     "data": "2026-11-18"
    },
    "F6": {
     "r": "si",
     "cit": "50 milliards d'impôts de production en moins",
+    "it": "50 miliardi di imposte di produzione in meno",
     "url": "https://www.edouardphilippe.fr/programme/comptes-publics",
     "data": "2026-11-18",
     "nota": "Imposte di produzione sulle imprese, compensate da una riduzione equivalente degli aiuti pubblici alle imprese."
@@ -572,6 +632,7 @@
    "I1": {
     "r": "si",
     "cit": "Diviser l'immigration légale par deux, pour la ramener au niveau d'il y a 15 ans",
+    "it": "Dimezzare l'immigrazione legale, per riportarla al livello di 15 anni fa",
     "url": "https://www.edouardphilippe.fr/programme/immigration",
     "data": "2026-11-18",
     "nota": "Con quote per l'immigrazione per lavoro."
@@ -579,6 +640,7 @@
    "I2": {
     "r": "si",
     "cit": "Édouard Philippe propose d'y suspendre le droit du sol",
+    "it": "Édouard Philippe propone di sospendervi lo ius soli",
     "url": "https://www.edouardphilippe.fr/programme/immigration",
     "data": "2026-11-18",
     "nota": "Solo a Mayotte. Per il resto del Paese la stessa pagina dice «Sans revenir sur le droit du sol»."
@@ -586,6 +648,7 @@
    "I4": {
     "r": "si",
     "cit": "suspendre le regroupement familial pendant le quinquennat",
+    "it": "sospendere il ricongiungimento familiare per tutto il mandato",
     "url": "https://www.edouardphilippe.fr/programme/immigration",
     "data": "2026-11-18",
     "nota": "Sospensione per i cinque anni del mandato."
@@ -593,6 +656,7 @@
    "I6": {
     "r": "no",
     "cit": "Pas de régularisation massive.",
+    "it": "Nessuna regolarizzazione di massa.",
     "url": "https://www.edouardphilippe.fr/programme/immigration",
     "data": "2026-11-18",
     "nota": "Alla domanda se sia favorevole alla regolarizzazione dei senza documenti, respinge la regolarizzazione di massa."
@@ -600,6 +664,7 @@
    "E5": {
     "r": "si",
     "cit": "Il entend ainsi instaurer un \"verrou Schengen\"",
+    "it": "Intende così introdurre un «lucchetto Schengen»",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-combative-d-edouard-philippe/",
     "data": "2026-12-01",
     "nota": "Chiede di cambiare le regole di Schengen sulle regolarizzazioni, non di uscirne."
@@ -607,6 +672,7 @@
    "P1": {
     "r": "si",
     "cit": "La France prendra toute sa part dans le soutien financier et opérationnel à l'Ukraine",
+    "it": "La Francia farà tutta la sua parte nel sostegno finanziario e operativo all'Ucraina",
     "url": "https://www.edouardphilippe.fr/programme/defense",
     "data": "2026-11-18",
     "nota": "Il programma non usa la parola «militare»; Public Sénat riporta «Soutien plein à l'Ukraine»."
@@ -614,6 +680,8 @@
    "P2": {
     "r": "no",
     "cit": "Estoy a favor de un pilar europeo de la OTAN",
+    "lingua": "es",
+    "it": "Sono favorevole a un pilastro europeo della NATO",
     "url": "https://elpais.com/internacional/2026-11-01/edouard-philippe-francia-es-hoy-mas-debil-economicamente-y-la-sociedad-es-mas-violenta-y-crispada.html",
     "data": "2026-11-01",
     "nota": "Intervista a El País (in spagnolo): contrario a un esercito europeo, favorevole a un pilastro europeo dentro la NATO."
@@ -623,18 +691,21 @@
    "L1": {
     "r": "si",
     "cit": "demande l'abrogation de la réforme Borne de 2023",
+    "it": "chiede l'abrogazione della riforma Borne del 2023",
     "url": "https://www.publicsenat.fr/actualites/politique/reculer-ou-avancer-lage-legal-avec-ou-sans-capitalisation-ce-que-proposent-les-principaux-candidats-a-lelection-presidentielle-sur-les-retraites",
     "data": "2026-09-30"
    },
    "L5": {
     "r": "si",
     "cit": "Raphaël Glucksmann promet lui aussi une revalorisation du SMIC à 1 700 euros net par mois",
+    "it": "Anche Raphaël Glucksmann promette un aumento dello SMIC a 1.700 euro netti al mese",
     "url": "https://www.publicsenat.fr/actualites/economie/presidentielle-que-proposent-les-candidats-pour-augmenter-les-salaires",
     "data": "2026-10-30"
    },
    "F1": {
     "r": "si",
     "cit": "prélèvera 5 % des patrimoines supérieurs à 100 millions d’euros, pour une seule année",
+    "it": "preleverà il 5% dei patrimoni superiori a 100 milioni di euro, per un solo anno",
     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique",
     "data": "2026-11-09",
     "nota": "Prelievo straordinario, una sola volta."
@@ -642,6 +713,7 @@
    "F2": {
     "r": "si",
     "cit": "\"taxer les méga-héritages\", \"les 1% les plus gros\"",
+    "it": "«tassare le mega-eredità», «l'1% più grande»",
     "url": "https://lcp.fr/actualites/heritages-et-droits-de-succession-que-proposent-les-candidats-a-l-election",
     "data": "2026-08-27",
     "nota": "Dalla dichiarazione di candidatura; gettito stimato in 15 miliardi."
@@ -649,6 +721,7 @@
    "F3": {
     "r": "si",
     "cit": "Viendront s’ajouter une taxe européenne sur les superprofits pétroliers et gaziers.",
+    "it": "Si aggiungerà un'imposta europea sugli extraprofitti petroliferi e del gas.",
     "url": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-raphael-glucksmann-met-200-milliards-sur-la-table-et-invite-le-senat-a-voter-en-faveur-dune-future-republique-ecologique",
     "data": "2026-11-09",
     "nota": "Imposta europea sugli extraprofitti delle compagnie petrolifere e del gas."
@@ -656,6 +729,7 @@
    "I2": {
     "r": "no",
     "cit": "Nous défendrons le droit du sol, principe fondateur de la nation française, contre toutes les attaques qui le visent.",
+    "it": "Difenderemo lo ius soli, principio fondante della nazione francese, contro tutti gli attacchi che lo prendono di mira.",
     "url": "https://wearesinga.org/blog/presidentielle-2027-les-reponses-de-raphael-glucksmann-au-questionnaire-singa",
     "data": "2026-12-08",
     "nota": "Risposta scritta al questionario dell'associazione SINGA, pubblicato l'8 dicembre 2026."
@@ -663,6 +737,7 @@
    "I4": {
     "r": "no",
     "cit": "Le regroupement familial : stabiliser",
+    "it": "Il ricongiungimento familiare: stabilizzare",
     "url": "https://wearesinga.org/blog/presidentielle-2027-les-reponses-de-raphael-glucksmann-au-questionnaire-singa",
     "data": "2026-12-08",
     "nota": "Risposta scritta al questionario SINGA: tra migliorare, stabilizzare, ridurre o fermare il ricongiungimento, sceglie «stabilizzare»."
@@ -670,6 +745,7 @@
    "I6": {
     "r": "si",
     "cit": "C'est une mesure reprise par Raphaël Glucksmann dans son programme de campagne.",
+    "it": "È una misura ripresa da Raphaël Glucksmann nel suo programma elettorale.",
     "url": "https://lcp.fr/actualites/il-faut-sortir-de-l-hypocrisie-les-deputes-ps-defendent-un-texte-pour-regulariser-300000",
     "data": "2026-11-09",
     "nota": "Regolarizzazione di chi ha lavorato almeno 6 mesi negli ultimi 24, come nella proposta di legge socialista."
@@ -677,6 +753,7 @@
    "E1": {
     "r": "si",
     "cit": "un grand emprunt commun, sans montant précisé",
+    "it": "un grande prestito comune, senza un importo precisato",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/",
     "data": "2026-12-08",
     "nota": "Public Sénat riporta un prestito comune europeo di 500 miliardi."
@@ -684,12 +761,14 @@
    "E2": {
     "r": "si",
     "cit": "une nouvelle architecture de sécurité fondée sur l'extension du parapluie nucléaire français",
+    "it": "una nuova architettura di sicurezza fondata sull'estensione dell'ombrello nucleare francese",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/",
     "data": "2026-12-08"
    },
    "P1": {
     "r": "si",
     "cit": "Il demande concrètement un renforcement de l'aide militaire et financière à Kiev",
+    "it": "Chiede concretamente un rafforzamento dell'aiuto militare e finanziario a Kiev",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/",
     "data": "2026-12-08",
     "nota": "Da finanziare con i beni russi congelati."
@@ -699,6 +778,7 @@
    "L3": {
     "r": "si",
     "cit": "Ils évolueront ensuite avec l'espérance de vie, selon une formule inscrite dans la loi.",
+    "it": "Evolveranno poi con la speranza di vita, secondo una formula scritta nella legge.",
     "url": "https://www.avecretailleau.fr/projet/mesure/d",
     "data": "2026-10-15",
     "nota": "Le età (63 anni la minima, 65 per la pensione piena) seguirebbero la speranza di vita."
@@ -706,6 +786,7 @@
    "L4": {
     "r": "si",
     "cit": "Chaque salarié, du privé comme du public, aura un capital à son nom pour sa retraite",
+    "it": "Ogni lavoratore dipendente, privato o pubblico, avrà un capitale a suo nome per la pensione",
     "url": "https://www.avecretailleau.fr/projet/mesure/donner-a-chaque-francais-un-capital-pour-sa-retraite",
     "data": "2026-10-15",
     "nota": "Contributo pari all'1% del salario, metà a carico del lavoratore e metà del datore di lavoro. La parola «obbligatorio» non compare."
@@ -713,6 +794,7 @@
    "L6": {
     "r": "si",
     "cit": "Sortir des 35 heures",
+    "it": "Uscire dalle 35 ore",
     "url": "https://www.publicsenat.fr/actualites/politique/la-fete-est-finie-bruno-retailleau-veut-supprimer-les-35-heures-inciter-a-la-reprise-dactivite-et-plafonner-les-aides-sociales-pour-relancer-lemploi",
     "data": "2026-01-07",
     "nota": "Orario annuo da 1.607 a 1.623 ore; le maggiorazioni oltre questa soglia sarebbero lasciate alla contrattazione collettiva."
@@ -720,6 +802,7 @@
    "F1": {
     "r": "no",
     "cit": "\"Il n'y aura pas d'impôt nouveau\", a assuré le candidat.",
+    "it": "«Non ci sarà nessuna nuova imposta», ha assicurato il candidato.",
     "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de",
     "data": "2026-10-12",
     "nota": "Esclude nuove imposte, compresa una nuova imposta sul patrimonio."
@@ -727,6 +810,7 @@
    "F2": {
     "r": "no",
     "cit": "\"Je ne serai pas le président qui augmentera les droits de succession mais celui qui les baissera\"",
+    "it": "«Non sarò il presidente che aumenterà le imposte di successione, ma quello che le ridurrà»",
     "url": "https://lcp.fr/actualites/heritages-et-droits-de-succession-que-proposent-les-candidats-a-l-election",
     "data": "2026-08-27",
     "nota": "Intervista a L'Opinion."
@@ -734,6 +818,7 @@
    "F3": {
     "r": "no",
     "cit": "au déficit public de passer sous la barre des 3% dès 2031 \"sans augmentation d'impôts\"",
+    "it": "al deficit pubblico di scendere sotto il 3% già nel 2031 «senza aumenti delle imposte»",
     "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de",
     "data": "2026-10-12",
     "nota": "Impegno generale a non aumentare le imposte."
@@ -741,18 +826,21 @@
    "F4": {
     "r": "si",
     "cit": "un plan d'économies cumulées de 197 milliards d'euros \"jusqu'en 2032\"",
+    "it": "un piano di risparmi cumulati di 197 miliardi di euro «fino al 2032»",
     "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de",
     "data": "2026-10-12"
    },
    "F5": {
     "r": "si",
     "cit": "le non-remplacement d'ici 2032 de 400.000 fonctionnaires partis à la retraite",
+    "it": "la mancata sostituzione, entro il 2032, di 400.000 dipendenti pubblici andati in pensione",
     "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de",
     "data": "2026-10-12"
    },
    "F6": {
     "r": "si",
     "cit": "21 milliards iraient aux ménages, via notamment la diminution de cotisations fiscales ou la facture d'électricité.",
+    "it": "21 miliardi andrebbero alle famiglie, in particolare con la riduzione dei prelievi o della bolletta elettrica.",
     "url": "https://lcp.fr/actualites/face-a-une-france-quasiment-en-faillite-bruno-retailleau-presente-un-plan-d-economies-de",
     "data": "2026-10-12",
     "nota": "Altri 30 miliardi alle imprese, soprattutto con l'abolizione di imposte di produzione."
@@ -760,6 +848,7 @@
    "I1": {
     "r": "si",
     "cit": "Diviser le flux par deux, mettre fin au visa étudiant quasi automatique, exiger des ressources et une caution",
+    "it": "Dimezzare il flusso, porre fine al visto per studenti quasi automatico, esigere risorse e una garanzia",
     "url": "https://www.avecretailleau.fr/projet/mesure/n-accueillir-que-les-etudiants-dont-la-france-a-besoin",
     "data": "2026-11-30",
     "nota": "Dimezzare gli ingressi per studio; propone anche quote di visti e permessi fissate per legge."
@@ -767,12 +856,14 @@
    "I2": {
     "r": "si",
     "cit": "Supprimer le droit du sol.",
+    "it": "Abolire lo ius soli.",
     "url": "https://www.avecretailleau.fr/projet/mesure/supprimer-le-droit-du-sol",
     "data": "2026-11-30"
    },
    "I3": {
     "r": "no",
     "cit": "maintenir en rétention jusqu'à 24 mois les sortants de prison et profils dangereux",
+    "it": "trattenere fino a 24 mesi chi esce dal carcere e i profili pericolosi",
     "url": "https://www.avecretailleau.fr/projet/mesure/faire-du-depart-force-et-immediat-la-regle",
     "data": "2026-11-30",
     "nota": "Allunga il trattenimento (fino a 24 mesi per alcune categorie) e prevede nuovi centri."
@@ -780,6 +871,7 @@
    "I4": {
     "r": "si",
     "cit": "Porter la présence requise à deux ans avant de faire venir sa famille",
+    "it": "Portare a due anni la presenza richiesta prima di far venire la propria famiglia",
     "url": "https://www.avecretailleau.fr/projet/mesure/rendre-l-immigration-familiale-exceptionnelle",
     "data": "2026-11-30",
     "nota": "Misura intitolata «Rendre l'immigration familiale exceptionnelle»."
@@ -787,12 +879,14 @@
    "I5": {
     "r": "si",
     "cit": "Conditionner l'accès des étrangers aux prestations sociales à cinq ans de séjour régulier et de travail en France",
+    "it": "Subordinare l'accesso degli stranieri alle prestazioni sociali a cinque anni di soggiorno regolare e di lavoro in Francia",
     "url": "https://www.avecretailleau.fr/projet/mesure/conditionner-les-prestations-sociales-a-cinq-ans-de-sejour",
     "data": "2026-09-22"
    },
    "I6": {
     "r": "no",
     "cit": "Supprimer l'admission exceptionnelle au séjour et le mécanisme des métiers en tension",
+    "it": "Abolire l'ammissione eccezionale al soggiorno e il meccanismo dei mestieri in carenza di personale",
     "url": "https://www.avecretailleau.fr/projet/mesure/interdire-les-regularisations-automatiques",
     "data": "2026-11-30",
     "nota": "Resterebbe solo una via eccezionale per le vittime di sfruttamento."
@@ -800,6 +894,7 @@
    "E3": {
     "r": "si",
     "cit": "Faire interdiction au Parlement, aux juridictions et à toute administration d'appliquer les règlements",
+    "it": "Vietare al Parlamento, ai tribunali e a ogni amministrazione di applicare i regolamenti",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/",
     "data": "2026-12-04",
     "nota": "Norme e sentenze europee contrarie alla Costituzione o fuori dalle competenze previste dai trattati."
@@ -807,6 +902,7 @@
    "P1": {
     "r": "si",
     "cit": "la poursuite du soutien financier et militaire au pays, au même niveau",
+    "it": "la prosecuzione del sostegno finanziario e militare al Paese, allo stesso livello",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/",
     "data": "2026-12-04"
    }
@@ -815,6 +911,7 @@
    "L6": {
     "r": "si",
     "cit": "Supprimer le plafond d'heures supplémentaires fixé par le Code du travail",
+    "it": "Abolire il tetto alle ore di straordinario fissato dal Codice del lavoro",
     "url": "https://attalpresident.fr/programme/mesures/supprimer-plafond-heures-supplementaires",
     "data": "2026-09-29",
     "nota": "Chi lo desidera potrebbe lavorare di più; la proposta non modifica la durata legale né le maggiorazioni."
@@ -822,6 +919,7 @@
    "F1": {
     "r": "no",
     "cit": "Aucune hausse d'impôts pendant les cinq ans du mandat",
+    "it": "Nessun aumento delle imposte nei cinque anni del mandato",
     "url": "https://attalpresident.fr/programme/mesures/aucune-hausse-impots",
     "data": "2026-07-03",
     "nota": "Impegno generale: nessuna imposta aumenterebbe per cinque anni."
@@ -829,6 +927,7 @@
    "F2": {
     "r": "no",
     "cit": "Les droits de succession et la fiscalité de l'assurance-vie n'augmenteront pas non plus.",
+    "it": "Anche le imposte di successione e la tassazione dell'assicurazione sulla vita non aumenteranno.",
     "url": "https://attalpresident.fr/programme/mesures/aucune-hausse-impots",
     "data": "2026-07-03",
     "nota": "Vuole anche facilitare la trasmissione ai nipoti."
@@ -836,6 +935,7 @@
    "F3": {
     "r": "no",
     "cit": "Aucune hausse d'impôts pendant les cinq ans du mandat",
+    "it": "Nessun aumento delle imposte nei cinque anni del mandato",
     "url": "https://attalpresident.fr/programme/mesures/aucune-hausse-impots",
     "data": "2026-07-03",
     "nota": "Impegno generale a non aumentare le imposte."
@@ -843,6 +943,7 @@
    "F4": {
     "r": "si",
     "cit": "il propose 150 milliards d'euros d'économies",
+    "it": "propone 150 miliardi di euro di risparmi",
     "url": "https://attalpresident.fr/programme/mesures/aucune-hausse-impots",
     "data": "2026-07-03",
     "nota": "Due terzi dello sforzo riguarderebbero il sistema di protezione sociale."
@@ -850,6 +951,7 @@
    "F5": {
     "r": "si",
     "cit": "Cent mille postes en moins dans l'État et les collectivités",
+    "it": "Centomila posti in meno nello Stato e negli enti locali",
     "url": "https://attalpresident.fr/programme/mesures/aucune-hausse-impots",
     "data": "2026-07-03",
     "nota": "Titolo di una misura elencata nella stessa pagina."
@@ -857,12 +959,14 @@
    "F6": {
     "r": "si",
     "cit": "Il veut au contraire revenir sur plusieurs taxes décidées depuis la dissolution et poursuivre la baisse des impôts de production.",
+    "it": "Vuole invece tornare su diverse tasse decise dopo lo scioglimento e continuare a ridurre le imposte di produzione.",
     "url": "https://attalpresident.fr/programme/mesures/aucune-hausse-impots",
     "data": "2026-07-03"
    },
    "I1": {
     "r": "si",
     "cit": "la France accueille moins pour accueillir mieux",
+    "it": "la Francia accoglie meno per accogliere meglio",
     "url": "https://www.lagazettefrance.fr/article/attal-veut-une-immigration-plus-faible-et-axee-sur-le-travail",
     "data": "2026-05-26",
     "nota": "Dispaccio AFP. Il programma prevede «quotas limitatifs» votati dal Parlamento ogni due anni, senza cifre."
@@ -870,6 +974,7 @@
    "I2": {
     "r": "no",
     "cit": "Non, je propose pas d'y toucher",
+    "it": "No, non propongo di toccarlo",
     "url": "https://www.youtube.com/watch?v=K5MgoESjAJs&t=1990s",
     "data": "2026-11-28",
     "nota": "Dalla trascrizione automatica dell'intervista a LCI (minuto 33), in risposta a una domanda su una modifica del droit du sol."
@@ -877,6 +982,7 @@
    "I4": {
     "r": "si",
     "cit": "Gabriel Attal veut durcir le regroupement familial : 24 mois de présence au lieu de 18",
+    "it": "Gabriel Attal vuole rendere più severo il ricongiungimento familiare: 24 mesi di presenza invece di 18",
     "url": "https://attalpresident.fr/programme/mesures/durcir-regroupement-familial",
     "data": "2026-05-23",
     "nota": "Anche conoscenza del francese e requisiti di alloggio e reddito più severi."
@@ -884,6 +990,7 @@
    "I6": {
     "r": "no",
     "cit": "Nous ne sommes pas favorables à une opération globale de régularisation du type de celle conduite en Espagne.",
+    "it": "Non siamo favorevoli a un'operazione di regolarizzazione generale come quella condotta in Spagna.",
     "url": "https://wearesinga.org/blog/presidentielle-2027-les-reponses-de-gabriel-attal-au-questionnaire-singa",
     "data": "2026-12-08",
     "nota": "Risposta scritta al questionario SINGA: niente regolarizzazione generale; per tre anni resta quella caso per caso, poi solo un sistema a punti."
@@ -891,6 +998,7 @@
    "E1": {
     "r": "si",
     "cit": "recourir à un endettement commun pour financer l'adaptation au changement climatique",
+    "it": "ricorrere a un indebitamento comune per finanziare l'adattamento al cambiamento climatico",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-souveraine-dans-le-programme-de-gabriel-attal/",
     "data": "2026-12-16",
     "nota": "Propone anche bilancio e Tesoro comuni per gli «Stati Uniti d'Europa»."
@@ -898,6 +1006,7 @@
    "E2": {
     "r": "si",
     "cit": "étendre la protection offerte par la dissuasion nucléaire française aux partenaires européens",
+    "it": "estendere ai partner europei la protezione offerta dalla deterrenza nucleare francese",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-souveraine-dans-le-programme-de-gabriel-attal/",
     "data": "2026-12-16",
     "nota": "La decisione finale resterebbe alla Francia."
@@ -905,6 +1014,7 @@
    "E5": {
     "r": "si",
     "cit": "revoir les règles de fonctionnement de l'espace Schengen en matière migratoire",
+    "it": "rivedere le regole di funzionamento dello spazio Schengen in materia di immigrazione",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-souveraine-dans-le-programme-de-gabriel-attal/",
     "data": "2026-12-16",
     "nota": "Revisione delle regole, senza uscita."
@@ -912,6 +1022,7 @@
    "P1": {
     "r": "si",
     "cit": "Nous allons continuer sans relâche parce que si l'Ukraine tombe, Poutine ne s'arrêtera pas là.",
+    "it": "Continueremo senza sosta, perché se l'Ucraina cade, Putin non si fermerà lì.",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-souveraine-dans-le-programme-de-gabriel-attal/",
     "data": "2026-12-16",
     "nota": "Favorevole anche all'uso delle armi consegnate per colpire in profondità."
@@ -921,6 +1032,7 @@
    "L2": {
     "r": "si",
     "cit": "en réindexant le point d'indice sur l'inflation",
+    "it": "reindicizzando all'inflazione il punto indice degli stipendi pubblici",
     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
     "data": "2026-11-20",
     "nota": "Proposta 63 del programma; riguarda solo gli stipendi dei dipendenti pubblici."
@@ -928,12 +1040,14 @@
    "L4": {
     "r": "si",
     "cit": "un système à trois étages obligatoires",
+    "it": "un sistema a tre livelli obbligatori",
     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-16.html",
     "nota": "Uno dei tre livelli è una capitalizzazione pubblica a rendimento fisso, nel «Fonds France»."
    },
    "F1": {
     "r": "si",
     "cit": "un impôt unique sur le patrimoine intégrant un rétablissement des barèmes de l'Impôt sur la Fortune avant sa suppression",
+    "it": "un'imposta unica sul patrimonio che comprenda il ripristino delle aliquote dell'imposta sulla ricchezza precedenti alla sua abolizione",
     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-5.html",
     "data": "2026-11-20",
     "nota": "Proposta 48 del programma «Réussir à nouveau»."
@@ -941,6 +1055,7 @@
    "F2": {
     "r": "si",
     "cit": "une imposition unique et renforcée des successions",
+    "it": "un'imposta unica e rafforzata sulle successioni",
     "url": "https://lcp.fr/actualites/presidentielle-2027-dominique-villepin-veut-une-nouvelle-abolition-des-privileges-et-un",
     "data": "2026-08-28",
     "nota": "In cambio dell'esenzione totale delle donazioni in vita."
@@ -948,6 +1063,7 @@
    "F5": {
     "r": "no",
     "cit": "en stabilisant strictement le nombre de fonctionnaires des trois fonctions publiques",
+    "it": "stabilizzando rigorosamente il numero dei dipendenti pubblici nei tre comparti del pubblico impiego",
     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-6.html",
     "data": "2026-11-20",
     "nota": "Proposta 63 del programma."
@@ -955,6 +1071,7 @@
    "I2": {
     "r": "no",
     "cit": "Nous sommes profondément attachés au droit du sol […] Nous nous opposons à toute remise en cause.",
+    "it": "Siamo profondamente legati allo ius soli […] Ci opponiamo a ogni sua messa in discussione.",
     "url": "https://wearesinga.org/blog/presidentielle-2027-les-reponses-de-dominique-de-villepin-au-questionnaire-singa",
     "data": "2026-12-08",
     "nota": "Risposta scritta al questionario dell'associazione SINGA, pubblicato l'8 dicembre 2026."
@@ -962,6 +1079,7 @@
    "I4": {
     "r": "no",
     "cit": "Le regroupement familial : stabiliser",
+    "it": "Il ricongiungimento familiare: stabilizzare",
     "url": "https://wearesinga.org/blog/presidentielle-2027-les-reponses-de-dominique-de-villepin-au-questionnaire-singa",
     "data": "2026-12-08",
     "nota": "Risposta scritta al questionario SINGA: tra migliorare, stabilizzare, ridurre o fermare il ricongiungimento, sceglie «stabilizzare»."
@@ -969,6 +1087,7 @@
    "I6": {
     "r": "no",
     "cit": "Des régularisations sont nécessaires sur une base individuelle, mais pas de régularisation globale à l'espagnole.",
+    "it": "Le regolarizzazioni sono necessarie su base individuale, ma non una regolarizzazione generale alla spagnola.",
     "url": "https://wearesinga.org/blog/presidentielle-2027-les-reponses-de-dominique-de-villepin-au-questionnaire-singa",
     "data": "2026-12-08",
     "nota": "Risposta scritta al questionario SINGA: regolarizzazioni solo caso per caso, nessuna regolarizzazione generale."
@@ -976,6 +1095,7 @@
    "E2": {
     "r": "si",
     "cit": "un pilier de défense européen, membre immédiat de l'Alliance",
+    "it": "un pilastro di difesa europeo, membro a pieno titolo dell'Alleanza",
     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-10.html",
     "data": "2026-11-20",
     "nota": "Proposta 88: un pilastro europeo dentro la NATO. Nulla sulla deterrenza nucleare."
@@ -983,6 +1103,7 @@
    "P1": {
     "r": "si",
     "cit": "d'une pérennisation de l'effort de soutien financier et de défense à l'Ukraine",
+    "it": "di una stabilizzazione dello sforzo di sostegno finanziario e di difesa all'Ucraina",
     "url": "https://lafrancehumaniste.fr/programme/reussir-a-nouveau/chapitre-11.html",
     "data": "2026-11-20",
     "nota": "Proposta 98; il tipo di aiuto non è precisato."
@@ -992,6 +1113,7 @@
    "L1": {
     "r": "no",
     "cit": "Le candidat a proposé de passer d'abord par 64 ans, puis de relever l'âge de départ à 65 ans.",
+    "it": "Il candidato ha proposto di passare prima per i 64 anni e poi di alzare l'età della pensione a 65.",
     "url": "https://www.politiquematin.fr/eric-zemmour-cnews-europe-1-retraite-65-ans-26-novembre-2026",
     "data": "2026-11-26",
     "nota": "Intervista a Europe 1, riportata da PolitiqueMatin: mantiene i 64 anni e poi li porta a 65."
@@ -999,6 +1121,7 @@
    "L3": {
     "r": "si",
     "cit": "Le candidat a proposé de passer d'abord par 64 ans, puis de relever l'âge de départ à 65 ans.",
+    "it": "Il candidato ha proposto di passare prima per i 64 anni e poi di alzare l'età della pensione a 65.",
     "url": "https://www.politiquematin.fr/eric-zemmour-cnews-europe-1-retraite-65-ans-26-novembre-2026",
     "data": "2026-11-26",
     "nota": "Intervista a Europe 1, riportata da PolitiqueMatin. In seguito l'età potrebbe seguire la speranza di vita."
@@ -1006,6 +1129,7 @@
    "L4": {
     "r": "si",
     "cit": "il faut sortir du système par répartition",
+    "it": "bisogna uscire dal sistema a ripartizione",
     "url": "https://www.youtube.com/watch?v=cqUmkI8cg58&t=3106s",
     "data": "2026-11-26",
     "nota": "Dalla trascrizione automatica del video (minuto 51). Passaggio graduale alla capitalizzazione per i nati dopo il 1980; non usa la parola «obbligatoria» e precisa che ognuno sceglierebbe dove investire."
@@ -1013,6 +1137,7 @@
    "L5": {
     "r": "no",
     "cit": "il précise qu'il ne souhaite pas augmenter le salaire minimum",
+    "it": "precisa che non intende aumentare il salario minimo",
     "url": "https://www.valeursactuelles.com/politique/eric-zemmour-je-veux-400-000-a-500-000-expulsions-par-an",
     "data": "2026-11-29",
     "nota": "Sintesi della redazione di Valeurs actuelles dell'intervista a VA+."
@@ -1020,6 +1145,7 @@
    "F1": {
     "r": "no",
     "cit": "Et enfin, il supprime l'IFI. Tout cela n'est remplacé « par rien »",
+    "it": "E infine abolisce l'IFI. Il tutto non viene sostituito «da niente»",
     "url": "https://www.europe1.fr/politique/en-direct-primaire-pouvoir-dachat-fiscalite-ecole-ce-quil-faut-retenir-de-lemission-objectif-elysee-2027-avec-eric-zemmour-1245655",
     "data": "2026-11-26",
     "nota": "Propone di abolire l'imposta sul patrimonio immobiliare, senza sostituirla."
@@ -1027,6 +1153,7 @@
    "F2": {
     "r": "no",
     "cit": "Puis il supprime l'impôt « sur les transmissions par voie directe »",
+    "it": "Poi abolisce l'imposta «sulle trasmissioni in linea diretta»",
     "url": "https://www.europe1.fr/politique/en-direct-primaire-pouvoir-dachat-fiscalite-ecole-ce-quil-faut-retenir-de-lemission-objectif-elysee-2027-avec-eric-zemmour-1245655",
     "data": "2026-11-26",
     "nota": "Abolizione delle imposte di successione in linea diretta."
@@ -1034,6 +1161,7 @@
    "F4": {
     "r": "si",
     "cit": "280 milliards d'économies avec « 140 milliards de baisse d'impôts et 140 milliards pour réduire à rien le déficit budgétaire »",
+    "it": "280 miliardi di risparmi, con «140 miliardi di riduzione delle imposte e 140 miliardi per azzerare il deficit di bilancio»",
     "url": "https://www.europe1.fr/politique/en-direct-primaire-pouvoir-dachat-fiscalite-ecole-ce-quil-faut-retenir-de-lemission-objectif-elysee-2027-avec-eric-zemmour-1245655",
     "data": "2026-11-26",
     "nota": "Trasmissione «Objectif Élysée 2027» (Europe 1 e CNews)."
@@ -1041,6 +1169,7 @@
    "F5": {
     "r": "si",
     "cit": "Il promet de supprimer 800 000 postes de fonctionnaires sur cinq ans",
+    "it": "Promette di sopprimere 800.000 posti di dipendenti pubblici in cinque anni",
     "url": "https://www.valeursactuelles.com/politique/eric-zemmour-je-veux-400-000-a-500-000-expulsions-par-an",
     "data": "2026-11-29",
     "nota": "Sintesi della redazione di Valeurs actuelles dell'intervista a VA+."
@@ -1048,6 +1177,7 @@
    "F6": {
     "r": "si",
     "cit": "280 milliards d'économies avec « 140 milliards de baisse d'impôts et 140 milliards pour réduire à rien le déficit budgétaire »",
+    "it": "280 miliardi di risparmi, con «140 miliardi di riduzione delle imposte e 140 miliardi per azzerare il deficit di bilancio»",
     "url": "https://www.europe1.fr/politique/en-direct-primaire-pouvoir-dachat-fiscalite-ecole-ce-quil-faut-retenir-de-lemission-objectif-elysee-2027-avec-eric-zemmour-1245655",
     "data": "2026-11-26",
     "nota": "Misura principale: abolizione della CSG sui redditi da lavoro."
@@ -1055,6 +1185,7 @@
    "I1": {
     "r": "si",
     "cit": "c'est à dire l'expulsion des étrangers et pas seulement l'arrêt de l'immigration",
+    "it": "cioè l'espulsione degli stranieri, e non soltanto lo stop all'immigrazione",
     "url": "https://www.lagazettefrance.fr/article/zemmour-confirme-qu-il-sera-candidat-durcit-encore-son-discours-sur-l-immigration",
     "data": "2026-09-18",
     "nota": "Sintesi dell'AFP della sua proposta di «remigration»: fermare l'immigrazione ed espellere. Obiettivo dichiarato: «deux millions d'immigrés en moins»."
@@ -1062,6 +1193,7 @@
    "I2": {
     "r": "si",
     "cit": "Il faut supprimer le droit du sol",
+    "it": "Bisogna abolire lo ius soli",
     "url": "https://www.youtube.com/watch?v=pJE5bN2UeFY&t=1302s",
     "data": "2026-11-20",
     "nota": "Titolo di un capitolo del video; al minuto 22 include l'abolizione nel testo sull'immigrazione da sottoporre a referendum."
@@ -1069,6 +1201,7 @@
    "I4": {
     "r": "si",
     "cit": "Il souhaite également mettre fin au regroupement familial",
+    "it": "Vuole anche porre fine al ricongiungimento familiare",
     "url": "https://www.valeursactuelles.com/politique/eric-zemmour-je-veux-400-000-a-500-000-expulsions-par-an",
     "data": "2026-11-29",
     "nota": "Sintesi della redazione di Valeurs actuelles dell'intervista a VA+."
@@ -1076,6 +1209,7 @@
    "E2": {
     "r": "si",
     "cit": "je veux bien [...] à condition qu'il nous achète des armes à nous",
+    "it": "va bene [...] a condizione che compri le armi da noi",
     "url": "https://www.youtube.com/watch?v=CIu0oOF0c28&t=4493s",
     "data": "2026-09-17",
     "nota": "Dalla trascrizione automatica del video (minuto 75). Alla domanda sulla «dissuasion nucléaire avancée» per i partner europei, la accetta se comprano armi francesi; la decisione resterebbe alla Francia."
@@ -1083,6 +1217,7 @@
    "P1": {
     "r": "no",
     "cit": "veulent couper court à toute forme de soutien",
+    "it": "vogliono troncare ogni forma di sostegno",
     "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
     "data": "2026-11-16",
     "nota": "La frase si riferisce insieme a Zemmour e a Dupont-Aignan."
@@ -1092,18 +1227,21 @@
    "L1": {
     "r": "si",
     "cit": "Fabien Roussel demande l'abrogation totale de la réforme de 2023",
+    "it": "Fabien Roussel chiede l'abrogazione totale della riforma del 2023",
     "url": "https://www.fabienroussel2027.fr/pages/6PvrviL8flP14wf1fPJglI/retraite-a-60-ans",
     "nota": "Propone il ritorno alla pensione a 60 anni a tasso pieno."
    },
    "L2": {
     "r": "si",
     "cit": "Fabien Roussel refuse tout gel des pensions et demande qu'elles augmentent au même rythme que les prix.",
+    "it": "Fabien Roussel rifiuta ogni congelamento delle pensioni e chiede che aumentino allo stesso ritmo dei prezzi.",
     "url": "https://www.fabienroussel2027.fr/pages/3y5HsW7NY2yUhNpYEyb1xa/indexation-des-salaires-et-des-retraites-sur-l-inflation",
     "nota": "Anche per i salari, con il ripristino della scala mobile."
    },
    "L4": {
     "r": "no",
     "cit": "refuse une capitalisation obligatoire",
+    "it": "rifiuta una capitalizzazione obbligatoria",
     "url": "https://www.pcf.fr/un_pied_dans_escalade_militaire",
     "data": "2026-11-25",
     "nota": "Il PCF riporta un'intervista a LCI del 17 novembre: capitalizzazione solo complementare e facoltativa."
@@ -1111,11 +1249,13 @@
    "L5": {
     "r": "si",
     "cit": "Porter le SMIC à 2 200€ brut, contre 1 867€ depuis le 1 er juin 2026",
+    "it": "Portare lo SMIC a 2.200 euro lordi, contro i 1.867 euro in vigore dal 1° giugno 2026",
     "url": "https://www.fabienroussel2027.fr/pages/7HZjytpL7f7QxpXnHWl7xL/smic-a-2-200-eur-brut-par-mois"
    },
    "L6": {
     "r": "no",
     "cit": "Les progrès de la société, comme la robotisation ou l'intelligence artificielle, doivent nous conduire vers les 32 heures",
+    "it": "I progressi della società, come la robotizzazione o l'intelligenza artificiale, devono portarci verso le 32 ore",
     "url": "https://www.tf1info.fr/politique/direct-video-fabien-rousselinvite-de-lci-suivre-la-grande-confrontation-ce-mercredi-9-septembre-2026-2463278.html",
     "data": "2026-09-09",
     "nota": "Intervista a LCI riportata in diretta da TF1info: le 32 ore sono indicate come obiettivo futuro, non come misura immediata."
@@ -1123,12 +1263,14 @@
    "F1": {
     "r": "si",
     "cit": "le rétablissement de l'impôt sur la fortune (ISF)",
+    "it": "il ripristino dell'imposta sul patrimonio (ISF)",
     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
     "data": "2026-11-12"
    },
    "F2": {
     "r": "si",
     "cit": "nous taxerons les héritages les plus riches",
+    "it": "tasseremo le eredità più ricche",
     "url": "https://www.pcf.fr/fete_de_lhumanite_2026_discours_de_fabien_roussel",
     "data": "2026-09-15",
     "nota": "Discorso alla Fête de l'Humanité; esenterebbe le eredità sotto i 200.000 euro."
@@ -1136,12 +1278,14 @@
    "F3": {
     "r": "si",
     "cit": "la suppression de la flat tax (ou prélèvement forfaitaire unique), ainsi que par l'augmentation de l'impôt sur les grandes sociétés",
+    "it": "l'abolizione della flat tax (il prelievo forfettario unico) e l'aumento dell'imposta sulle grandi società",
     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
     "data": "2026-11-12"
    },
    "F5": {
     "r": "no",
     "cit": "Fabien Roussel propose de créer 500 000 postes de fonctionnaires.",
+    "it": "Fabien Roussel propone di creare 500.000 posti di dipendenti pubblici.",
     "url": "https://www.franceinfo.fr/elections/presidentielle/presidentielle-fabien-roussel-propose-la-mise-en-place-de-60-000-policiers-gendarmes-et-douaniers-de-proximite_8279156.html",
     "data": "2026-11-12",
     "nota": "Propone di aumentare il numero dei dipendenti pubblici."
@@ -1149,6 +1293,7 @@
    "I6": {
     "r": "si",
     "cit": "Il y a une injustice concernant les travailleurs qui sont en France. Il faut pouvoir les régulariser",
+    "it": "C'è un'ingiustizia verso i lavoratori che sono in Francia. Bisogna poterli regolarizzare",
     "url": "https://www.tf1info.fr/politique/direct-video-fabien-rousselinvite-de-lci-suivre-la-grande-confrontation-ce-mercredi-9-septembre-2026-2463278.html",
     "data": "2026-09-09",
     "nota": "Intervista a LCI riportata in diretta da TF1info."
@@ -1156,6 +1301,7 @@
    "P2": {
     "r": "si",
     "cit": "Il propose donc que la France sorte de l'OTAN, dont elle avait de nouveau rejoint le commandement militaire en 2009.",
+    "it": "Propone quindi che la Francia esca dalla NATO, di cui aveva riaderito al comando militare nel 2009.",
     "url": "https://www.fabienroussel2027.fr/pages/2nTpOs6CpWv9pXJo8U5Wg4/sortie-de-l-otan-et-arret-de-l-alignement-sur-les-etats-unis"
    }
   },
@@ -1163,6 +1309,7 @@
    "L2": {
     "r": "si",
     "cit": "Réindexer les pensions de retraite et les traitements des fonctionnaires sur l'inflation",
+    "it": "Reindicizzare all'inflazione le pensioni e gli stipendi dei dipendenti pubblici",
     "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Economie-et-finances-2026_12-15_-Livret.pdf",
     "data": "2026-12-15",
     "nota": "Riguarda solo pensioni e stipendi dei dipendenti pubblici."
@@ -1170,6 +1317,7 @@
    "L5": {
     "r": "si",
     "cit": "Augmenter le SMIC à 1 600 euros net (98 euros supplémentaires par mois)",
+    "it": "Aumentare lo SMIC a 1.600 euro netti (98 euro in più al mese)",
     "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Economie-et-finances-2026_12-15_-Livret.pdf",
     "data": "2026-12-15",
     "nota": "Compensato da un taglio dei contributi a carico dei lavoratori."
@@ -1177,6 +1325,7 @@
    "F2": {
     "r": "no",
     "cit": "Supprimer les droits de succession sur la résidence principale et sur les 100 premiers hectares de terres agricoles",
+    "it": "Abolire le imposte di successione sulla casa principale e sui primi 100 ettari di terreni agricoli",
     "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Economie-et-finances-2026_12-15_-Livret.pdf",
     "data": "2026-12-15",
     "nota": "Propone di ridurre le imposte di successione."
@@ -1184,6 +1333,7 @@
    "F3": {
     "r": "si",
     "cit": "Imposant le bénéfice consolidé des multinationales au prorata du chiffre d’affaires réalisé dans le pays",
+    "it": "Tassando l'utile consolidato delle multinazionali in proporzione al fatturato realizzato nel Paese",
     "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Economie-et-finances-2026_12-15_-Livret.pdf",
     "data": "2026-12-15",
     "nota": "Gettito previsto: 10 miliardi in cinque anni. Propone anche riduzioni dell'imposta sulle società legate all'azionariato dei dipendenti."
@@ -1191,6 +1341,7 @@
    "F4": {
     "r": "si",
     "cit": "il est possible d’économiser 40 milliards par an au terme des 5 ans",
+    "it": "è possibile risparmiare 40 miliardi all'anno al termine dei cinque anni",
     "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Economie-et-finances-2026_12-15_-Livret.pdf",
     "data": "2026-12-15",
     "nota": "Riguarda agenzie e livelli amministrativi; il documento elenca altri risparmi (frodi sociali, contributo all'Unione europea)."
@@ -1198,6 +1349,7 @@
    "F6": {
     "r": "si",
     "cit": "Baisser les impôts de production",
+    "it": "Ridurre le imposte di produzione",
     "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Economie-et-finances-2026_12-15_-Livret.pdf",
     "data": "2026-12-15",
     "nota": "Riduzioni mirate (imposte di produzione, IVA zero su 50 prodotti, contributi) accanto a imposte nuove; nessun saldo complessivo dichiarato."
@@ -1205,6 +1357,7 @@
    "I1": {
     "r": "si",
     "cit": "Créer des quotas d'étudiants étrangers par filière et par pays",
+    "it": "Creare quote di studenti stranieri per corso di studi e per Paese",
     "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Immigration-et-assimilation-2026_12-10_Livret.pdf",
     "data": "2026-12-10",
     "nota": "Quote per gli studenti e immigrazione per lavoro solo eccezionale quando la disoccupazione è alta."
@@ -1212,12 +1365,14 @@
    "I2": {
     "r": "si",
     "cit": "Supprimer le droit du sol via un référendum",
+    "it": "Abolire lo ius soli con un referendum",
     "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Immigration-et-assimilation-2026_12-10_Livret.pdf",
     "data": "2026-12-10"
    },
    "I4": {
     "r": "si",
     "cit": "Limiter strictement le regroupement familial",
+    "it": "Limitare rigorosamente il ricongiungimento familiare",
     "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Immigration-et-assimilation-2026_12-10_Livret.pdf",
     "data": "2026-12-10",
     "nota": "Nella premessa parla di «suspension du regroupement familial»."
@@ -1225,6 +1380,7 @@
    "I5": {
     "r": "si",
     "cit": "Conditionner l'accès aux aides sociales à une présence de 5 ans sur le territoire",
+    "it": "Subordinare l'accesso agli aiuti sociali a 5 anni di presenza sul territorio",
     "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Immigration-et-assimilation-2026_12-10_Livret.pdf",
     "data": "2026-12-10",
     "nota": "Propone anche di abolire le prestazioni non contributive per gli stranieri (RSA, assegni familiari, aiuti per l'alloggio)."
@@ -1232,32 +1388,38 @@
    "I6": {
     "r": "no",
     "cit": "supprimer la régularisation pour les étrangers en situation irrégulière",
+    "it": "abolire la regolarizzazione per gli stranieri in situazione irregolare",
     "url": "https://www.debout-la-france.fr/wp-content/uploads/2026/12/Immigration-et-assimilation-2026_12-10_Livret.pdf",
     "data": "2026-12-10"
    },
    "E3": {
     "r": "si",
     "cit": "Nous rétablirons la primauté du droit national sur le droit européen afin de ne plus subir la dérive supranationale.",
+    "it": "Ristabiliremo il primato del diritto nazionale sul diritto europeo, per non subire più la deriva sovranazionale.",
     "url": "https://www.debout-la-france.fr/projet/affaires-europeennes/"
    },
    "E4": {
     "r": "si",
     "cit": "Supprimer la contribution nette de la France",
+    "it": "Azzerare il contributo netto della Francia",
     "url": "https://www.debout-la-france.fr/projet/affaires-europeennes/"
    },
    "E5": {
     "r": "si",
     "cit": "Rétablir nos frontières nationales en sortant de l'espace Schengen.",
+    "it": "Ristabilire le nostre frontiere nazionali uscendo dallo spazio Schengen.",
     "url": "https://www.debout-la-france.fr/projet/affaires-europeennes/"
    },
    "E6": {
     "r": "si",
     "cit": "Organiser un référendum sur l'appartenance de la France à l'Union européenne.",
+    "it": "Indire un referendum sull'appartenenza della Francia all'Unione europea.",
     "url": "https://www.debout-la-france.fr/projet/affaires-europeennes/"
    },
    "P1": {
     "r": "no",
     "cit": "veulent couper court à toute forme de soutien",
+    "it": "vogliono troncare ogni forma di sostegno",
     "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
     "data": "2026-11-16",
     "nota": "La frase si riferisce insieme a Zemmour e a Dupont-Aignan."
@@ -1265,6 +1427,7 @@
    "P2": {
     "r": "si",
     "cit": "Sortir du commandement intégré de l’OTAN pour regagner notre indépendance militaire et stratégique",
+    "it": "Uscire dal comando integrato della NATO per riconquistare la nostra indipendenza militare e strategica",
     "url": "https://www.debout-la-france.fr/projet/defense/",
     "data": "2026-12-10",
     "nota": "Solo il comando integrato."
@@ -1274,6 +1437,7 @@
    "L2": {
     "r": "si",
     "cit": "Exigeons L'AUGMENTATION des salaires, des retraites et des pensions, le SMIC à 2 200 et leur INDEXATION sur l'inflation.",
+    "it": "Esigiamo L'AUMENTO dei salari, delle pensioni e degli assegni, lo SMIC a 2.200 e la loro INDICIZZAZIONE all'inflazione.",
     "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
     "data": "2026-11-03",
     "nota": "Volantino di Lutte ouvrière."
@@ -1281,6 +1445,7 @@
    "L5": {
     "r": "si",
     "cit": "Exigeons L'AUGMENTATION des salaires, des retraites et des pensions, le SMIC à 2 200 et leur INDEXATION sur l'inflation.",
+    "it": "Esigiamo L'AUMENTO dei salari, delle pensioni e degli assegni, lo SMIC a 2.200 e la loro INDICIZZAZIONE all'inflazione.",
     "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
     "data": "2026-11-03",
     "nota": "SMIC a 2.200 euro netti, secondo lo stesso volantino."
@@ -1288,6 +1453,7 @@
    "F6": {
     "r": "no",
     "cit": "Les politiciens qui proposent de baisser les taxes ou les cotisations sociales pour augmenter le salaire net nous tendent un piège",
+    "it": "I politici che propongono di ridurre le tasse o i contributi sociali per aumentare il salario netto ci tendono una trappola",
     "url": "https://www.lutte-ouvriere.org/portail/editoriaux/pouvoir-dachat-faut-augmenter-salaires-209689.html",
     "data": "2026-11-09",
     "nota": "Editoriale della candidata, che chiede invece un aumento generale dei salari."
@@ -1295,6 +1461,7 @@
    "I1": {
     "r": "no",
     "cit": "liberté de circulation et d'installation pour chaque être humain de cette planète",
+    "it": "libertà di circolazione e di insediamento per ogni essere umano di questo pianeta",
     "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure_caravane_2026-01_-_couleur.pdf",
     "data": "2026-06-25",
     "nota": "Opuscolo di Lutte ouvrière, il partito della candidata."
@@ -1302,6 +1469,7 @@
    "I5": {
     "r": "no",
     "cit": "Le Pen prétend s'attaquer au problème du logement en privant de toit, au nom de la «préférence nationale», des travailleurs immigrés",
+    "it": "Le Pen pretende di affrontare il problema della casa privando di un tetto, in nome della «preferenza nazionale», i lavoratori immigrati",
     "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/11/Depliant-NA-3nov.pdf",
     "data": "2026-11-03",
     "nota": "Volantino della candidata, che critica la «préférence nationale»."
@@ -1309,6 +1477,7 @@
    "I6": {
     "r": "si",
     "cit": "Régularisation de tous les sans-papiers",
+    "it": "Regolarizzazione di tutti i senza documenti",
     "url": "https://www.lutte-ouvriere.org/medias/document/fichiers/2026/06/brochure_caravane_2026-01_-_couleur.pdf",
     "data": "2026-06-25",
     "nota": "Opuscolo di Lutte ouvrière, il partito della candidata."
@@ -1318,35 +1487,41 @@
    "L2": {
     "r": "no",
     "cit": "Une désindexation des pensions de retraite supérieures à 2 500 euros par mois",
+    "it": "Una deindicizzazione delle pensioni superiori a 2.500 euro al mese",
     "url": "https://www.npolony.fr/projet/mesures",
     "nota": "Riguarda solo le pensioni sopra i 2.500 euro al mese."
    },
    "F1": {
     "r": "si",
     "cit": "5 milliards d’euros de recettes supplémentaires grâce à une réforme de la fiscalité des très hauts patrimoines et des héritages de plusieurs millions d’euros",
+    "it": "5 miliardi di euro di entrate in più grazie a una riforma della tassazione dei patrimoni molto alti e delle eredità di diversi milioni di euro",
     "url": "https://www.npolony.fr/projet/mesures",
     "nota": "Non cita l'ISF; esclude gli investimenti industriali e produttivi."
    },
    "F2": {
     "r": "si",
     "cit": "5 milliards d’euros de recettes supplémentaires grâce à une réforme de la fiscalité des très hauts patrimoines et des héritages de plusieurs millions d’euros",
+    "it": "5 miliardi di euro di entrate in più grazie a una riforma della tassazione dei patrimoni molto alti e delle eredità di diversi milioni di euro",
     "url": "https://www.npolony.fr/projet/mesures"
    },
    "F3": {
     "r": "si",
     "cit": "moins taxer le travail et la production et de faire davantage contribuer l’ensemble des revenus, notamment ceux du capital",
+    "it": "tassare meno il lavoro e la produzione e far contribuire di più l'insieme dei redditi, in particolare quelli da capitale",
     "url": "https://www.npolony.fr/projet/mesures",
     "nota": "Con una CSG a base ampia e un contributo sui guadagni dell'automazione che alimentano i dividendi."
    },
    "I4": {
     "r": "si",
     "cit": "Inspiré de la méthode danoise, ce grand plan reposera sur le conditionnement du regroupement familial",
+    "it": "Ispirato al metodo danese, questo grande piano si baserà sul condizionamento del ricongiungimento familiare",
     "url": "https://www.npolony.fr/projet/mesures",
     "nota": "Cinque anni di residenza e redditi da lavoro pari a due SMIC lordi."
    },
    "E5": {
     "r": "si",
     "cit": "Schengen renégocié, et la lutte contre les ghettos urbains",
+    "it": "Schengen rinegoziato, e la lotta contro i ghetti urbani",
     "url": "https://www.npolony.fr/projet/mesures",
     "data": "2026-12",
     "nota": "Esclude l'uscita dall'euro."
@@ -1354,6 +1529,7 @@
    "P1": {
     "r": "si",
     "cit": "nous devons aider l'Ukraine, renforcer l'Ukraine",
+    "it": "dobbiamo aiutare l'Ucraina, rafforzare l'Ucraina",
     "url": "https://www.youtube.com/watch?v=hR3W5Qgfc1w&t=723s",
     "data": "2026-11-24",
     "nota": "Dalla trascrizione automatica dell'intervista (minuto 12); il tipo di aiuto non è precisato."
@@ -1361,6 +1537,7 @@
    "P2": {
     "r": "no",
     "cit": "On ne sort pas du commandement intégré de l'OTAN",
+    "it": "Non usciamo dal comando integrato della NATO",
     "url": "https://www.youtube.com/watch?v=hR3W5Qgfc1w&t=768s",
     "data": "2026-11-24",
     "nota": "Dalla trascrizione automatica dell'intervista (minuto 12): giudica un errore il rientro del 2009, ma non ne uscirebbe."
@@ -1370,12 +1547,14 @@
    "F6": {
     "r": "si",
     "cit": "Récompenser l’effort, baisser les charges sur les salaires et protéger le pouvoir de vivre de tous les Français",
+    "it": "Premiare l'impegno, ridurre i contributi sui salari e proteggere il potere di vivere di tutti i francesi",
     "url": "https://www.riner2027.fr/",
     "nota": "Sito della campagna, senza cifre."
    },
    "P1": {
     "r": "no",
     "cit": "arrêtons de donner de l'argent que nous n'avons pas",
+    "it": "smettiamola di dare soldi che non abbiamo",
     "url": "https://www.lefigaro.fr/politique/fermer-le-robinet-referendum-avoirs-russes-ce-que-proposent-les-candidats-a-la-presidentielle-sur-la-guerre-en-ukraine-20261126",
     "data": "2026-11-26",
     "nota": "Dichiarazione all'AFP riportata dal Figaro; parla di aiuti in denaro."
