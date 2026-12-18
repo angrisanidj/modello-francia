@@ -1,7 +1,7 @@
 name: Aggiorna sondaggi
 on:
   schedule:
-    - cron: '17 7 * * *'
+    - cron: '17 7,17 * * *'   # due giri al giorno: 8:17 e 18:17 a Parigi d'inverno, un'ora dopo con l'ora legale
   workflow_dispatch:
     inputs:
       fase:
@@ -126,3 +126,58 @@ jobs:
         run: |
           echo "Le immagini per i social non si sono aggiornate: restano quelle di prima. Il resto e' aggiornato."
           exit 1
+  # Claude legge i documenti dei casi nuovi dell'avviso e propone le risposte in un commento.
+  # E' solo una proposta: il commento e' del bot, e applica.py registra solo i commenti di Daniele.
+  # Niente comandi ne' file fuori dalla sua cartella; pagine web solo dei siti in domini.txt (Commission e istituti).
+  controllo:
+    needs: aggiorna
+    if: always() && needs.aggiorna.result != 'skipped'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions:
+      contents: read
+      issues: write
+    defaults:
+      run: {shell: bash}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262   # v4
+        with: {ref: main}   # con i casi appena salvati dal lavoro precedente
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065   # v5
+        with: {python-version: '3.12'}
+      - name: Casi nuovi
+        id: casi
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HA_ACCESSO: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
+        run: |
+          N=$(gh issue list --label sondaggi --state open --json number -q '.[0].number')
+          [ -n "$N" ] || { echo "Nessun avviso aperto."; exit 0; }
+          if [ "$HA_ACCESSO" != true ]; then echo "::warning::Manca il segreto CLAUDE_CODE_OAUTH_TOKEN: l'avviso resta senza controllo automatico."; exit 0; fi
+          sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+          pip install -q -r requirements.txt
+          # i casi gia' controllati sono scritti in testa ai commenti del bot
+          gh issue view "$N" --json comments -q '.comments[]|select(.author.login=="github-actions")|.body' > /tmp/commenti.txt
+          python3 scripts/controllo.py prepara /tmp/controllo /tmp/commenti.txt
+          if [ -f /tmp/controllo/richiesta.md ]; then echo "avviso=$N" >> "$GITHUB_OUTPUT"; fi
+      - name: Claude legge i documenti
+        if: steps.casi.outputs.avviso
+        timeout-minutes: 30
+        working-directory: /tmp/controllo
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          npm install -g --silent @anthropic-ai/claude-code@2.1.345
+          claude -p --restricted --permission-mode dontAsk --strict-mcp-config --no-session-persistence --model opus \
+            --tools Read,Grep,Glob,WebSearch,WebFetch \
+            --allowedTools Read Grep Glob WebSearch $(sed 's/.*/WebFetch(domain:&)/' domini.txt) \
+            --json-schema "$(python3 "$GITHUB_WORKSPACE/scripts/controllo.py" schema)" --output-format json \
+            < richiesta.md > risposta.json \
+            || { echo "::error::Claude non ha risposto: $(jq -r '.result // empty' risposta.json 2>/dev/null | head -c 400)"; exit 1; }
+      - name: Commento nell'avviso
+        if: steps.casi.outputs.avviso
+        env:
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ steps.casi.outputs.avviso }}
+        run: |
+          python3 scripts/controllo.py commento /tmp/controllo /tmp/controllo/risposta.json
+          gh issue comment "$N" --body-file /tmp/controllo/commento.md
