@@ -1,5 +1,5 @@
 /* stile comune alla pagina pubblica e al pannello: stessa famiglia del modello Germania, con i colori della Francia */
-:root{color-scheme:dark;--bg:#0b1228;--card:#121b36;--su:#1a2646;--fg:#f4f6fc;--mut:#b4bfd9;--line:#2b3a66;--line2:#7a8ab5;--acc:#a9c1ff;--pieno:#f4f6fc;--bar:#338ced;--trk:#22305a;
+:root{color-scheme:dark;--pro:#5fd39a;--contro:#e5484d;--bg:#0b1228;--card:#121b36;--su:#1a2646;--fg:#f4f6fc;--mut:#b4bfd9;--line:#2b3a66;--line2:#7a8ab5;--acc:#a9c1ff;--pieno:#f4f6fc;--bar:#338ced;--trk:#22305a;
 --s1:#338ced;--s2:#e76624;--s3:#00a888;--s4:#d28e05;--s5:#e24d8b;--no:#7a8ab5;--alt:#aab4cc;--ok:#5bd06c;--att:#fbb315;--int:#ff8a80;--blu:#3558d4;--rosso:#e1000f;
 --serif:Newsreader,Georgia,"Times New Roman",serif;--sans:"Source Sans 3",system-ui,-apple-system,"Segoe UI",sans-serif}
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}

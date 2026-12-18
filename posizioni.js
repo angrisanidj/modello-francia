@@ -19,7 +19,7 @@ function griglie(P,C){
   const chiudi=()=>{clearTimeout(attesa);tip.hidden=true;tip.classList.remove('fissa');box.querySelectorAll('.pos[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));fissa=null};
   function apri(b){
     clearTimeout(attesa);const c=C.find(x=>x.id==b.dataset.c),d=P.temi.flatMap(t=>t.domande).find(x=>x.q==b.dataset.q),r=P.risposte[c.id]?.[d.q];
-    const n=[el('strong',c.nome),el('div',d.testo,'m'),el('div',r?ESITO[r.r]:'Non si esprime','es')];
+    const n=[el('strong',c.nome),el('div',d.testo,'m'),el('div',r?ESITO[r.r]:'Non si esprime','es '+(r?.r||'nd'))];
     if(r){const q=el('q',r.cit);q.lang=r.lingua||'fr';n.push(q);if(r.it){const t=el('p',null,'tr');t.append(el('span','Traduzione: ','m'),el('q',r.it));n.push(t)}if(r.nota)n.push(el('p',r.nota));const f=el('p','Fonte: ','m');f.append(ext(sito(r.url),r.url),', '+quando(r.data));n.push(f)}
     else n.push(el('p',`Non abbiamo trovato una posizione esplicita in programmi, siti della campagna, interviste o risposte scritte dal ${lungo(P.dal)}.`));
     tip.replaceChildren(...n);tip.hidden=false;box.querySelectorAll('.pos[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded','true');
@@ -203,19 +203,22 @@ async function immagineRisultato({ok,n,scelti,pari,pochi=[],solo=0}){
   return new Promise(ok=>cv.toBlob(ok,'image/png'))}
 // la stessa griglia in un'immagine 1080x1350 per i social, disegnata nel browser con le foto della pagina
 async function immagineGriglia(P,C,T){
-  await document.fonts?.ready;const S=getComputedStyle(document.documentElement),v=k=>S.getPropertyValue(k).trim(),V={bg:v('--bg'),card:v('--card'),fg:v('--fg'),mut:v('--mut'),line:v('--line'),line2:v('--line2'),acc:v('--acc')},SERIF=v('--serif'),SANS=v('--sans');
+  await document.fonts?.ready;const S=getComputedStyle(document.documentElement),v=k=>S.getPropertyValue(k).trim(),V={bg:v('--bg'),card:v('--card'),fg:v('--fg'),mut:v('--mut'),line:v('--line'),line2:v('--line2'),acc:v('--acc'),pro:v('--pro'),contro:v('--contro')},SERIF=v('--serif'),SANS=v('--sans');
   const W=1080,H=1350,M=72,cv=el('canvas'),x=cv.getContext('2d');cv.width=W;cv.height=H;
   const img=s=>new Promise(ok=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=s});
   const scrivi=(t,X,Y,f,c,al)=>{x.font=f;x.fillStyle=c;x.textAlign=al||'left';x.fillText(t,X,Y);x.textAlign='left'};
   const righe=(t,f,w)=>{x.font=f;const r=[];t.split(' ').forEach(p=>{const u=r.at(-1);if(u!=null&&x.measureText(u+' '+p).width<w)r[r.length-1]=u+' '+p;else r.push(p)});return r};
   const tondo=(i,cx,cy,r,col,c)=>{x.save();x.beginPath();x.arc(cx,cy,r+5,0,7);x.fillStyle=col;x.fill();x.beginPath();x.arc(cx,cy,r+1,0,7);x.fillStyle=V.bg;x.fill();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
     if(i)x.drawImage(i,cx-r,cy-r,2*r,2*r);else{x.fillStyle=V.card;x.fillRect(cx-r,cy-r,2*r,2*r);scrivi(c==TU?'Tu':c.nome.split(/[ -]/).map(q=>q[0]).join('').slice(0,2),cx,cy+6,`600 16px ${SANS}`,V.fg,'center')}x.restore()};
-  const segno=(r,cx,cy,k)=>{x.beginPath();if(r=='si'){x.arc(cx,cy,k,0,7);x.fillStyle=V.acc;x.fill()}else if(r=='no'){x.arc(cx,cy,k-1.5,0,7);x.strokeStyle=V.acc;x.lineWidth=3;x.stroke()}else{x.fillStyle=V.line2;x.fillRect(cx-8,cy-1.5,16,3)}};
+  const segno=(r,cx,cy,k)=>{const q=k/10;x.beginPath();x.lineCap=x.lineJoin='round';   // pieno verde con la spunta, anello rosso con la croce, trattino
+    if(r=='si'){x.arc(cx,cy,k,0,7);x.fillStyle=V.pro;x.fill();x.beginPath();x.moveTo(cx-4.5*q,cy+.3*q);x.lineTo(cx-1.5*q,cy+3.3*q);x.lineTo(cx+4.5*q,cy-3.1*q);x.strokeStyle=V.bg;x.lineWidth=2.6*q;x.stroke()}
+    else if(r=='no'){x.arc(cx,cy,k-1.25*q,0,7);x.strokeStyle=V.contro;x.lineWidth=2.5*q;x.stroke();x.beginPath();x.moveTo(cx-3.6*q,cy-3.6*q);x.lineTo(cx+3.6*q,cy+3.6*q);x.moveTo(cx+3.6*q,cy-3.6*q);x.lineTo(cx-3.6*q,cy+3.6*q);x.lineWidth=2.2*q;x.stroke()}
+    else{x.fillStyle=V.line2;x.fillRect(cx-8,cy-1.5,16,3)}x.lineCap='butt'};
   if(MIE.vedi&&mieRisposte())C=[TU,...C];
   const F=await Promise.all(C.map(c=>c.id=='faure'||c==TU?null:img(IMG+c.id+'.webp'))),Q=T.domande,n=Q.length;
   x.fillStyle=V.bg;x.fillRect(0,0,W,H);['#3558d4','#fff','#e1000f'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*W/3,0,W/3+1,12)});
   scrivi('PRESIDENZIALI 2027 · CHI PROPONE COSA',M,78,`700 22px ${SANS}`,V.acc);scrivi(T.t,M,150,`600 66px ${SERIF}`,V.fg);
-  let lx=M;const ly=200;x.font=`400 24px ${SANS}`;[['si','Lo propone'],['no','Lo respinge'],['nd','Non si esprime']].forEach(([r,s])=>{segno(r,lx+12,ly-8,11);scrivi(s,lx+32,ly,`400 24px ${SANS}`,V.mut);x.font=`400 24px ${SANS}`;lx+=x.measureText(s).width+80});
+  let lx=M;const ly=200;x.font=`400 24px ${SANS}`;[['si','Lo propone'],['no','Lo respinge'],['nd','Non si esprime']].forEach(([r,s])=>{segno(r,lx+12,ly-8,12);scrivi(s,lx+32,ly,`400 24px ${SANS}`,V.mut);x.font=`400 24px ${SANS}`;lx+=x.measureText(s).width+80});
     // intestazioni: con sette o otto colonne una parola troppo lunga va a capo con il trattino, in sillaba (Regolariz-zare);
   // una riga che non entra lo stesso (gia' spezzata nei dati) rimpicciolisce il carattere solo nella sua colonna
   const voc=c=>/[aeiouàèéìòù]/i.test(c||''),spezza=(p,f,w)=>{x.font=f;if(x.measureText(p).width<=w)return[p];let k=0;
@@ -229,7 +232,7 @@ async function immagineGriglia(P,C,T){
   x.fillStyle=V.line2;x.fillRect(M,y0+hT,W-2*M,1);
   C.forEach((c,k)=>{const y=y0+hT+h*k+h/2;if(k%2==0){x.fillStyle=V.card;x.fillRect(M-12,y-h/2,W-2*M+24,h)}
     tondo(F[k],M+20,y,Math.min(17,h/2-8),c==TU?V.acc:COL[c.id]?v(COL[c.id]):V.line2,c);scrivi(c.nome,M+48,y+7,`600 21px ${SANS}`,c==TU?V.acc:V.fg);
-    Q.forEach((d,i)=>segno(c==TU?MIE.R[d.q]:P.risposte[c.id]?.[d.q]?.r,X0+w*i+w/2,y,11))});
+    Q.forEach((d,i)=>segno(c==TU?MIE.R[d.q]:P.risposte[c.id]?.[d.q]?.r,X0+w*i+w/2,y,14))});
   if(C[0]==TU){x.fillStyle=V.acc;x.fillRect(M-12,y0+hT+h-1,W-2*M+24,2)}
   const p=Q.findIndex((d,i)=>i&&d.q[0]!=Q[i-1].q[0]);if(p>0){x.fillStyle=V.line2;x.fillRect(X0+w*p,y0+20,1,hT-20+h*C.length)}
   let yy=yf;fr.forEach(l=>{scrivi(l,M,yy,ff,V.mut);yy+=28});
