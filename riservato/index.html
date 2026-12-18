@@ -10,6 +10,7 @@
 <h1>Come sta andando il modello</h1><p class="m" id="agg"></p><button id="esci" type="button">Dimentica la chiave in questo browser</button>
 <section id="stato"><h2>Previsione del primo turno</h2><p id="pro"></p><ul class="k" id="cond"></ul><div id="az"></div><p class="m" id="esito" role="status"></p></section>
 <section id="svolta" hidden><h2>Segnali di svolta</h2><p class="m">Dove i sondaggi si stanno allontanando da quello che il modello prevedeva un mese fa. Un segnale dice dove guardare, non cambia i numeri: in passato circa due su cinque erano falsi allarmi.</p><div id="svo"></div>
+<h3 style="margin-top:20px">Modello ombra: la media reattiva</h3><p class="m">Una media che segue più in fretta i sondaggi quando la campagna si muove più del solito. Sul passato non ha superato la prova, quindi non entra nella previsione: serve solo come avviso, che scatta se si stacca di almeno 1,5 punti dalla media ufficiale per uno dei primi cinque o se cambia i primi due.</p><p class="m" id="omt"></p><div id="omb"></div>
 <h3 style="margin-top:20px">Chiedi un'analisi a Claude</h3><p class="m">La richiesta è già pronta, con i dati di oggi. Copiala e incollala in una conversazione nuova, meglio con la ricerca sul web attiva. Contiene anche le previsioni riservate.</p><button id="copia">Copia la richiesta</button> <span class="m" id="copiato" role="status"></span><details><summary>Leggi la richiesta</summary><pre id="pr"></pre></details></section>
 <h2>Consigli</h2><p class="m">Il modello non si modifica da solo: qui trovi cosa si vede nei dati e cosa conviene fare.</p><div id="cons"></div>
 <h2>La previsione completa</h2><div class="f"><label>Scenario<select id="sc"></select></label><label>Candidato RN<select id="rn"></select></label></div>
@@ -63,6 +64,9 @@ function mostra(J){
   $('cons').replaceChildren(...J.consigli.map(c=>{const d=el('div',null,'c '+c.livello);d.append(el('span',ET[c.livello],'tag'),el('h3',c.titolo),el('p',c.perche));if(c.proposta)d.append(el('p',c.proposta,'m'));return d}));
   if(J.prompt){$('svolta').hidden=false;$('pr').textContent=J.prompt;
     $('svo').replaceChildren(...(J.svolte.length?J.svolte.map(a=>{const d=el('div',null,'c attenzione');d.append(el('span','● Segnale','tag'),el('h3',a.titolo),el('p',a.testo));return d}):[el('p','Nessun segnale in questo momento.')]));
+    const o=J.ombra;$('omb').replaceChildren();
+    $('omt').textContent=o?`Nell'ultimo mese la media si è spostata di ${num(o.vol30)} punti, contro ${num(o.mediana)} in un'elezione tipica a ${quanti(o.giorni,'giorno','giorni')} dal voto: la media reattiva segue i sondaggi ${num(o.fattore)} volte più in fretta. ${o.avviso?'Avviso attivo.':'Nessun avviso.'}`:'Oggi non è calcolato.';
+    if(o)tabella($('omb'),['Candidato','Media ufficiale','Media reattiva','Differenza'],Object.keys(o.ufficiale).map(c=>[n[c],num(o.ufficiale[c]),num(o.ombra[c]),(o.ombra[c]>=o.ufficiale[c]?'+':'')+num(o.ombra[c]-o.ufficiale[c])]));
     $('copia').onclick=async()=>{try{await navigator.clipboard.writeText(J.prompt);$('copiato').textContent='Copiata.'}catch{const s=getSelection(),r=document.createRange();$('pr').parentElement.open=true;r.selectNodeContents($('pr'));s.removeAllRanges();s.addRange(r);$('copiato').textContent='Il testo è selezionato: copialo a mano.'}}}
   const ok=J.condizioni.filter(c=>c.ok).length;
   const tutte=ok==J.condizioni.length,F=J.fase.fase;
