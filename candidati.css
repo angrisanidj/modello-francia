@@ -37,3 +37,26 @@ html{scroll-padding-top:0}
 .gtip q{display:block;margin:6px 0 0;font-style:italic;quotes:"«" "»"}.gtip .tr{margin:4px 0 0}.gtip .tr q{display:inline;margin:0;font-style:normal}.gtip p{margin:6px 0 0}.gtip a{overflow-wrap:anywhere}
 @media(hover:hover){.pos:hover{background:var(--su)}}
 @media(max-width:560px){.scorri{display:block;margin:10px 0 0}.griglia thead th:first-child{width:118px}.griglia tbody th{font-size:14px;padding:4px 6px}.chi-r{gap:8px}.chi-r .nl{display:none}.chi-r .nc{display:inline}.chi-r .foto{width:26px;height:26px}.griglia thead th{font-size:12.5px}}
+/* «Con chi sei più d'accordo?» */
+.qtema h3{margin:26px 0 4px;font-family:var(--serif);font-size:21px}.qlista{list-style:none;margin:0;padding:0}
+.qd{padding:14px 0;border-top:1px solid var(--line)}.qd p{margin:0 0 10px}.qn{color:var(--mut)}.qd .gr button{min-width:64px}
+.qpeso{display:inline-flex;align-items:center;gap:8px;margin:10px 0 0;font-size:14px;color:var(--mut);cursor:pointer}.qpeso input{width:18px;height:18px;accent-color:var(--acc);margin:0}
+#qris{margin:24px 0 0}#qris>.m{margin:4px 0 12px}#qris .bot{margin:16px 0 0}
+.qr{border-top:1px solid var(--line)}.qr summary{display:grid;grid-template-columns:auto 1fr auto;gap:6px 12px;align-items:center;padding:12px 0;cursor:pointer;list-style:none}.qr summary::-webkit-details-marker{display:none}
+.qr .foto{width:40px;height:40px;grid-row:span 2;box-shadow:0 0 0 2px var(--bg),0 0 0 3px var(--c,var(--line2))}.qr summary div{display:flex;flex-direction:column;min-width:0}.qr summary .m{font-size:14px}.qr summary b{font-size:20px}
+.qbar{grid-column:2/4;height:8px;background:var(--line);border-radius:4px;overflow:hidden}.qbar i{display:block;height:100%;background:var(--c,var(--acc));border-radius:0 4px 4px 0}
+.qr ul{list-style:none;margin:0 0 14px;padding:0 0 0 52px;font-size:14.5px}.qr li{margin:4px 0}.qr li.no{color:var(--mut)}.qs{font-weight:700}.qr li.si .qs{color:var(--acc)}
+.qpochi{margin:14px 0 0}
+@media(hover:hover){.qr summary:hover strong{color:var(--acc)}}
+@media(max-width:560px){.qr ul{padding-left:0}}
+.qscelta{margin:18px 0 6px}.qscelta h3{font-family:var(--serif);font-size:21px;margin:0 0 4px}.qscelta .m{margin:0 0 10px}
+.qpt{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0 0 8px;padding:0 0 0 52px;font-size:14px;color:var(--mut)}
+@media(max-width:560px){.qpt{padding-left:0}}
+/* la riga del lettore nella griglia e il risultato del questionario */
+#gmia{margin:14px 0 0}.griglia tbody tr.mia th,.griglia tbody tr.mia{background:var(--su)}.griglia tr.mia th,.griglia tr.mia td{border-bottom:2px solid var(--acc)}.griglia tr.mia .nl,.griglia tr.mia .nc{color:var(--acc)}
+.griglia .pos:not(button){cursor:default}.foto.tu{display:inline-grid;place-items:center;border-radius:50%;background:var(--card);color:var(--acc);font-weight:700;--c:var(--acc)}
+.qtop{display:grid;grid-template-columns:auto 1fr auto;gap:4px 22px;align-items:center;padding:18px 20px;margin:0 0 16px;background:var(--su);border-radius:8px;border-left:5px solid var(--c,var(--acc))}
+.qtop .foto{width:96px;height:96px;grid-row:span 2;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--c,var(--line2))}.qtop>div{display:flex;flex-direction:column;min-width:0}
+.qtop .qk{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}.qtop strong{font:600 28px/1.15 var(--serif)}.qtop b{font-size:46px;line-height:1;color:var(--acc)}.qtop .qsotto{grid-column:2/4}
+.qaz{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}#qris>h3{margin:22px 0 2px}
+@media(max-width:560px){.qtop{grid-template-columns:auto 1fr;padding:14px}.qtop .foto{width:64px;height:64px;grid-row:auto}.qtop b{grid-column:1/3;font-size:38px}.qtop .qsotto{grid-column:1/3}.qtop strong{font-size:23px}}
