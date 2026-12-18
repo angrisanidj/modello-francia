@@ -26,7 +26,7 @@ prima del test retrospettivo del punto 5."""
 import argparse,collections as C,csv,datetime as dt,json,math,sys
 from processi import processi
 import numpy as np,media as M,secondo as Z
-from storico import VOTO
+from storico import RITARDO,VOTO
 D=M.D;OUT=M.Q/'cache'/'simulazione';CAL=json.loads((D/'calendario.json').read_text(encoding='utf-8'));VOTO27,BALL27=(dt.date.fromisoformat(CAL[k]) for k in('primo','secondo'));PRIMO=D/'primo_turno_2027.csv'
 GIORNI=Z.GIORNI;SOGLIA=4.;GDL=8                          # gradi di liberta' fissi: cinque elezioni non bastano a stimarli
 PS17={'valls','montebourg','peillon','hamon','hollande'}                        # 2017: fino alle primarie di gennaio il PS ha un candidato qualunque
@@ -42,7 +42,9 @@ def carica(anno,fine,giorni=200):
         if int(r['anno'])!=anno or r['tour']!='1':continue
         if r['institut']=='Risultato':R[r['candidat_id']]=float(r['score']);continue
         a,b=map(dt.date.fromisoformat,(r['terrain_debut'],r['terrain_fin']))
-        if b>fine or (fine-b).days>giorni:continue
+        uscita=b+dt.timedelta(RITARDO.get(anno,0))                              # noto solo dopo la pubblicazione
+        if anno<2002 and uscita>VOTO[anno]-dt.timedelta(8):continue              # prima del 2002 niente sondaggi nella settimana del voto
+        if uscita>fine or (fine-b).days>giorni:continue
         p=P.setdefault(r['sondage_id'],dict(id=r['sondage_id'],ist=r['institut'],dal=a,al=b,t=a.toordinal()+(b-a).days/2,ip=C.OrderedDict(),n=int(r['echantillon'] or 1000)))
         p['ip'].setdefault(r['configuration'],{})[r['candidat_id']]=float(r['score'])
     for p in P.values():

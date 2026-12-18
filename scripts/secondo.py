@@ -10,7 +10,7 @@
 Misurato sulle presidenziali 2002-2022."""
 import collections as C,csv,datetime as dt,math
 import numpy as np,media as M
-from storico import VOTO,VOTO2
+from storico import RITARDO,VOTO,VOTO2
 D=M.D;GDL=8;RN=('le-pen','bardella')
 FORZA=12.;COPPIA=8.                                                             # scarti tipici di partenza: forza di un candidato, particolarita' di una coppia
 GIORNI=(2,8,15,30,45,60,75,90,105,120)
@@ -25,7 +25,7 @@ def storici(anno,fine,giorni=200):
         if int(r['anno'])!=anno or r['tour']!='2':continue
         if r['institut']=='Risultato':R[r['candidat_id']]=float(r['score']);continue
         a,b=map(dt.date.fromisoformat,(r['terrain_debut'],r['terrain_fin']))
-        if b<=fine and (fine-b).days<=giorni:H.setdefault((r['sondage_id'],r['configuration']),dict(ist=r['institut'],t=a.toordinal()+(b-a).days/2,al=b,base=max(300,min(4000,int(r['echantillon'] or 1000))*.6),fatt=1.5,y={}))['y'][r['candidat_id']]=float(r['score'])
+        if b+dt.timedelta(RITARDO.get(anno,0))<=fine and (fine-b).days<=giorni:H.setdefault((r['sondage_id'],r['configuration']),dict(ist=r['institut'],t=a.toordinal()+(b-a).days/2,al=b,base=max(300,min(4000,int(r['echantillon'] or 1000))*.6),fatt=1.5,y={}))['y'][r['candidat_id']]=float(r['score'])
     return per_coppia(H),R
 def per_coppia(H):
     P=C.defaultdict(dict)

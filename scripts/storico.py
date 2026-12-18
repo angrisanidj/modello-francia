@@ -4,11 +4,22 @@
 Servono a misurare quanto sbagliano i sondaggi francesi a una certa distanza dal voto, e al test retrospettivo.
 Non sono verificati sulle schede della Commission des sondages: e' un dato statistico d'insieme, non una fonte per il singolo sondaggio.
 Si lancia a mano: le pagine non cambiano quasi piu'. Le ipotesi che non sommano a circa 100 si scartano e si elencano.
+Correzioni del 18 dicembre 2026 (controllo riga per riga con le pagine in inglese):
+- la pagina francese del 2012 si ferma al 17 aprile; i sondaggi mancanti degli ultimi dieci giorni (9 nel 2012, 4 nel 2007, 2 nel 2017,
+  piu' 6 ballottaggi) stanno in dati/storico_aggiunte.csv, presi dalle pagine inglesi «Opinion polling for the ANNO French presidential
+  election»; non si aggiunge un'onda a rotazione che condivide il campione con un sondaggio gia' presente.
+- le date non hanno lo stesso significato in tutti gli anni: 2002, 2017, 2022 (e 1981-1995) sono le date di rilevazione, 2007 e 2012 quasi
+  sempre quelle di pubblicazione. Un sondaggio si conta noto dal giorno dopo la fine della rilevazione (RITARDO, mediana misurata nel
+  2007 e nel 2012), cosi' il test non usa sondaggi prima che fossero pubblicati.
+- fino al 2002 (legge del 19 luglio 1977) era vietato pubblicare sondaggi nella settimana prima del voto: per 1981-1995 simula.carica
+  ignora quelli che sarebbero usciti dopo il sabato di otto giorni prima (5 sondaggi di storico_vecchie.csv); dal 2002 il divieto
+  riguarda solo la vigilia e il giorno del voto, gia' fuori dal test (che arriva a 2 giorni).
 Fonte: Wikipedia, CC BY-SA 4.0."""
 import collections as C,csv,datetime as dt,json,re,sys
 from urllib.parse import quote
 from aggiorna import D,K,MESI,Tabelle,curl,griglia,na
 VOTO={2002:dt.date(2002,4,21),2007:dt.date(2007,4,22),2012:dt.date(2012,4,22),2017:dt.date(2017,4,23),2022:dt.date(2022,4,10)}
+RITARDO={2002:1,2017:1,2022:1,1981:1,1988:1,1995:1}                      # giorni tra fine rilevazione e pubblicazione (vedi sopra)
 VOTO2={2002:dt.date(2002,5,5),2007:dt.date(2007,5,6),2012:dt.date(2012,5,6),2017:dt.date(2017,5,7),2022:dt.date(2022,4,24)}
 URL="https://fr.wikipedia.org/w/api.php?action=parse&prop=text%7Crevid&redirects=1&format=json&formatversion=2&page="
 ISTITUTI=[('ifop','Ifop'),('ipsos','Ipsos'),('sofres','Sofres'),('kantar','Sofres'),('harris','Harris'),('opinion ?way','OpinionWay'),('bva','BVA'),('csa','CSA'),('elabe','Elabe'),('odoxa','Odoxa'),('lh2','LH2'),('cluster','Cluster17')]
@@ -99,6 +110,9 @@ def main():
         for k in(1,2):
             z=[v for q,v in ids.items() if q[0]==k];print(f"{anno}, turno {k} (revisione {rev}): {len(z)} sondaggi, {sum(len(v[1]) for v in z)} ipotesi; risultato {' '.join(f'{c} {x:g}' for c,x in sorted(R[k].items(),key=lambda x:-x[1])[:4])}, somma {sum(R[k].values()):.2f}")
         for s in scarti:print('   scartata:',*s)
+    with (D/'storico_aggiunte.csv').open(encoding='utf-8') as f:agg=list(csv.reader(f))[1:]
+    print(f'aggiunti dalle pagine inglesi: {len({r[2] for r in agg})} sondaggi')
+    righe+=agg
     with (D/'storico.csv').open('w',newline='',encoding='utf-8') as f:
         w=csv.writer(f);w.writerow('anno,tour,sondage_id,institut,terrain_debut,terrain_fin,echantillon,configuration,candidat_id,score'.split(','));w.writerows(righe)
 if __name__=='__main__':main()

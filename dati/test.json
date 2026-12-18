@@ -1,6 +1,6 @@
 {
  "punteggi": {
-  "cm": -1.18,
+  "cm": -1.21,
   "cs": -1.67,
   "vm": -0.5,
   "vs": -0.93
@@ -8,8 +8,8 @@
  "copertura": {
   "1": {
    "50": 51,
-   "80": 77,
-   "90": 86
+   "80": 76,
+   "90": 87
   },
   "2": {
    "50": 90,
@@ -19,50 +19,50 @@
  },
  "per_elezione": {
   "2002": {
-   "cm": -3.4,
+   "cm": -3.51,
    "cs": -5.03,
-   "vm": -0.64,
+   "vm": -0.63,
    "vs": -2.27,
-   "copertura": 83
+   "copertura": 84
   },
   "2007": {
-   "cm": -0.29,
+   "cm": -0.3,
    "cs": -0.56,
    "vm": -0.54,
    "vs": -0.5,
-   "copertura": 98
+   "copertura": 100
   },
   "2012": {
-   "cm": -0.34,
+   "cm": -0.35,
    "cs": -0.56,
-   "vm": -0.41,
+   "vm": -0.42,
    "vs": -0.34,
    "copertura": 100
   },
   "2017": {
-   "cm": -1.15,
+   "cm": -1.13,
    "cs": -1.17,
-   "vm": -0.74,
+   "vm": -0.72,
    "vs": -1.2,
-   "copertura": 100
+   "copertura": 98
   },
   "2022": {
-   "cm": -0.73,
+   "cm": -0.74,
    "cs": -1.02,
-   "vm": -0.2,
+   "vm": -0.19,
    "vs": -0.34,
    "copertura": 60
   }
  },
  "errore": [
-  4.48,
-  4.15
+  4.5,
+  4.17
  ],
  "righe": [
   {
    "giorni": 2,
    "2002": {
-    "coppia": 5,
+    "coppia": 4,
     "vince": 48,
     "semplice": false
    },
@@ -77,59 +77,59 @@
     "semplice": true
    },
    "2017": {
-    "coppia": 51,
+    "coppia": 49,
     "vince": 79,
     "semplice": true
    },
    "2022": {
-    "coppia": 95,
-    "vince": 93,
+    "coppia": 94,
+    "vince": 95,
     "semplice": true
    }
   },
   {
    "giorni": 8,
    "2002": {
-    "coppia": 4,
+    "coppia": 3,
     "vince": 47,
     "semplice": false
    },
    "2007": {
-    "coppia": 75,
+    "coppia": 74,
     "vince": 61,
     "semplice": true
    },
    "2012": {
     "coppia": 94,
-    "vince": 85,
+    "vince": 84,
     "semplice": true
    },
    "2017": {
-    "coppia": 45,
+    "coppia": 47,
     "vince": 70,
     "semplice": true
    },
    "2022": {
-    "coppia": 93,
-    "vince": 96,
+    "coppia": 92,
+    "vince": 98,
     "semplice": true
    }
   },
   {
    "giorni": 15,
    "2002": {
-    "coppia": 3,
-    "vince": 48,
+    "coppia": 2,
+    "vince": 49,
     "semplice": false
    },
    "2007": {
-    "coppia": 69,
+    "coppia": 68,
     "vince": 58,
     "semplice": true
    },
    "2012": {
-    "coppia": 89,
-    "vince": 75,
+    "coppia": 88,
+    "vince": 74,
     "semplice": true
    },
    "2017": {
@@ -147,26 +147,26 @@
    "giorni": 30,
    "2002": {
     "coppia": 2,
-    "vince": 51,
+    "vince": 52,
     "semplice": false
    },
    "2007": {
-    "coppia": 59,
+    "coppia": 58,
     "vince": 53,
     "semplice": true
    },
    "2012": {
-    "coppia": 80,
-    "vince": 69,
+    "coppia": 79,
+    "vince": 68,
     "semplice": true
    },
    "2017": {
-    "coppia": 72,
-    "vince": 83,
+    "coppia": 71,
+    "vince": 82,
     "semplice": true
    },
    "2022": {
-    "coppia": 66,
+    "coppia": 63,
     "vince": 98,
     "semplice": true
    }
@@ -179,22 +179,22 @@
     "semplice": false
    },
    "2007": {
-    "coppia": 60,
+    "coppia": 59,
     "vince": 54,
     "semplice": true
    },
    "2012": {
-    "coppia": 71,
-    "vince": 68,
+    "coppia": 70,
+    "vince": 67,
     "semplice": true
    },
    "2017": {
-    "coppia": 60,
-    "vince": 75,
+    "coppia": 59,
+    "vince": 74,
     "semplice": true
    },
    "2022": {
-    "coppia": 41,
+    "coppia": 43,
     "vince": 89,
     "semplice": true
    }
@@ -202,27 +202,27 @@
   {
    "giorni": 60,
    "2002": {
-    "coppia": 3,
+    "coppia": 4,
     "vince": 58,
     "semplice": false
    },
    "2007": {
-    "coppia": 75,
-    "vince": 64,
+    "coppia": 74,
+    "vince": 63,
     "semplice": true
    },
    "2012": {
-    "coppia": 66,
-    "vince": 62,
+    "coppia": 65,
+    "vince": 61,
     "semplice": true
    },
    "2017": {
-    "coppia": 34,
-    "vince": 45,
+    "coppia": 37,
+    "vince": 48,
     "semplice": true
    },
    "2022": {
-    "coppia": 39,
+    "coppia": 38,
     "vince": 82,
     "semplice": true
    }
@@ -235,13 +235,13 @@
     "semplice": false
    },
    "2007": {
-    "coppia": 80,
+    "coppia": 79,
     "vince": 64,
     "semplice": true
    },
    "2012": {
-    "coppia": 60,
-    "vince": 58,
+    "coppia": 59,
+    "vince": 57,
     "semplice": true
    },
    "2017": {
@@ -251,7 +251,7 @@
    },
    "2022": {
     "coppia": 37,
-    "vince": 76,
+    "vince": 77,
     "semplice": true
    }
   },
@@ -263,13 +263,13 @@
     "semplice": false
    },
    "2007": {
-    "coppia": 86,
+    "coppia": 85,
     "vince": 57,
     "semplice": true
    },
    "2012": {
-    "coppia": 55,
-    "vince": 55,
+    "coppia": 54,
+    "vince": 54,
     "semplice": true
    },
    "2017": {
@@ -278,8 +278,8 @@
     "semplice": false
    },
    "2022": {
-    "coppia": 35,
-    "vince": 72,
+    "coppia": 34,
+    "vince": 73,
     "semplice": true
    }
   },
@@ -291,41 +291,41 @@
     "semplice": false
    },
    "2007": {
-    "coppia": 86,
+    "coppia": 85,
     "vince": 53,
     "semplice": true
    },
    "2012": {
-    "coppia": 59,
+    "coppia": 58,
     "vince": 54,
     "semplice": true
    },
    "2017": {
-    "coppia": 12,
-    "vince": 25,
+    "coppia": 13,
+    "vince": 27,
     "semplice": false
    },
    "2022": {
     "coppia": 23,
-    "vince": 63,
+    "vince": 64,
     "semplice": false
    }
   },
   {
    "giorni": 120,
    "2002": {
-    "coppia": 3,
-    "vince": 55,
+    "coppia": 4,
+    "vince": 54,
     "semplice": false
    },
    "2007": {
-    "coppia": 82,
-    "vince": 54,
+    "coppia": 81,
+    "vince": 53,
     "semplice": true
    },
    "2012": {
-    "coppia": 57,
-    "vince": 55,
+    "coppia": 56,
+    "vince": 54,
     "semplice": true
    },
    "2017": {
