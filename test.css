@@ -92,5 +92,5 @@ main{padding-bottom:96px}
   #intro{max-width:none}.qavv{max-width:none}
   header>.qregole{margin:22px 0 14px;max-width:none;padding:6px 20px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
   .qregole>summary{min-height:40px}.qregole p{font-size:14.5px;line-height:1.45;margin:6px 0}
-  #qdom,#qris,.qnota{max-width:920px}
+  main>*,#qdom,#qris,.qnota{max-width:920px}   /* anche griglia, fonti, altre pagine e piede */
   .qd{grid-template-columns:minmax(0,1fr) auto}}
