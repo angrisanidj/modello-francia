@@ -1,5 +1,7 @@
 // pagina del test «Con chi sei più d'accordo?»: domande e posizioni da dati/posizioni.json, candidati da dati/candidati.json.
 // Griglia, questionario e immagini stanno in posizioni.js (comune con la pagina dei candidati). Qui la riga «Le tue risposte» e' accesa da subito.
+// sul computer le regole stanno in un riquadro accanto al titolo, aperto da subito; sul telefono restano chiuse
+if(matchMedia('(min-width:900px)').matches)document.getElementById('regole').open=true;
 Promise.all([prendi('dati/candidati.json'),prendi('dati/posizioni.json'),prendi('dati/pubblico.json').catch(()=>null)]).then(([D,P,J])=>{
   const C=D.candidati,A=J?.medie?.[J.riferimento]||{};
   TOT=P.temi.reduce((s,t)=>s+t.domande.length,0);document.querySelectorAll('.nq').forEach(e=>e.textContent=TOT);dateVoto(J?.calendario);

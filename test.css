@@ -84,3 +84,13 @@ main{padding-bottom:96px}
 .qfiltro{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 18px}.qfiltro .qk{margin:0;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .qfiltro .gr{gap:6px}.qfiltro .gr button{min-height:44px;padding:8px 14px}
 @media(max-width:560px){.qfiltro .gr{width:100%;display:grid;grid-template-columns:1.25fr 1fr}.qfiltro .gr button{line-height:1.2}}
+/* computer: tutta la pagina larga quanto le domande (920 px). L'apertura va su due colonne, con le regole in un riquadro a destra
+   aperto da subito; domande, risultato e nota finiscono sulla stessa linea */
+@media(min-width:900px){
+  header{display:grid;grid-template-columns:minmax(0,1fr) 400px;column-gap:40px;max-width:920px;align-items:start}
+  header>#stato,header>noscript{grid-column:1/-1}
+  #intro{max-width:none}.qavv{max-width:none}
+  header>.qregole{margin:22px 0 14px;max-width:none;padding:6px 20px 10px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+  .qregole>summary{min-height:40px}.qregole p{font-size:14.5px;line-height:1.45;margin:6px 0}
+  #qdom,#qris,.qnota{max-width:920px}
+  .qd{grid-template-columns:minmax(0,1fr) auto}}

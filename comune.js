@@ -73,11 +73,15 @@ function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia}={}){
   const passo=max-min>50?20:10;
   for(let v=min;v<=max;v+=passo)s.append(sv('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--line)'}),sv('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},v+(v+passo>max?'%':'')));
   const n=Math.min(date.length,W<500?3:6);
-  for(let i=0;i<n;i++){const k=n>1?Math.round(i*(date.length-1)/(n-1)):0;s.append(sv('text',{x:x(t[k]),y:H-6,'text-anchor':i?'middle':'start'},gm(date[k])))}
-  punti.forEach(q=>s.append(sv('circle',{cx:x(+new Date(q.d+'T12:00')),cy:y(q.v),r:W<500?2.1:2.6,fill:colore(q.c),opacity:W<500?.4:.5})));
+  // le date sull'asse sono equidistanti nel tempo, non nell'elenco: l'andamento e' rado all'inizio e quotidiano alla fine
+  for(let i=0;i<n;i++){const v=n>1?t[0]+Math.round(i*(t.at(-1)-t[0])/(n-1)/864e5)*864e5:t[0];s.append(sv('text',{x:x(v),y:H-6,'text-anchor':i?'middle':'start'},gm(new Date(v).toISOString().slice(0,10))))}
+  // i punti dei sondaggi schiariscono quando sono piu' fitti di oggi sul telefono (1,75 per pixel): ad aprile, con quattro sondaggi al giorno, coprirebbero le linee
+  const fitto=Math.min(1,Math.sqrt(1.75*Math.max(1,W-L-R)/Math.max(1,punti.length)));
+  punti.forEach(q=>s.append(sv('circle',{cx:x(+new Date(q.d+'T12:00')),cy:y(q.v),r:(W<500?2.1:2.6)*(fitto<.6?.8:1),fill:colore(q.c),opacity:(W<500?.4:.5)*fitto})));
   const capi=[];
   ids.forEach(c=>{
     let d='',p=false;serie[c].forEach((v,i)=>{if(v==null){p=false;return}d+=(p?'L':'M')+x(t[i]).toFixed(1)+' '+y(v).toFixed(1);p=true});
+    if(punti.length)s.append(sv('path',{d,fill:'none',stroke:'var(--card)','stroke-width':5,opacity:.6,'stroke-linejoin':'round','stroke-linecap':'round'}));   // un bordo scuro stacca la linea dai punti
     s.append(sv('path',{d,fill:'none',stroke:colore(c),'stroke-width':2,'stroke-dasharray':TRATTO[c]||'none','stroke-linejoin':'round','stroke-linecap':'round'}));
     const v=serie[c].at(-1);if(v!=null){s.append(sv('circle',{cx:x(t.at(-1)),cy:y(v),r:4,fill:colore(c),stroke:'var(--bg)','stroke-width':2}));capi.push({c,v,y:y(v)})}});
   capi.sort((a,b)=>a.y-b.y);for(let i=1;i<capi.length;i++)capi[i].y=Math.max(capi[i].y,capi[i-1].y+15);

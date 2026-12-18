@@ -49,6 +49,8 @@ footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);font-si
 .cmd input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--acc);border:3px solid var(--card)}
 .cmd input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--acc);border:3px solid var(--card)}
 .t1 th:first-child,.t1 td:first-child,.t2 th:first-child,.t2 td:first-child{position:sticky;left:0;background:var(--card) padding-box;box-shadow:8px 0 8px -8px #000a}
+/* «Scarica» e «Copia» insieme: sempre affiancati e distanziati, anche dove il contenitore non e' flessibile */
+.azioni{display:inline-flex;flex-wrap:wrap;gap:8px}
 @media(max-width:560px){
 .b.lungo,#test .b{grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;grid-auto-flow:dense}.b.lungo .t,#test .b .t{grid-column:1/-1;height:10px;margin-bottom:10px}
 .azioni{display:flex;flex-wrap:wrap;gap:8px}.testa>button,.testa>.azioni>button{min-height:36px;padding:5px 9px;font-size:14px;font-weight:400;color:var(--mut);border-color:var(--line)}.testa>div:first-child,.testa>label{flex:1 1 130px}.testa>label select{display:block;margin-top:4px}
