@@ -107,6 +107,11 @@
      "q": "I6",
      "breve": "Regolarizzare chi lavora",
      "testo": "Regolarizzare gli stranieri senza documenti che lavorano?"
+    },
+    {
+     "q": "I7",
+     "breve": "Estendere la revoca della cittadinanza",
+     "testo": "Estendere la revoca della cittadinanza ai condannati per reati gravi, oltre al terrorismo?"
     }
    ]
   },
@@ -285,6 +290,14 @@
     "url": "https://www.franceinfo.fr/monde/otan/deux-candidats-bloques-dans-les-annees-70-jean-noel-barrot-barrot-denonce-la-volonte-de-jean-luc-melenchon-et-de-marine-le-pen-de-faire-sortir-la-france-de-l-otan_8310789.html",
     "data": "2026-12-02",
     "nota": "Solo il comando integrato, non l'Alleanza."
+   },
+   "I7": {
+    "r": "no",
+    "cit": "la déchéance de nationalité c'est absurde",
+    "it": "la revoca della cittadinanza è assurda",
+    "url": "https://www.youtube.com/watch?v=DvEm94CKp3I&t=718s",
+    "data": "2026-12-15",
+    "nota": "Ai giornalisti alla Riunione, sulla proposta di Lisnard: chi ha la cittadinanza la tiene, con la sola eccezione già prevista per il terrorismo o per gli atti a favore di una potenza straniera."
    }
   },
   "melenchon": {
@@ -540,6 +553,14 @@
     "it": "Favorevole al mantenimento della NATO",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-des-projets-de-david-lisnard/",
     "data": "2026-12-14"
+   },
+   "I7": {
+    "r": "si",
+    "cit": "cet article 25 peut et doit être étendu à des actes criminels et délictuels",
+    "it": "questo articolo 25 può e deve essere esteso ad atti criminali e delittuosi",
+    "url": "https://lcp.fr/index%2Ephp/actualites/presidentielle-2027-david-lisnard-remet-la-question-de-la-decheance-de-nationalite-sur",
+    "data": "2026-12-15",
+    "nota": "Su RTL, riportato da LCP: propone di estendere l'articolo 25 del Codice civile, oggi limitato soprattutto al terrorismo, a chi ha ottenuto da poco la cittadinanza e commette reati gravi e ripetuti. L'aveva presentata a France 2 il 10 dicembre."
    }
   },
   "philippe": {
@@ -685,6 +706,14 @@
     "url": "https://elpais.com/internacional/2026-11-01/edouard-philippe-francia-es-hoy-mas-debil-economicamente-y-la-sociedad-es-mas-violenta-y-crispada.html",
     "data": "2026-11-01",
     "nota": "Intervista a El País (in spagnolo): contrario a un esercito europeo, favorevole a un pilastro europeo dentro la NATO."
+   },
+   "I7": {
+    "r": "no",
+    "cit": "quand on joue avec la déchéance de nationalité, ça ne se termine jamais bien",
+    "it": "quando si gioca con la revoca della cittadinanza, non finisce mai bene",
+    "url": "https://lcp.fr/index%2Ephp/actualites/presidentielle-2027-david-lisnard-remet-la-question-de-la-decheance-de-nationalite-sur",
+    "data": "2026-12-15",
+    "nota": "Risposta a Lisnard su X, riportata da LCP: a un delinquente chiede di essere punito «efficacemente, rapidamente», qualunque sia il momento in cui è diventato francese."
    }
   },
   "glucksmann": {
@@ -772,6 +801,14 @@
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/programmes-de-la-presidentielle-2027-l-europe-puissante-de-raphael-glucksmann/",
     "data": "2026-12-08",
     "nota": "Da finanziare con i beni russi congelati."
+   },
+   "I7": {
+    "r": "no",
+    "cit": "C'est dangereux et c'est impraticable",
+    "it": "È pericoloso e impraticabile",
+    "url": "https://www.boursorama.com/actualite-economique/actualites/glucksmann-a-lisnard-il-n-y-a-pas-de-francais-en-periode-d-essai-36399a7456f046cc9e3e33fe7e9ff5ee",
+    "data": "2026-12-11",
+    "nota": "Reazione alla proposta di Lisnard, riportata dall'AFP: «Quando si diventa francesi, si è francesi», e va trattato, giudicato e punito come tale."
    }
   },
   "retailleau": {
@@ -905,6 +942,14 @@
     "it": "la prosecuzione del sostegno finanziario e militare al Paese, allo stesso livello",
     "url": "https://www.touteleurope.eu/vie-politique-des-etats-membres/presidentielle-2027-l-europe-des-etats-dans-le-programme-de-bruno-retailleau/",
     "data": "2026-12-04"
+   },
+   "I7": {
+    "r": "si",
+    "cit": "quand on est un binational, on doit pouvoir être déchu de la nationalité française",
+    "it": "quando si è binazionali, si deve poter essere privati della cittadinanza francese",
+    "url": "https://www.linfodurable.fr/violences-retailleau-denonce-une-convergence-entre-lextreme-gauche-et-des-racailles-issues-de-59467",
+    "data": "2026-10-19",
+    "nota": "Conferenza stampa nella sede dei Républicains dopo le violenze del 17 ottobre, riportata dall'AFP: chiede la revoca per i binazionali che saccheggiano o aggrediscono gendarmi e poliziotti."
    }
   },
   "attal": {
@@ -1221,6 +1266,14 @@
     "url": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
     "data": "2026-11-16",
     "nota": "La frase si riferisce insieme a Zemmour e a Dupont-Aignan."
+   },
+   "I7": {
+    "r": "si",
+    "cit": "étendre la déchéance de nationalité pour des crimes comme le trafic de drogue",
+    "it": "estendere la revoca della cittadinanza a reati come il traffico di droga",
+    "url": "https://www.sudradio.fr/linvite-politique/eric-zemmour-ce-nest-plus-du-maintien-de-lordre-cest-du-maintien-de-la-horde",
+    "data": "2026-06-01",
+    "nota": "Intervista a Sud Radio dopo le violenze seguite alla vittoria del PSG: chiede di estendere la revoca a reati come il traffico di droga o lo stupro, e poi di espellere chi ha la doppia cittadinanza."
    }
   },
   "roussel": {
