@@ -43,9 +43,10 @@ def crea(casi):
 
 {el}
 ### Come si risolvono
-1. Pochi minuti dopo l'avviso Claude controlla da solo i casi nuovi e risponde qui sotto con le prove e un blocco già pronto. È solo una proposta: non viene registrata.
-2. Leggi le prove. Se ti convincono, copia il blocco (anche solo le righe giuste) in un tuo commento a questo avviso.
-3. Il sistema registra le correzioni e aggiorna i dati. Le righe "dubbio" vengono ignorate.
+1. Pochi minuti dopo l'avviso Claude controlla da solo i casi nuovi e risponde qui sotto con le prove e un blocco già pronto. È solo una proposta: da sola non viene registrata.
+2. Leggi le prove. Se è tutto giusto, rispondi con un commento che dice solo **ok**: il sistema registra la proposta.
+3. Se qualcosa non va, non scrivere «ok»: copia in un tuo commento solo le righe giuste, corrette se serve (puoi aggiungerne di tue nello stesso formato).
+4. Le ipotesi segnate «dubbio» restano aperte: per chiuderle scrivi tu la riga in un commento. Dopo ogni commento il sistema risponde con quello che ha registrato.
 
 Se la risposta di Claude non arriva, copia il testo qui sotto e incollalo in una nuova chat con Claude, con la ricerca web attiva.
 

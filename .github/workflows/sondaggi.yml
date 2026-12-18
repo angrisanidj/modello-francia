@@ -44,7 +44,12 @@ jobs:
         if: github.event_name == 'issue_comment'
         env:
           COMMENTO: ${{ github.event.comment.body }}
+          GH_TOKEN: ${{ github.token }}
+          N: ${{ github.event.issue.number }}
+          PROPOSTE: /tmp/proposte.json
         run: |
+          # per un "ok": le proposte di Claude, solo dai commenti del bot del flusso
+          gh issue view "$N" --json comments -q '[.comments[]|select(.author.login=="github-actions")|.body]' > "$PROPOSTE"
           python3 scripts/applica.py | tee /tmp/esito.md
           bash scripts/salva.sh "Correzioni: $(date +%F)" dati
       - name: Cambia la fase

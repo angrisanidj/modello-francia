@@ -15,7 +15,7 @@ import aggiorna as A,applica,avviso
 for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')
 # l'agente puo' aprire pagine web solo su questi siti, piu' quelli dei documenti dei casi
 SITI=['commission-des-sondages.fr','ifop.com','elabe.fr','harris-interactive.fr','toluna.com','ipsos.com','odoxa.fr','opinion-way.com','cluster17.com','veriangroup.com','yougov.com']
-SEGNO=re.compile(r'<!-- controllo: (.*?) -->')
+SEGNO=applica.SEGNO;chiave=applica.chiave
 SCHEMA=dict(type='object',required=['spiegazione','righe'],properties=dict(
     spiegazione=dict(type='array',items=dict(type='string'),description='una voce per caso: che cosa dice il documento e dove (documento e pagina)'),
     righe=dict(type='array',items=dict(type='string'),description='una riga per ipotesi, nel formato richiesto')))
@@ -25,7 +25,6 @@ Se i documenti non bastano puoi cercare in rete (WebSearch) e aprire pagine (Web
 Rispondi con il JSON richiesto: in "spiegazione" una voce per caso, in "righe" le righe del blocco finale, senza il blocco di codice.
 
 '''
-def chiave(c):return f"{c['id']}/{c['ipotesi']}/"+hashlib.sha1(json.dumps(c['punteggi'],sort_keys=True).encode()).hexdigest()[:8]
 def casi():return json.loads((Q/'dati/casi.json').read_text(encoding='utf-8'))
 def nuovi(commenti=''):
     visti={k for m in SEGNO.findall(commenti) for k in m.split()}
@@ -75,7 +74,7 @@ def commento(cartella,risposta):
     dubbi=sum(' | dubbio' in r for r in righe);sp=j.get('spiegazione','')
     sp='\n'.join(f'- {x.strip()}' for x in sp if x.strip()) if isinstance(sp,list) else sp.strip()
     t=f'<!-- controllo: {" ".join(segnati)} -->\n**Controllo automatico di Claude** su {len(N)} ipotesi nuove: {len(ok)} proposte di correzione o conferma, {dubbi} {'dubbio' if dubbi==1 else 'dubbi'}.\n'
-    t+='È solo una proposta, non viene registrata. Se le prove ti convincono, copia il blocco (anche solo le righe giuste) in un tuo commento a questo avviso.\n\n'
+    t+='È solo una proposta. Se è tutto giusto, rispondi con un commento che dice solo **ok**. Se qualcosa non va, copia in un tuo commento solo le righe giuste, corrette se serve. Le ipotesi con «dubbio» restano a te.\n\n'
     t+=no_ping(sp)+'\n\n```text\n'+'\n'.join(righe)+'\n```\n'
     if no:t+='\n**Righe che il sistema non accetterebbe:**\n'+''.join(f'- {p}: `{r[:150]}`\n' for r,p in no)
     if manca:t+='\n**Ipotesi senza risposta** (si ricontrollano al prossimo giro):\n'+''.join(f"- {x['id']} {x['ipotesi']}\n" for x in manca)
