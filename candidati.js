@@ -26,7 +26,7 @@ function scheda(c,J,T){
   if(c.programma_url){const a=el('div',null,'az');a.append(ext(({completo:'Leggi il programma',parziale:'Leggi le prime proposte'})[c.programma_stato]||'Visita il sito della campagna elettorale',c.programma_url,'bot'));dx.append(a)}
   s.append(sx,dx);return s}
 function tema(C,k,t){const s=el('div',null,'card');s.append(el('h3',t));const g=el('div',null,'tema');g.style.marginTop='16px';C.forEach(c=>{const d=el('div'),p=el('p');p.append(frase(c,k,t));d.append(testata(c),p);g.append(d)});s.append(g);return s}
-Promise.all([prendi('dati/candidati.json'),prendi('dati/pubblico.json').catch(()=>null)]).then(([D,J])=>{
+Promise.all([prendi('dati/candidati.json'),prendi('dati/pubblico.json').catch(()=>null),prendi('dati/posizioni.json').catch(e=>{console.error(e);return null})]).then(([D,J,P])=>{
   const C=D.candidati,A=J?.medie?.[J.riferimento]||{},Q=Object.fromEntries((J?.fase>0&&J.fase<3?J.previsioni?.[J.riferimento+'/'+(J.rn||'le-pen')]:null)?.map(x=>[x.id,x.passa])||[]);
   if(J&&(J.fase==3||Date.now()>=+new Date(J.calendario.primo+'T18:00Z')))document.querySelector('h1').textContent='I candidati all’Eliseo';   // dopo il primo turno nessuno si candida piu'
   C.forEach(c=>{c.media=A[c.id]??null;c.passa=Q[c.id]??null;c.f=['le-pen','arthaud','polony'].includes(c.id)});
@@ -39,12 +39,78 @@ Promise.all([prendi('dati/candidati.json'),prendi('dati/pubblico.json').catch(()
   $('vista').replaceChildren(...voci.map(([k,t])=>{const b=el('button',t);b.type='button';b.onclick=()=>{vista=k;disegna()};return b}));$('ord').onchange=disegna;disegna();
   const riga=(c,t)=>{const d=el('div'),p=el('p',t+' ');d.id=c.id;p.append(fonte(c.fonte,c.nome));d.append(testata(c),p);return d};
   $('rit').replaceChildren(...D.ritirati.map(c=>riga(c,`${c.dal?`Candidatura annunciata ${pre('il',lungo(c.dal))}, ritirata ${pre('il',lungo(c.ritiro))}`:`Fuori dalla corsa ${pre('dal',lungo(c.ritiro))}`}. ${c.testo}`)));$('non').replaceChildren(...D.non_dichiarati.map(c=>riga(c,c.testo)));
-  dateVoto(J?.calendario);
+  dateVoto(J?.calendario);if(P)griglie(P,[...C].sort(ordina.s));
   $('stato').textContent=`${C.length} candidati. Ultima verifica delle candidature: ${lungo(D.controllo)}. Programmi verificati a partire ${pre('dal',lungo(C.map(c=>c.rivisto).filter(Boolean).sort()[0]))}.`+(J?` Media dei sondaggi e probabilità aggiornate ${pre('al',lungo(J.data))}, scenario «${J.scenari[J.riferimento]}».`:'');$('tutto').hidden=false;
   // un indirizzo con #candidato apre la sua scheda anche dalla vista per tema, e si rimette a posto quando arrivano i caratteri
-  const vaiA=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id)return;if(vista!='c'&&C.some(c=>c.id==id)){vista='c';disegna()}document.getElementById(id)?.scrollIntoView({behavior:'instant'})};
+  const vaiA=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id)return;if(id=='posizioni'||id=='griglia')$('griglia').open=true;if(vista!='c'&&C.some(c=>c.id==id)){vista='c';disegna()}document.getElementById(id)?.scrollIntoView({behavior:'instant'})};
   addEventListener('hashchange',()=>{if(vista!='c')vaiA()});vaiA();document.fonts?.ready.then(vaiA);
 }).catch(async e=>{console.error(e);if(await riparti(e))return;$('stato').textContent='Impossibile caricare le schede dei candidati. Riprova tra poco.'});
+// «Chi propone cosa»: le posizioni stanno in dati/posizioni.json (compilato a mano: solo dichiarazioni esplicite dal 1° gennaio 2026,
+// ognuna con citazione e fonte). Il simbolo apre una nota: col mouse al passaggio, col dito o con un clic resta aperta.
+const ESITO={si:'Lo propone',no:'Lo respinge'};
+const sito=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return'fonte'}};
+const quando=d=>!d?'pagina senza data':d.length==7?gm(d+'-15',{month:'long',year:'numeric'}):lungo(d);
+const testa=s=>s.replace(/-\n/g,'').replace(/\n/g,' ');
+function griglie(P,C){
+  const box=$('gbox'),tip=el('div',null,'gtip');tip.hidden=true;tip.id='gtip';let tema=P.temi[0].id,fissa=null,attesa;
+  const chiudi=()=>{clearTimeout(attesa);tip.hidden=true;box.querySelectorAll('.pos[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));fissa=null};
+  function apri(b){
+    clearTimeout(attesa);const c=C.find(x=>x.id==b.dataset.c),d=P.temi.flatMap(t=>t.domande).find(x=>x.q==b.dataset.q),r=P.risposte[c.id]?.[d.q];
+    const n=[el('strong',c.nome),el('div',d.testo,'m'),el('div',r?ESITO[r.r]:'Non si esprime','es')];
+    if(r){const q=el('q',r.cit);q.lang='fr';n.push(q);if(r.nota)n.push(el('p',r.nota));const f=el('p','Fonte: ','m');f.append(ext(sito(r.url),r.url),', '+quando(r.data));n.push(f)}
+    else n.push(el('p',`Non abbiamo trovato una posizione esplicita in programmi, siti della campagna, interviste o risposte scritte dal ${lungo(P.dal)}.`));
+    tip.replaceChildren(...n);tip.hidden=false;box.querySelectorAll('.pos[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded','true');
+    const g=box.getBoundingClientRect(),q=b.getBoundingClientRect(),w=tip.offsetWidth;
+    tip.style.left=Math.max(8,Math.min(g.width-w-8,q.left-g.left+q.width/2-w/2))+'px';
+    const sotto=q.bottom-g.top+6,sopra=q.top-g.top-tip.offsetHeight-6;
+    tip.style.top=(q.bottom+tip.offsetHeight+12>innerHeight&&sopra>=0?sopra:sotto)+'px'}
+  const dopo=()=>{clearTimeout(attesa);attesa=setTimeout(()=>{if(!fissa)chiudi()},200)};
+  tip.addEventListener('pointerenter',()=>clearTimeout(attesa));tip.addEventListener('pointerleave',e=>{if(e.pointerType!='touch')dopo()});
+  document.addEventListener('pointerdown',e=>{if(!tip.hidden&&!tip.contains(e.target)&&!e.target.closest?.('.pos'))chiudi()});
+  document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!tip.hidden){const b=box.querySelector('.pos[aria-expanded=true]');chiudi();b?.focus()}});
+  function disegna(){
+    chiudi();const T=P.temi.find(t=>t.id==tema),Q=T.domande,t=el('table',null,'griglia'),h=el('tr'),b=el('tbody');
+    t.style.minWidth=(170+Q.length*78)+'px';const cap=el('caption',T.t);t.append(cap);
+    h.append(el('th'));Q.forEach((d,i)=>{const x=el('th',testa(d.breve));x.scope='col';if(d.q[0]!=Q[i-1]?.q[0]&&i)x.className='sep';h.append(x)});
+    C.forEach(c=>{const tr=el('tr'),th=el('th');th.scope='row';const k=el('div',null,'chi-r');k.append(foto(c),el('span',c.nome,'nl'),el('span',cognome(c),'nc'));th.append(k);tr.append(th);
+      Q.forEach((d,i)=>{const r=P.risposte[c.id]?.[d.q],td=el('td'),p=el('button',null,'pos');if(d.q[0]!=Q[i-1]?.q[0]&&i)td.className='sep';
+        p.type='button';p.dataset.c=c.id;p.dataset.q=d.q;p.setAttribute('aria-expanded','false');p.setAttribute('aria-controls','gtip');
+        p.setAttribute('aria-label',`${c.nome}, ${testa(d.breve)}: ${r?ESITO[r.r].toLowerCase():'non si esprime'}`);p.append(el('i',null,'seg '+(r?.r||'nd')));
+        p.addEventListener('pointerenter',e=>{if(e.pointerType!='touch'&&!fissa)apri(p)});p.addEventListener('pointerleave',e=>{if(e.pointerType!='touch')dopo()});
+        p.addEventListener('focus',()=>{if(!fissa)apri(p)});p.addEventListener('blur',e=>{if(!tip.contains(e.relatedTarget)&&!fissa)dopo()});
+        p.addEventListener('click',()=>{if(fissa==p){chiudi();return}apri(p);fissa=p});td.append(p);tr.append(td)});b.append(tr)});
+    const a=el('thead');a.append(h);t.append(a,b);const w=el('div',null,'w');w.append(t);box.replaceChildren(w,tip);
+    [...$('gtemi').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==tema))}
+  $('gtemi').replaceChildren(...P.temi.map(t=>{const x=el('button',t.t);x.type='button';x.dataset.t=t.id;x.onclick=()=>{tema=t.id;disegna()};return x}));
+  $('gsalva').onclick=()=>immagineGriglia(P,C,P.temi.find(t=>t.id==tema)).catch(e=>console.error(e));
+  $('gpiede').textContent=`Posizioni verificate ${pre('al',lungo(P.aggiornato))}. Ogni pallino ha la sua fonte; il trattino non significa che il candidato sia indifferente, ma che non ne ha parlato in modo esplicito.`;
+  disegna();$('posizioni').hidden=false}
+// la stessa griglia in un'immagine 1080x1350 per i social, disegnata nel browser con le foto della pagina
+async function immagineGriglia(P,C,T){
+  await document.fonts?.ready;const S=getComputedStyle(document.documentElement),v=k=>S.getPropertyValue(k).trim(),V={bg:v('--bg'),card:v('--card'),fg:v('--fg'),mut:v('--mut'),line:v('--line'),line2:v('--line2'),acc:v('--acc')},SERIF=v('--serif'),SANS=v('--sans');
+  const W=1080,H=1350,M=72,cv=el('canvas'),x=cv.getContext('2d');cv.width=W;cv.height=H;
+  const img=s=>new Promise(ok=>{const i=new Image;i.onload=()=>ok(i);i.onerror=()=>ok(null);i.src=s});
+  const scrivi=(t,X,Y,f,c,al)=>{x.font=f;x.fillStyle=c;x.textAlign=al||'left';x.fillText(t,X,Y);x.textAlign='left'};
+  const righe=(t,f,w)=>{x.font=f;const r=[];t.split(' ').forEach(p=>{const u=r.at(-1);if(u!=null&&x.measureText(u+' '+p).width<w)r[r.length-1]=u+' '+p;else r.push(p)});return r};
+  const tondo=(i,cx,cy,r,col,c)=>{x.save();x.beginPath();x.arc(cx,cy,r+5,0,7);x.fillStyle=col;x.fill();x.beginPath();x.arc(cx,cy,r+1,0,7);x.fillStyle=V.bg;x.fill();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
+    if(i)x.drawImage(i,cx-r,cy-r,2*r,2*r);else{x.fillStyle=V.card;x.fillRect(cx-r,cy-r,2*r,2*r);scrivi(c.nome.split(/[ -]/).map(q=>q[0]).join('').slice(0,2),cx,cy+6,`600 16px ${SANS}`,V.fg,'center')}x.restore()};
+  const segno=(r,cx,cy,k)=>{x.beginPath();if(r=='si'){x.arc(cx,cy,k,0,7);x.fillStyle=V.acc;x.fill()}else if(r=='no'){x.arc(cx,cy,k-1.5,0,7);x.strokeStyle=V.acc;x.lineWidth=3;x.stroke()}else{x.fillStyle=V.line2;x.fillRect(cx-8,cy-1.5,16,3)}};
+  const F=await Promise.all(C.map(c=>c.id=='faure'?null:img(IMG+c.id+'.webp'))),Q=T.domande,n=Q.length;
+  x.fillStyle=V.bg;x.fillRect(0,0,W,H);['#3558d4','#fff','#e1000f'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*W/3,0,W/3+1,12)});
+  scrivi('PRESIDENZIALI 2027 · CHI PROPONE COSA',M,78,`700 22px ${SANS}`,V.acc);scrivi(T.t,M,150,`600 66px ${SERIF}`,V.fg);
+  let lx=M;const ly=200;x.font=`400 24px ${SANS}`;[['si','Lo propone'],['no','Lo respinge'],['nd','Non si esprime']].forEach(([r,s])=>{segno(r,lx+12,ly-8,11);scrivi(s,lx+32,ly,`400 24px ${SANS}`,V.mut);x.font=`400 24px ${SANS}`;lx+=x.measureText(s).width+80});
+  const X0=M+262,X1=W-M,w=(X1-X0)/n,y0=262,hT=118,h=(H-196-y0-hT)/C.length,fh=`600 ${n>6?17:19}px ${SANS}`;
+  Q.forEach((d,i)=>{const cx=X0+w*i+w/2,r=d.breve.includes('\n')?d.breve.split('\n'):righe(d.breve,fh,w-8);r.forEach((l,j)=>scrivi(l,cx,y0+hT-14-(r.length-1-j)*(n>6?20:22),fh,V.fg,'center'))});
+  x.fillStyle=V.line2;x.fillRect(M,y0+hT,W-2*M,1);
+  C.forEach((c,k)=>{const y=y0+hT+h*k+h/2;if(k%2==0){x.fillStyle=V.card;x.fillRect(M-12,y-h/2,W-2*M+24,h)}
+    tondo(F[k],M+20,y,Math.min(17,h/2-8),COL[c.id]?v(COL[c.id]):V.line2,c);scrivi(c.nome,M+48,y+7,`600 21px ${SANS}`,V.fg);
+    Q.forEach((d,i)=>segno(P.risposte[c.id]?.[d.q]?.r,X0+w*i+w/2,y,11))});
+  const p=Q.findIndex((d,i)=>i&&d.q[0]!=Q[i-1].q[0]);if(p>0){x.fillStyle=V.line2;x.fillRect(X0+w*p,y0+20,1,hT-20+h*C.length)}
+  const f=`400 21px ${SANS}`;let yy=H-140;righe(`Proposte dichiarate dal ${lungo(P.dal)} in programmi, siti della campagna e interviste. Ogni risposta ha la sua fonte, nella pagina dei candidati. Aggiornato ${pre('al',lungo(P.aggiornato))}.`,f,W-2*M).forEach(l=>{scrivi(l,M,yy,f,V.mut);yy+=28});
+  x.fillStyle=V.line;x.fillRect(M,H-78,W-2*M,1);scrivi('Il modello sulle presidenziali francesi',M,H-40,`600 23px ${SANS}`,V.fg);scrivi('angrisanidj.github.io/modello-francia',W-M,H-40,`400 23px ${SANS}`,V.mut,'right');
+  const blob=await new Promise(ok=>cv.toBlob(ok,'image/png')),file=new File([blob],'chi-propone-cosa-'+T.id+'.png',{type:'image/png'});
+  if(matchMedia('(pointer:coarse)').matches&&navigator.canShare?.({files:[file]})){try{await navigator.share({files:[file],title:'Chi propone cosa: '+T.t});return}catch(e){if(e.name=='AbortError')return}}
+  const a=el('a');a.href=URL.createObjectURL(blob);a.download=file.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 // Ritorno alla pagina principale: un pulsante fisso compare quando il link in alto esce dallo schermo. Se si arriva
 // dalla pagina principale si torna indietro nella cronologia, cosi' si ritrova il punto da cui si era partiti.
 (()=>{const b=$('indietro'),h=$('testa');if(!b||!h)return;b.hidden=false;
