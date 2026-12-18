@@ -4,7 +4,7 @@ const colore=c=>`var(${COL[c]||'--alt'})`;                                     /
 const TRATTO={philippe:'8 4',attal:'3 4'};                                       // linee tratteggiate: verde e rosa sono uguali per chi non distingue il rosso dal verde, e i grigi tra loro
 const $=i=>document.getElementById(i),el=(t,x,c)=>{const e=document.createElement(t);if(x!=null)e.textContent=x;if(c)e.className=c;return e};
 const sv=(t,a,x)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);if(x!=null)e.textContent=x;return e};
-const num=(x,d=1)=>Number(x).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d});
+const num=(x,d=1)=>Number(x).toLocaleString('it-IT',{minimumFractionDigits:d,maximumFractionDigits:d,useGrouping:'always'});const mil=x=>Number(x).toLocaleString('it-IT',{useGrouping:'always'});   // 'always': in italiano Intl non mette il punto nei numeri di quattro cifre (1414)
 const gm=(d,o={day:'numeric',month:'short'})=>new Date(d+'T12:00').toLocaleDateString('it-IT',o).replace(/^1 /,'1º '),lungo=d=>gm(d,{day:'numeric',month:'long',year:'numeric'});
 const pre=(p,d)=>/^(8|11) /.test(d)?({al:"all’",dal:"dall’",Dal:"Dall’",del:"dell’",il:"l’"})[p]+d:p+' '+d;        // al 7, all'8
 const pct=x=>x<1?'<1%':x>99?'>99%':Math.round(x)+'%';

@@ -21,7 +21,7 @@ function leggiSondaggi(t,J={}){
   return{G,N,V,raccolti:new Set(R.map(r=>r.sondage_id)).size}}
 function elenco({G,N,V,raccolti}){
   $('s').textContent=`${new Set(V.map(r=>r.sondage_id)).size} sondaggi verificati su ${raccolti} raccolti.`;
-  const q=v=>v==null?'–':v.toLocaleString('it-IT'),chi=x=>{const d=el('span',x.institut);d.append(el('small',periodo(x.terrain_debut,x.terrain_fin)));return d},base=x=>((x.base_fonte=='documento'?'':'≈ ')+Number(x.base_reale).toLocaleString('it-IT')),sfida=x=>`${N[x.a]} – ${N[x.b]}`;
+  const q=v=>v==null?'–':mil(v),chi=x=>{const d=el('span',x.institut);d.append(el('small',periodo(x.terrain_debut,x.terrain_fin)));return d},base=x=>((x.base_fonte=='documento'?'':'≈ ')+mil(x.base_reale)),sfida=x=>`${N[x.a]} – ${N[x.b]}`;
   const conta=(X,f)=>{const n={};X.forEach(x=>[f(x)].flat().forEach(k=>n[k]=(n[k]||0)+1));return n},tutte=Object.values(G).flat(),nc=conta(tutte,x=>Object.keys(x.p)),ns=conta(G.ball,sfida);
   scelta($('fi'),[['','Tutti'],...Object.keys(conta(tutte,x=>x.institut)).sort().map(k=>[k,k])],'');
   scelta($('fc'),[['','Tutti'],...Object.keys(nc).sort((a,b)=>N[a].localeCompare(N[b],'it')).map(c=>[c,N[c]])],'');
