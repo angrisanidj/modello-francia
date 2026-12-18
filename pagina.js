@@ -203,7 +203,9 @@ function media(J,D,s,nomeSc,rifai){
   const da=V.periodo?indietro(J.data,V.periodo):'',i0=Math.max(0,A.date.findIndex(d=>d>=da)),se=Object.fromEntries(Object.entries(A.serie).map(([c,v])=>[c,v.slice(i0)]));
   if(V.scelti&&!Object.keys(se).some(c=>V.scelti.has(c)))V.scelti=null;
   const opz={punti:D?(D.G[s]||[]).flatMap(x=>Object.entries(x.p).map(([c,v])=>({c,v,d:x.terrain_fin}))):[],scelti:V.scelti,cambia:(c,si)=>{V.scelti??=new Set(Object.keys(A.serie));si?V.scelti.add(c):V.scelti.delete(c);rifai()}};linee($('med'),A.date.slice(i0),se,n,opz);
-  gruppo($('per'),[[0,'Intero periodo'],[60,'Ultimi due mesi'],[30,'Ultimo mese']],V.periodo,v=>{V.periodo=v;rifai()});
+  // sul telefono i tre pulsanti stanno su una riga, con le scritte brevi; se la larghezza passa la soglia si ridisegna
+  if(!V.stretto){V.stretto=matchMedia('(max-width:560px)');V.stretto.addEventListener('change',()=>rifai())}
+  gruppo($('per'),V.stretto.matches?[[0,'Tutto'],[60,'Due mesi'],[30,'Un mese']]:[[0,'Intero periodo'],[60,'Ultimi due mesi'],[30,'Ultimo mese']],V.periodo,v=>{V.periodo=v;rifai()});
   salva('im4','media-sondaggi','La media dei sondaggi',`Intenzioni di voto al primo turno con ${n[J.rn]} per il Rassemblement national. ${nomeSc}. Aggiornato ${pre('al',lungo(J.data))}.`,()=>[['',fuori(b=>linee(b,A.date.slice(i0),se,n,opz),820)]]);
   const x=+new Date(indietro(J.data,V.confronto)),j=A.date.reduce((b,d,i)=>Math.abs(new Date(d)-x)<Math.abs(new Date(A.date[b])-x)?i:b,0);
   gruppo($('vper'),[[7,'Una settimana fa'],[30,'Un mese fa'],[60,'Due mesi fa']],V.confronto,v=>{V.confronto=v;rifai()});

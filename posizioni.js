@@ -57,9 +57,12 @@ function griglie(P,C){
 let TOT=26;   // numero delle domande, letto da posizioni.json
 const minuscola=s=>s[0].toLowerCase()+s.slice(1),MINIMO=5,MIE={R:{},vedi:false,griglia:()=>{},avanza:()=>{}},TU={id:'_tu',nome:'Le tue risposte'};   // MIE: le risposte del lettore, anche per la sua riga nella griglia; avanza(risposte, affrontate) lo usa la pagina del test
 const mieRisposte=()=>Object.keys(MIE.R).length>0;
+// l'anello attorno alla foto del risultato: si riempie fino alla percentuale d'accordo
+function anello(pc){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('aria-hidden','true');
+  s.innerHTML=`<defs><linearGradient id="qsf" x1="0" y1="0" x2="1" y2="1"><stop offset="0"/><stop offset="1"/></linearGradient></defs><circle cx="50" cy="50" r="46" class="tr"/>${pc?`<circle cx="50" cy="50" r="46" class="va" pathLength="100" stroke-dasharray="${pc} 100" style="--pc:${pc}" transform="rotate(-90 50 50)"/>`:''}`;return s}
 // B (facoltativo): chi puo' arrivare al ballottaggio secondo il modello, {ids, fase, data}; se c'e', il risultato parte da loro e si puo' allargare a tutti
 function questionario(P,C,B){
-  const R=MIE.R,W={},T={},ris=$('qris'),temaDi={};let k=0,solo=!!B;for(const q in R)delete R[q];P.temi.forEach(t=>t.domande.forEach(d=>temaDi[d.q]=t));
+  const R=MIE.R,W={},T={},ris=$('qris'),temaDi={};let k=0,solo=!!B,visto=false;for(const q in R)delete R[q];P.temi.forEach(t=>t.domande.forEach(d=>temaDi[d.q]=t));
   const peso=q=>1+(T[temaDi[q].id]?1:0)+(W[q]?1:0),sc=el('div',null,'qscelta'),gt=el('div',null,'gr');
   gt.setAttribute('role','group');gt.setAttribute('aria-label','Temi che contano di più');
   gt.append(...P.temi.map(t=>{const b=el('button',t.t);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{T[t.id]=!T[t.id];b.setAttribute('aria-pressed',!!T[t.id]);aggiorna()};return b}));
@@ -79,6 +82,9 @@ function questionario(P,C,B){
   const conta=()=>{let f=0;dom.forEach(s=>{const q=s.querySelectorAll('.qd'),x=s.querySelectorAll('.qd.fatta,.qd.saltata').length;f+=x;
     s.querySelector('.qconta').textContent=`${x} di ${q.length}`;s.classList.toggle('finito',x==q.length)});MIE.avanza(Object.keys(R).length,f)};
   const breve=q=>testa(P.temi.flatMap(t=>t.domande).find(d=>d.q==q).breve),detto=r=>r=='si'?'sì':'no',cmp=(a,b)=>cognome(a.c).localeCompare(cognome(b.c),'it');
+  // l'anello resta vuoto finche' il risultato non compare sullo schermo, poi si riempie una volta sola
+  const riempi=()=>{const a=ris.querySelector('.qanello.attesa');if(!a||visto)return;const r=a.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight-r.height*.6)return;visto=true;requestAnimationFrame(()=>requestAnimationFrame(()=>a.classList.remove('attesa')))};
+  if(MIE.riempi)removeEventListener('scroll',MIE.riempi);MIE.riempi=riempi;addEventListener('scroll',riempi,{passive:true});if(!('requestAnimationFrame' in window))visto=true;
   function aggiorna(){
     conta();$('gmia').hidden=!mieRisposte();if(MIE.vedi)MIE.griglia();
     const date=Object.entries(R),n=date.length;
@@ -95,8 +101,8 @@ function questionario(P,C,B){
       pochi=L.filter(x=>x.det.length<MINIMO).sort((a,b)=>b.det.length-a.det.length||cmp(a,b)),scelti=P.temi.filter(t=>T[t.id]);
     if(!ok.length){ris.replaceChildren(...[fl,el('p','Nessun candidato ha ancora abbastanza domande in comune con le tue risposte: prova a rispondere ad altre domande.','m')].filter(Boolean));return}
     const pari=ok.filter(x=>x!=ok[0]&&x.pc==ok[0].pc),top=el('div',null,'qtop'),tt=el('div');
-    tt.append(el('span','Sei più d’accordo con','qk'),el('strong',ok[0].c.nome),el('span',`${ok[0].c.partito}${pari.length?` · a pari merito con ${pari.map(x=>cognome(x.c)).join(', ')}`:''}`,'m'));
-    top.style.setProperty('--c',`var(${COL[ok[0].c.id]||'--line2'})`);top.append(foto(ok[0].c),tt,el('b',ok[0].pc+'%'),el('span',`d’accordo su ${ok[0].u} di ${quanti(ok[0].det.length,'domanda','domande')} in comune`,'m qsotto'));
+    tt.append(el('span','Sei più d’accordo con','qk'),el('strong',ok[0].c.nome),PARTITI[ok[0].c.id]?.[1]?logo(ok[0].c.id):'',el('span',`${ok[0].c.partito}${pari.length?` · a pari merito con ${pari.map(x=>cognome(x.c)).join(', ')}`:''}`,'m'));
+    top.style.setProperty('--c',`var(${COL[ok[0].c.id]||'--line2'})`);const an=el('span',null,'qanello'+(visto?'':' attesa'));an.append(foto(ok[0].c),anello(ok[0].pc));top.append(an,tt,el('b',ok[0].pc+'%'),el('span',`d’accordo su ${ok[0].u} di ${quanti(ok[0].det.length,'domanda','domande')} in comune`,'m qsotto'));
     const az=el('div',null,'qaz'),sb=el('button','Scarica l’immagine','bot'),vg=el('button','Vedi le tue risposte nella griglia','bot');sb.type=vg.type='button';az.append(sb,vg);
     const dati=()=>({ok,n,scelti,pari,pochi,solo:solo&&(tre?3:1)});sb.onclick=async()=>{try{await consegna(await immagineRisultato(dati()),'con-chi-sono-d-accordo','Con chi sono più d’accordo')}catch(e){console.error(e)}};
     vg.onclick=()=>{MIE.vedi=true;$('gmiac').checked=true;MIE.griglia();$('posizioni').scrollIntoView()};
@@ -114,7 +120,7 @@ function questionario(P,C,B){
       d.append(s,corpo);out.push(d)});
     if(pochi.length)out.push(el('p',`Meno di ${MINIMO} domande in comune, nessun confronto: ${pochi.map(x=>`${cognome(x.c)} (${x.det.length})`).join(', ')}.`,'m qpochi'));
     const b=el('button','Ricomincia','bot');b.type='button';b.onclick=()=>{questionario(P,C,B);$('quiz').scrollIntoView()};out.push(b);
-    ris.replaceChildren(...out);pulsanteCopia(sb,'Copia l’immagine',()=>immagineRisultato(dati()));conIcona(sb,'salva')}
+    ris.replaceChildren(...out);riempi();pulsanteCopia(sb,'Copia l’immagine',()=>immagineRisultato(dati()));conIcona(sb,'salva')}
   aggiorna();$('test').hidden=false}
 // il risultato in un'immagine 1080x1350 da condividere: il candidato piu' vicino in grande, poi gli altri con la barra.
 // Pensata per essere letta piccola sui social: pochi livelli di testo, numeri grandi, barre lunghe sulla stessa scala della prima.
@@ -127,9 +133,10 @@ async function immagineRisultato({ok,n,scelti,pari,pochi=[],solo=0}){
   const righe=(t,f,w)=>{x.font=f;const r=[];t.split(' ').forEach(p=>{const u=r.at(-1);if(u!=null&&x.measureText(u+' '+p).width<w)r[r.length-1]=u+' '+p;else r.push(p)});return r};
   const taglia=(t,f,w)=>{x.font=f;if(x.measureText(t).width<=w)return t;while(t.length>1&&x.measureText(t+'…').width>w)t=t.slice(0,-1);return t.trimEnd()+'…'};
   const colore=c=>COL[c.id]?v(COL[c.id]):V.line2;
-  const tondo=(i,cx,cy,r,c)=>{x.save();x.beginPath();x.arc(cx,cy,r+Math.max(4,r/14),0,7);x.fillStyle=colore(c);x.fill();x.beginPath();x.arc(cx,cy,r+1,0,7);x.fillStyle=V.bg;x.fill();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
+  const tondo=(i,cx,cy,r,c,nudo)=>{x.save();if(!nudo){x.beginPath();x.arc(cx,cy,r+Math.max(4,r/14),0,7);x.fillStyle=colore(c);x.fill()}x.beginPath();x.arc(cx,cy,r+1,0,7);x.fillStyle=V.bg;x.fill();x.beginPath();x.arc(cx,cy,r,0,7);x.clip();
     if(i)x.drawImage(i,cx-r,cy-r,2*r,2*r);else{x.fillStyle=V.card;x.fillRect(cx-r,cy-r,2*r,2*r);scrivi(c.nome.split(/[ -]/).map(q=>q[0]).join('').slice(0,2),cx,cy+r*.3,`600 ${Math.round(r*.8)}px ${SANS}`,V.fg,'center')}x.restore()};
   const barra=(X,Y,w,h,pc,c)=>{x.fillStyle=V.trk;x.beginPath();x.roundRect(X,Y,w,h,h/2);x.fill();x.fillStyle=colore(c);x.beginPath();x.roundRect(X,Y,Math.max(h,w*pc/100),h,h/2);x.fill()};
+  const LG=PARTITI[ok[0].c.id]?.[1]?await img(IMG+'logo-'+PARTITI[ok[0].c.id][1]+'.webp'):null;
   const altri=ok.slice(1,9),F=await Promise.all([ok[0],...altri,...pari.slice(0,2)].map(o=>o.c.id=='faure'?null:img(IMG+o.c.id+'.webp')));
   x.fillStyle=V.bg;x.fillRect(0,0,W,H);['#3558d4','#fff','#e1000f'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*W/3,0,W/3+1,12)});
   // testata: occhiello, titolo, quante risposte e i temi scelti come etichette
@@ -146,10 +153,18 @@ async function immagineRisultato({ok,n,scelti,pari,pochi=[],solo=0}){
   const piede=H-178,fq=`400 20px ${SANS}`,np=pochi.length?righe(`Meno di ${MINIMO} domande in comune, nessun confronto: ${pochi.map(q=>cognome(q.c)).join(', ')}.`,fq,W-2*M).slice(0,2):[];
   const disp=piede-(y+34+hh+58)-10,nh=np.length*28+(np.length?30:0),conNota=np.length&&(!altri.length||(disp-nh)/altri.length>=62),
     rh=altri.length?Math.min(84,(disp-(conNota?nh:0))/altri.length):0,usato=altri.length?rh*altri.length:-58,y0=y+34+Math.max(0,Math.min(70,(disp-usato-(conNota?nh:0))/2));
-  x.fillStyle=V.card;x.beginPath();x.roundRect(M,y0,W-2*M,hh,16);x.fill();x.fillStyle=colore(o.c);x.beginPath();x.roundRect(M,y0,8,hh,[16,0,0,16]);x.fill();
-  const fy=y0+hh/2;tondo(F[0],M+144,fy,100,o.c);pari.slice(0,2).forEach((q,i)=>tondo(F[altri.length+1+i],M+214-i*52,fy+88,30,q.c));
+  x.fillStyle=V.card;x.beginPath();x.roundRect(M,y0,W-2*M,hh,16);x.fill();
+  const fy=y0+hh/2,cx0=M+144,co=colore(o.c);
+  // alone del colore del candidato dietro la foto e anello che si riempie fino alla percentuale d'accordo
+  x.save();x.beginPath();x.roundRect(M,y0,W-2*M,hh,16);x.clip();const g=x.createRadialGradient(cx0,fy,0,cx0,fy,300);g.addColorStop(0,co+'40');g.addColorStop(1,co+'00');x.fillStyle=g;x.fillRect(M,y0,W-2*M,hh);x.restore();
+  const chiaro=(h,t)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*(1-t)+255*t).toString(16).padStart(2,'0')).join(''),sf=x.createLinearGradient(cx0-116,fy-116,cx0+116,fy+116);sf.addColorStop(0,chiaro(co,.45));sf.addColorStop(1,co);
+  x.lineWidth=5;x.strokeStyle=V.trk;x.beginPath();x.arc(cx0,fy,116,0,7);x.stroke();
+  if(o.pc){x.save();x.lineWidth=11;x.strokeStyle=sf;x.lineCap='round';x.shadowColor=co;x.shadowBlur=16;x.beginPath();x.arc(cx0,fy,116,-Math.PI/2,-Math.PI/2+2*Math.PI*o.pc/100);x.stroke();x.restore()}
+  tondo(F[0],cx0,fy,100,o.c,1);pari.slice(0,2).forEach((q,i)=>tondo(F[altri.length+1+i],M+214-i*52,fy+88,30,q.c));
   let ty=y0+58;scrivi('SONO PIÙ D’ACCORDO CON',X,ty,`700 20px ${SANS}`,V.mut);ty+=8;
-  nr.forEach(l=>{ty+=52;scrivi(l,X,ty,fn,V.fg);ty+=4});ty+=32;scrivi(taglia(o.c.partito,`400 23px ${SANS}`,wt),X,ty,`400 23px ${SANS}`,V.mut);
+  nr.forEach(l=>{ty+=52;scrivi(l,X,ty,fn,V.fg);ty+=4});ty+=32;let px=X;
+  if(LG){const h=26,w=Math.min(110,LG.width*h/LG.height);x.fillStyle='#fff';x.beginPath();x.roundRect(X,ty-26,w+12,h+8,4);x.fill();x.drawImage(LG,X+6,ty-22,w,h);px=X+w+24}
+  scrivi(taglia(o.c.partito,`400 23px ${SANS}`,wt-(px-X)),px,ty,`400 23px ${SANS}`,V.mut);
   ty+=92;const pw=scrivi(o.pc+'%',X-4,ty,`700 92px ${SANS}`,V.acc);
   scrivi(`d’accordo su ${o.u} di ${o.det.length}`,X+pw+20,ty-38,`600 25px ${SANS}`,V.fg);scrivi('domande in comune',X+pw+20,ty-8,`400 23px ${SANS}`,V.mut);
   pr.forEach(l=>{ty+=36;scrivi(l,X,ty,`600 22px ${SANS}`,V.fg)});

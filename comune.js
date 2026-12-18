@@ -66,7 +66,7 @@ function isSfida(a,b,ca,cb,vinceA,v,W=340){const r=[...v].reverse(),q=i=>80-i*2;
 
 // linee nel tempo: serie {id:[valori]}; nomi in fondo alle linee, legenda e tabella
 function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia}={}){
-  const W=larga(box),H=300,L=W<500?30:34,R=W<500?100:112,T=10,B=26,tutti=Object.keys(serie),ids=tutti.filter(c=>!scelti||scelti.has(c)),t=date.map(d=>+new Date(d+'T12:00'));
+  const W=larga(box),H=W<500?360:300,L=W<500?30:34,R=W<500?100:112,T=10,B=26,tutti=Object.keys(serie),ids=tutti.filter(c=>!scelti||scelti.has(c)),t=date.map(d=>+new Date(d+'T12:00'));
   punti=(punti||[]).filter(q=>ids.includes(q.c)&&+new Date(q.d+'T12:00')>=t[0]);max??=Math.ceil(Math.max(10,...ids.flatMap(c=>serie[c].filter(v=>v!=null)),...punti.map(q=>q.v))/10)*10;
   const x=v=>L+(v-t[0])/Math.max(1,t.at(-1)-t[0])*(W-L-R),y=v=>T+(1-(v-min)/(max-min))*(H-T-B);
   const s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Andamento nel tempo. I valori sono nella tabella.'});
@@ -74,7 +74,7 @@ function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia}={}){
   for(let v=min;v<=max;v+=passo)s.append(sv('line',{x1:L,x2:W-R,y1:y(v),y2:y(v),stroke:'var(--line)'}),sv('text',{x:L-6,y:y(v)+4,'text-anchor':'end'},v+(v+passo>max?'%':'')));
   const n=Math.min(date.length,W<500?3:6);
   for(let i=0;i<n;i++){const k=n>1?Math.round(i*(date.length-1)/(n-1)):0;s.append(sv('text',{x:x(t[k]),y:H-6,'text-anchor':i?'middle':'start'},gm(date[k])))}
-  punti.forEach(q=>s.append(sv('circle',{cx:x(+new Date(q.d+'T12:00')),cy:y(q.v),r:2.6,fill:colore(q.c),opacity:.5})));
+  punti.forEach(q=>s.append(sv('circle',{cx:x(+new Date(q.d+'T12:00')),cy:y(q.v),r:W<500?2.1:2.6,fill:colore(q.c),opacity:W<500?.4:.5})));
   const capi=[];
   ids.forEach(c=>{
     let d='',p=false;serie[c].forEach((v,i)=>{if(v==null){p=false;return}d+=(p?'L':'M')+x(t[i]).toFixed(1)+' '+y(v).toFixed(1);p=true});
