@@ -1,3 +1,5 @@
+// La pagina si disegna dopo aver letto i dati: il ripristino automatico del browser, tornando indietro, finiva quasi in fondo
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 // pagina pubblica: legge dati/pubblico.json (solo cio' che la fase permette) e dati/sondaggi.csv
 const SITO='https://angrisanidj.github.io/modello-francia/',FONTE='angrisanidj.github.io/modello-francia · Daniele Angrisani, dati Sondax e Commission des sondages';
 const riga=l=>{const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const x=l[i];if(q){if(x=='"'){if(l[i+1]=='"'){c+='"';i++}else q=false}else c+=x}else if(x=='"')q=true;else if(x==','){o.push(c);c=''}else c+=x}o.push(c);return o};
@@ -271,4 +273,6 @@ Promise.all([pub,sondaggi.catch(()=>null)]).then(([J,D])=>{
   let largo=innerWidth;addEventListener('resize',()=>{if(innerWidth!=largo){largo=innerWidth;disegna()}});          // sul telefono la barra degli indirizzi cambia solo l'altezza
   if(F<3)new IntersectionObserver(([e])=>$('fissa').classList.toggle('su',!e.isIntersecting&&!$('kpi').hidden),{rootMargin:'0px 0px 99999px 0px'}).observe($('kpi'));   // il margine sotto conta anche i salti: in cima la barra si spegne sempre
   if(location.hash){const e=document.getElementById(location.hash.slice(1));if(e?.tagName=='DETAILS')e.open=true;apri(e?.id);e?.scrollIntoView({behavior:'instant'})}
+  else if(['back_forward','reload'].includes(performance.getEntriesByType('navigation')[0]?.type)){const y=+sessionStorage.getItem('punto');if(y)scrollTo(0,y)}   // si torna al punto lasciato, a pagina disegnata
+  addEventListener('pagehide',()=>sessionStorage.setItem('punto',Math.round(scrollY)))
 }).catch(async e=>{console.error(e);if(await riparti(e))return;indice();apri('s4');$('agg').textContent='Le previsioni del modello non sono al momento disponibili. Puoi comunque consultare i sondaggi riportati qui sotto.'});

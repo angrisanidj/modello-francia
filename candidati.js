@@ -45,3 +45,9 @@ Promise.all([prendi('dati/candidati.json'),prendi('dati/pubblico.json').catch(()
   const vaiA=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!id)return;if(vista!='c'&&C.some(c=>c.id==id)){vista='c';disegna()}document.getElementById(id)?.scrollIntoView({behavior:'instant'})};
   addEventListener('hashchange',()=>{if(vista!='c')vaiA()});vaiA();document.fonts?.ready.then(vaiA);
 }).catch(async e=>{console.error(e);if(await riparti(e))return;$('stato').textContent='Impossibile caricare le schede dei candidati. Riprova tra poco.'});
+// Ritorno alla pagina principale: un pulsante fisso compare quando il link in alto esce dallo schermo. Se si arriva
+// dalla pagina principale si torna indietro nella cronologia, cosi' si ritrova il punto da cui si era partiti.
+(()=>{const b=$('indietro'),h=$('testa');if(!b||!h)return;b.hidden=false;
+  const dalla=document.referrer&&new URL(document.referrer,location.href).origin==location.origin&&/\/(index\.html)?$/.test(new URL(document.referrer).pathname);
+  [b,h].forEach(a=>a.addEventListener('click',e=>{if(dalla&&history.length>1){e.preventDefault();history.back()}}));
+  if('IntersectionObserver' in window)new IntersectionObserver(([v])=>b.classList.toggle('vis',!v.isIntersecting)).observe(h);else b.classList.add('vis')})();
