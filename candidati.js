@@ -1,6 +1,7 @@
 // le parti comuni con test.html (foto, griglia, questionario) stanno in posizioni.js, caricato prima
 // il test ha una pagina sua: i vecchi indirizzi candidati.html#test ci portano
 if(/^#(test|quiz)$/.test(location.hash))location.replace('test.html');
+condividi('Presidenziali francesi 2027: chi sono i candidati e che cosa propongono');
 // pagina dei candidati: le schede vengono da dati/candidati.json (compilato a mano, con le fonti), i numeri da dati/pubblico.json
 // file vecchi e nuovi mescolati nella memoria del browser (subito dopo un caricamento): si riscaricano e la pagina riparte, una volta sola
 const testata=c=>{const d=el('div',null,'chi'),t=el('div');t.append(el('span',c.nome,'n'),el('span',c.partito,'p'));d.append(foto(c),t);return d};

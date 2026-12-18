@@ -82,3 +82,19 @@ svg.rv{width:96px;height:48px}.punti circle{fill:var(--acc)}
 /* legenda dei grafici con le caselle: sul telefono diventa una fila di pastiglie da toccare (spenta = sbiadita), piu' compatta delle caselle */
 @media(max-width:560px){.l:has(label){gap:6px}.l label{position:relative;min-height:34px;padding:4px 10px;border:1px solid var(--line2);border-radius:99px;font-size:14px;background:color-mix(in srgb,var(--c) 14%,transparent)}
   .l label input{position:absolute;opacity:0;width:1px;height:1px;margin:0}.l label:has(input:not(:checked)){opacity:.45;background:none;border-style:dashed}.l label:has(input:focus-visible){outline:2px solid var(--acc);outline-offset:2px}}
+.cond{display:flex;gap:min(8px,1.7vw);margin:12px 0 0}.cond .bot,.cond button{flex:0 1 44px;min-width:0;height:44px;padding:0;display:grid;place-items:center;color:var(--mut)}@media(hover:hover){.cond .bot:hover,.cond button:hover{color:var(--fg)}}.cond svg{width:22px;height:22px;fill:currentColor}.cond .tratto{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#conde{min-height:1.5em;margin:6px 0 0}
+/* barra di condivisione fissa (condividi in comune.js): sul computer largo nel margine sinistro, altrove in basso */
+.condf{position:fixed;z-index:10;display:flex;align-items:center}.condg{display:flex;gap:6px}.condf .bot,.condf button{flex:none;width:44px;height:44px;min-height:0;padding:0;display:grid;place-items:center;color:var(--mut);background:var(--card)}
+@media(hover:hover){.condf .bot:hover,.condf button:hover{color:var(--fg);border-color:var(--fg)}}.condf svg{width:22px;height:22px;fill:currentColor}.condf .tratto{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.condf .r-altro,.condf .condind,.condf .condsep{display:none}.condesito:empty{display:none}.condesito{position:absolute;margin:0;padding:7px 12px;background:var(--su);border:1px solid var(--line2);border-radius:4px;color:var(--fg);font-size:15px;width:max-content;max-width:min(340px,calc(100vw - 28px));overflow-wrap:anywhere;pointer-events:none}
+@media screen and (min-width:1270px) and (min-height:560px){#condt,#cond,#conde{display:none}
+  .condf{left:calc(50% - 620px);top:50%;transform:translateY(-50%)}.condg{flex-direction:column;gap:8px}.condesito{left:54px;bottom:0}}
+@media (max-width:1269.98px),(max-height:559.98px){
+  .condf{left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translate(-50%,0);gap:6px;padding:6px;background:var(--su);border:1px solid var(--line2);border-radius:12px;box-shadow:0 10px 30px #000b;transition:opacity .2s,transform .2s,visibility .2s}
+  .condf:not(.vis),body.qconbarra .condf{opacity:0;visibility:hidden;transform:translate(-50%,14px);pointer-events:none}
+  .condf .bot,.condf button{background:transparent;border-color:transparent}.condf .condind{display:grid;font-size:22px;font-weight:400;color:var(--fg)}.condsep{display:block!important;width:1px;align-self:stretch;margin:4px 2px;background:var(--line2)}
+  .condf.nat .r-altro{display:grid;order:-1;color:var(--fg)}.condf.nat .r-threads,.condf.nat .r-linkedin{display:none}.condf.nat .condg>*{order:1}.condf.nat .r-whatsapp{order:0}.condf.nat .r-altro{order:-1}
+  .condesito{left:50%;bottom:calc(100% + 8px);transform:translateX(-50%)}
+  body.conbarra #indietro{display:none}}
+@media(max-width:400px){.condf{gap:2px;padding:4px}.condg{gap:2px}.condf .bot,.condf button{width:40px;height:42px}}
+@media(prefers-reduced-motion:reduce){.condf{transition:none}}@media print{.condf,#cond,#condt,#conde{display:none}}
