@@ -15,7 +15,7 @@ function frase(c,k,nome){
   const t=c.temi[k],p=el('span',t?t.t+' ':c.rivisto?'Non abbiamo individuato proposte specifiche su questo tema per le elezioni del 2027.':'Sintesi del programma non ancora disponibile.',t?null:'vuoto');if(t)p.append(fonte(t.u,`${c.nome}, ${nome}`));return p}
 function scheda(c,J,T){
   const s=el('article',null,'card scheda');s.id=c.id;const sx=el('div'),dx=el('div',null,'prog'),capo=el('div',null,'capo'),n=el('div');
-  n.append(el('h3',c.nome),el('p',c.partito,'m'));capo.append(foto(c),n);sx.append(capo);
+  n.append(el('h3',c.nome),el('p',c.partito,'m'));if(PARTITI[c.id]?.[1])n.append(logo(c.id));capo.append(foto(c),n);sx.append(capo);
   const eta=c.nascita?`Nat${c.f?'a':'o'} nel ${c.nascita}`:'',prec=c.precedenti?(c.precedenti.length?`si è già candidat${c.f?'a':'o'} nel ${c.precedenti.join(', ').replace(/, (?=[^,]*$)/,' e ')}`:'alla prima candidatura all’Eliseo'):'';
   if(c.incarico||eta)sx.append(el('p',[c.incarico,[eta,prec].filter(Boolean).join(', ')].filter(Boolean).map(x=>x.replace(/\.$/,'')).join('. ')+'.'));
   const f=el('dl',null,'fatti'),v=(t,d,i)=>{const b=el('div',null,i?'intero':null);b.append(el('dt',t),el('dd',d));f.append(b)};
