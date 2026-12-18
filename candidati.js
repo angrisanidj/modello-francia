@@ -53,7 +53,7 @@ const quando=d=>!d?'pagina senza data':d.length==7?gm(d+'-15',{month:'long',year
 const testa=s=>s.replace(/-\n/g,'').replace(/\n/g,' ');
 function griglie(P,C){
   const box=$('gbox'),tip=el('div',null,'gtip');tip.hidden=true;tip.id='gtip';let tema=P.temi[0].id,fissa=null,attesa;
-  const chiudi=()=>{clearTimeout(attesa);tip.hidden=true;box.querySelectorAll('.pos[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));fissa=null};
+  const chiudi=()=>{clearTimeout(attesa);tip.hidden=true;tip.classList.remove('fissa');box.querySelectorAll('.pos[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));fissa=null};
   function apri(b){
     clearTimeout(attesa);const c=C.find(x=>x.id==b.dataset.c),d=P.temi.flatMap(t=>t.domande).find(x=>x.q==b.dataset.q),r=P.risposte[c.id]?.[d.q];
     const n=[el('strong',c.nome),el('div',d.testo,'m'),el('div',r?ESITO[r.r]:'Non si esprime','es')];
@@ -64,7 +64,7 @@ function griglie(P,C){
     tip.style.left=Math.max(8,Math.min(g.width-w-8,q.left-g.left+q.width/2-w/2))+'px';
     const sotto=q.bottom-g.top+6,sopra=q.top-g.top-tip.offsetHeight-6;
     tip.style.top=(q.bottom+tip.offsetHeight+12>innerHeight&&sopra>=0?sopra:sotto)+'px'}
-  const dopo=()=>{clearTimeout(attesa);attesa=setTimeout(()=>{if(!fissa)chiudi()},200)};
+  const dopo=()=>{clearTimeout(attesa);attesa=setTimeout(()=>{if(!fissa)chiudi()},120)};
   tip.addEventListener('pointerenter',()=>clearTimeout(attesa));tip.addEventListener('pointerleave',e=>{if(e.pointerType!='touch')dopo()});
   document.addEventListener('pointerdown',e=>{if(!tip.hidden&&!tip.contains(e.target)&&!e.target.closest?.('.pos'))chiudi()});
   document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!tip.hidden){const b=box.querySelector('.pos[aria-expanded=true]');chiudi();b?.focus()}});
@@ -78,7 +78,7 @@ function griglie(P,C){
         p.setAttribute('aria-label',`${c.nome}, ${testa(d.breve)}: ${r?ESITO[r.r].toLowerCase():'non si esprime'}`);p.append(el('i',null,'seg '+(r?.r||'nd')));
         p.addEventListener('pointerenter',e=>{if(e.pointerType!='touch'&&!fissa)apri(p)});p.addEventListener('pointerleave',e=>{if(e.pointerType!='touch')dopo()});
         p.addEventListener('focus',()=>{if(!fissa)apri(p)});p.addEventListener('blur',e=>{if(!tip.contains(e.relatedTarget)&&!fissa)dopo()});
-        p.addEventListener('click',()=>{if(fissa==p){chiudi();return}apri(p);fissa=p});td.append(p);tr.append(td)});b.append(tr)});
+        p.addEventListener('click',()=>{if(fissa==p){chiudi();return}apri(p);fissa=p;tip.classList.add('fissa')});td.append(p);tr.append(td)});b.append(tr)});
     const a=el('thead');a.append(h);t.append(a,b);const w=el('div',null,'w');w.append(t);box.replaceChildren(w,tip);
     [...$('gtemi').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==tema))}
   $('gtemi').replaceChildren(...P.temi.map(t=>{const x=el('button',t.t);x.type='button';x.dataset.t=t.id;x.onclick=()=>{tema=t.id;disegna()};return x}));
