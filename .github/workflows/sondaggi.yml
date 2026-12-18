@@ -9,6 +9,10 @@ on:
         type: choice
         options: ['non cambiare', '1', '2']
         default: 'non cambiare'
+      prova_claude:
+        description: "Solo prova dell'accesso a Claude (segreto CLAUDE_CODE_OAUTH_TOKEN): nessuna raccolta, nessun commento"
+        type: boolean
+        default: false
   issue_comment:
     types: [created]
 permissions:
@@ -21,9 +25,10 @@ concurrency:
 jobs:
   aggiorna:
     if: >-
-      github.event_name != 'issue_comment' ||
-      (github.event.comment.user.login == github.repository_owner &&
-       contains(github.event.issue.labels.*.name, 'sondaggi'))
+      !inputs.prova_claude &&
+      (github.event_name != 'issue_comment' ||
+       (github.event.comment.user.login == github.repository_owner &&
+        contains(github.event.issue.labels.*.name, 'sondaggi')))
     runs-on: ubuntu-latest
     defaults:
       run: {shell: bash}   # con pipefail: un errore prima di una | non passa inosservato
@@ -126,6 +131,31 @@ jobs:
         run: |
           echo "Le immagini per i social non si sono aggiornate: restano quelle di prima. Il resto e' aggiornato."
           exit 1
+  # una domanda di una riga, per sapere se l'accesso a Claude funziona; dal pulsante con "prova_claude"
+  prova_claude:
+    if: inputs.prova_claude
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    steps:
+      - name: Claude risponde?
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+        run: |
+          [ -n "$CLAUDE_CODE_OAUTH_TOKEN" ] || { echo "::error::Manca il segreto CLAUDE_CODE_OAUTH_TOKEN."; exit 1; }
+          npm install -g --silent @anthropic-ai/claude-code@2.1.345
+          cd "$RUNNER_TEMP"
+          claude -p --restricted --permission-mode dontAsk --strict-mcp-config --no-session-persistence --model opus --tools "" \
+            --output-format json "Rispondi solo con la parola: funziona" > r.json || true
+          python3 - <<'PY'
+          import json,sys
+          try:j=json.load(open('r.json',encoding='utf-8'))
+          except Exception:print('::error::Claude non ha dato una risposta leggibile:',open('r.json',encoding='utf-8',errors='replace').read()[:400]);sys.exit(1)
+          print('modelli:',', '.join(j.get('modelUsage') or {}),'| risposta:',str(j.get('result',''))[:300])
+          if j.get('is_error') is not False:print("::error::L'accesso a Claude non funziona.");sys.exit(1)
+          print("L'accesso a Claude funziona.")
+          PY
   # Claude legge i documenti dei casi nuovi dell'avviso e propone le risposte in un commento.
   # E' solo una proposta: il commento e' del bot, e applica.py registra solo i commenti di Daniele.
   # Niente comandi ne' file fuori dalla sua cartella; pagine web solo dei siti in domini.txt (Commission e istituti).
@@ -172,7 +202,7 @@ jobs:
             --allowedTools Read Grep Glob WebSearch $(sed 's/.*/WebFetch(domain:&)/' domini.txt) \
             --json-schema "$(python3 "$GITHUB_WORKSPACE/scripts/controllo.py" schema)" --output-format json \
             < richiesta.md > risposta.json \
-            || { echo "::error::Claude non ha risposto: $(jq -r '.result // empty' risposta.json 2>/dev/null | head -c 400)"; exit 1; }
+            || { echo "::error::Claude non ha risposto: $(python3 -c "import json;print(str(json.load(open('risposta.json')).get('result',''))[:400])" 2>/dev/null)"; exit 1; }
       - name: Commento nell'avviso
         if: steps.casi.outputs.avviso
         env:
