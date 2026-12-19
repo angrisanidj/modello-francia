@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="versione" content="3d958605"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>I risultati delle presidenziali francesi dal 1965: dipartimenti, comuni e seggi</title>
+<meta name="description" content="Tutte le elezioni presidenziali francesi dal 1965 al 2022, primo turno e ballottaggio: risultati ufficiali, mappe dei dipartimenti e dei comuni, e dal 2002 i singoli seggi elettorali.">
+<meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b1228">
+<link rel="canonical" href="https://angrisanidj.github.io/modello-francia/risultati.html">
+<meta property="og:type" content="website"><meta property="og:locale" content="it_IT"><meta property="og:url" content="https://angrisanidj.github.io/modello-francia/risultati.html">
+<meta property="og:title" content="Come ha votato la Francia: le presidenziali dal 1965"><meta property="og:description" content="Undici elezioni, primo turno e ballottaggio: risultati ufficiali, dipartimenti, comuni e seggi elettorali.">
+<meta property="og:image" content="https://angrisanidj.github.io/modello-francia/immagini/anteprima.png?v=818cbef6"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath d='M0 0h1v3H0z' fill='%231f3f9e'/%3E%3Cpath d='M1 0h1v3H1z' fill='%23fff'/%3E%3Cpath d='M2 0h1v3H2z' fill='%23e1000f'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500..700&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
+<link rel="stylesheet" href="comune.css?v=83546233"><link rel="stylesheet" href="risultati.css?v=d51af66c"></head><body>
+<main>
+<header><p><a href="./" id="testa">← Sondaggi e probabilità</a></p>
+<h1>Come ha votato la Francia</h1>
+<p id="intro">Tutte le elezioni presidenziali della Quinta Repubblica dal 1965, quando il presidente è stato eletto per la prima volta direttamente dai cittadini: i risultati ufficiali del primo turno e del ballottaggio, il voto in ogni dipartimento e in ogni comune e, dal 2002, nei singoli seggi elettorali. La sera del voto del 2027 questa pagina mostrerà anche i risultati in diretta.</p>
+<p class="m" id="stato" role="status">Caricamento dei dati…</p><noscript><p>JavaScript è disattivato nel tuo browser. Per visualizzare i risultati è necessario attivarlo.</p></noscript></header>
+<div id="tutto" hidden>
+<div id="scelta" class="scelta"><div class="anni gr" id="anni" role="group" aria-label="Elezione"></div><div class="gr turni" id="turni" role="group" aria-label="Turno"><button type="button" data-t="0">Primo turno</button><button type="button" data-t="1">Ballottaggio</button></div></div>
+
+<div id="kpi" class="card"></div>
+
+<section id="naz"><h2 id="tnaz">Il voto nazionale</h2><p class="m" id="snaz"></p>
+<div class="card"><div class="testa"><div><h3 id="t3naz">Risultato ufficiale</h3><p class="m" id="fnaz"></p></div><button type="button" id="inaz">Salva immagine</button></div><div id="bnaz"></div><div id="cnaz" class="conti"></div></div></section>
+
+<section id="dip"><h2>La mappa dei dipartimenti</h2><p class="m" id="sdip"></p>
+<div class="card"><div class="testa"><div><h3 id="t3dip"></h3><p class="m" id="fdip"></p></div><button type="button" id="idip">Salva immagine</button></div>
+<div class="f modi"><div class="gr" id="mdip" role="group" aria-label="Che cosa mostra la mappa"></div><label id="ldip" hidden>Candidato<select id="cdip"></select></label></div>
+<div class="mappa"><div class="g" id="gdip"></div><div class="leg" id="legdip"></div></div><div id="ddip" class="scheda" aria-live="polite"></div></div></section>
+
+<section id="com"><h2>La mappa dei comuni</h2><p class="m" id="scom"></p>
+<div class="card"><div id="apri"><p>La mappa dei circa 35.000 comuni pesa poco meno di un megabyte, più circa un megabyte per ogni elezione: si scarica solo se la apri.</p><button type="button" class="pieno" id="bapri">Apri la mappa dei comuni</button></div>
+<div id="cbox" hidden><div class="testa"><div><h3 id="t3com"></h3><p class="m" id="fcom"></p></div><div class="cerca"><label for="qcom" class="m">Cerca un comune</label><input id="qcom" type="search" autocomplete="off" placeholder="Per esempio Lille"><div id="rcom" class="rcom" role="listbox"></div></div></div>
+<div class="f modi"><div class="gr" id="mcom" role="group" aria-label="Che cosa mostra la mappa"></div><label id="lcom" hidden>Candidato<select id="ccom"></select></label></div>
+<div class="tela"><canvas id="tela" role="img" aria-label="Mappa dei comuni francesi"></canvas><div class="zoom"><button type="button" id="zpiu" aria-label="Ingrandisci">+</button><button type="button" id="zmeno" aria-label="Riduci">−</button><button type="button" id="ztutta">Tutta la Francia</button></div><div class="tip" id="tcom" hidden></div></div>
+<div class="leg" id="legcom"></div><p class="m" id="ncom"></p><div id="dcom" class="scheda" aria-live="polite"></div></div></div></section>
+
+<section id="oltre"><h2>Oltremare e Francesi all’estero</h2><p class="m" id="soltre"></p><div class="card" id="boltre"></div></section>
+
+<section id="citta"><h2>Le grandi città</h2><p class="m">Le dieci città più popolose. Parigi, Marsiglia e Lione sono divise in arrondissement.</p><div class="card" id="bcitta"></div></section>
+
+<section id="tempo"><h2>Come è cambiato il voto al primo turno</h2><p class="m">La quota dei voti validi raccolta da ciascuna famiglia politica al primo turno, su tutta la Francia. La famiglia di ogni candidato è una nostra classificazione, utile solo per confrontare le elezioni; il partito è indicato accanto al nome.</p><div class="card"><div id="btempo"></div><div class="leg" id="legtempo"></div></div></section>
+
+<section id="tutte"><h2>Tutte le elezioni</h2><p class="m">Tocca un anno per vedere i suoi risultati.</p><div class="card" id="btutte"></div></section>
+
+<section><details class="come" id="fonti"><summary><h2>Fonti e note</h2></summary>
+<p><strong>Totali nazionali.</strong> Sono i risultati proclamati dal Consiglio costituzionale, con l’oltremare e il voto dei Francesi all’estero. Prima del 2017 le schede bianche e quelle nulle erano contate insieme; dal 2017 sono separate (le nulle del 2017 sono ricavate per differenza).</p>
+<p><strong>Dal 1995 al 2022.</strong> Risultati per comune (1995) e per seggio elettorale (dal 2002) del Ministero dell’Interno, pubblicati su data.gouv.fr con la Licence Ouverte. Nel 1995, 2002 e 2007 i file non contengono le collettività del Pacifico né il voto all’estero, che restano solo nel totale nazionale. Wallis e Futuna è pubblicata come un unico risultato. Nel 1995 il Ministero dà Parigi solo come città intera: gli arrondissement vengono dalla raccolta di Cagé e Piketty, che per quell’anno coincide con il Ministero in tutti i comuni. Nel 2022 a Parigi c’è anche il seggio del voto per corrispondenza dei detenuti: è contato nel totale della città, non in un arrondissement.</p>
+<p><strong>Dal 1965 al 1988.</strong> Il Ministero non ha pubblicato dati aperti. I dipartimenti vengono dal Centro di dati socio-politici di Sciences Po (CDSP, licenza ODbL), che somma le circoscrizioni; al primo turno li confrontiamo con le percentuali di Laurent de Boissieu (france-politique.fr, CC BY). I comuni vengono dalla raccolta di Julia Cagé e Thomas Piketty, ricavata dai verbali conservati agli Archivi nazionali (J. Cagé e T. Piketty, <em>Une histoire du conflit politique</em>, Seuil, 2023). Le tre fonti non sempre coincidono: per ogni dipartimento teniamo quella confermata da un’altra, e mostriamo i comuni solo dove la raccolta di Cagé e Piketty torna con i totali del dipartimento. Altrove i comuni restano grigi. Nel 1974, al primo turno, molti dipartimenti hanno solo le percentuali. Per questi anni non ci sono dati dell’oltremare.</p>
+<p><strong>I confini.</strong> Tutti i risultati sono riportati sui comuni di oggi (2026): quando più comuni si sono fusi, i loro voti sono sommati, con la tabella dei cambiamenti dell’INSEE. Nel 1965 la regione di Parigi aveva ancora i vecchi dipartimenti della Senna e della Senna e Oise, e la Corsica è stata divisa in due nel 1976: sulla mappa questi dipartimenti sono disegnati con i confini di oggi. I confini vengono dai «Contours administratifs» di Etalab (IGN e OpenStreetMap, licenza ODbL). L’oltremare è disegnato in riquadri, ognuno con la sua scala; della Polinesia francese si vedono solo le isole della Società.</p>
+<p><strong>Le famiglie politiche.</strong> I colori raggruppano i candidati per famiglia politica, per confrontare elezioni diverse. È una semplificazione: il partito di ogni candidato è sempre scritto accanto al nome.</p>
+<p>I dati elaborati per questa pagina sono nel <a href="https://github.com/angrisanidj/modello-francia/tree/main/dati/risultati">repository del modello</a>, con lo script che li prepara.</p></details></section>
+</div>
+<nav aria-labelledby="altre-t"><h2 id="altre-t">Le altre pagine</h2><div class="porte"><a class="rimando" href="candidati.html"><span class="rv volti" aria-hidden="true"><img src="immagini/le-pen.webp" alt="" loading="lazy" style="--c:var(--s1)"><img src="immagini/melenchon.webp" alt="" loading="lazy" style="--c:var(--s2)"><img src="immagini/lisnard.webp" alt="" loading="lazy" style="--c:var(--s3)"><img src="immagini/glucksmann.webp" alt="" loading="lazy" style="--c:var(--s4)"><img src="immagini/philippe.webp" alt="" loading="lazy" style="--c:var(--s5)"></span><span class="rt"><em>Le schede</em><strong>I candidati</strong><span>Chi sono, quando hanno annunciato la candidatura, i video degli annunci e le loro proposte.</span></span><span class="rf" aria-hidden="true">→</span></a>
+<a class="rimando" href="test.html"><span class="rv scelte" aria-hidden="true"><i class="si">✓ Sì</i><i>No</i><i class="st">★</i></span><span class="rt"><em>Il test</em><strong>Con chi sei più d’accordo?</strong><span>Rispondi alle stesse domande poste ai candidati e scopri chi la pensa come te.</span></span><span class="rf" aria-hidden="true">→</span></a></div></nav>
+<a class="bot" id="indietro" href="./" hidden>←<span>Sondaggi e probabilità</span></a>
+<footer><strong id="condt" style="color:var(--fg)">Condividi la pagina</strong><div class="cond" id="cond" role="group" aria-labelledby="condt"></div><p id="conde" role="status"></p>
+<p class="m">Daniele Angrisani · Elaborazione su dati del Consiglio costituzionale, del Ministero dell’Interno, del CDSP, di J. Cagé e T. Piketty, di Laurent de Boissieu, dell’INSEE e di Etalab.</p></footer>
+</main>
+<script src="comune.js?v=cdf478b6"></script><script src="risultati.js?v=04883d7a"></script>
+</body></html>

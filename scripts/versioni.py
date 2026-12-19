@@ -9,7 +9,7 @@ ricarica la pagina una volta (l'HTML resta dieci minuti nella memoria del browse
 import hashlib,re,sys
 from pathlib import Path
 RAD=Path(__file__).resolve().parent.parent;vecchie=[]
-for p in ('index.html','candidati.html','test.html','riservato/index.html'):
+for p in ('index.html','candidati.html','test.html','risultati.html','riservato/index.html'):
     f=RAD/p;t=f.read_text(encoding='utf-8')
     def v(m):
         h=hashlib.sha256((f.parent/m[2]).read_bytes().replace(b'\r\n',b'\n')).hexdigest()[:8];return f'{m[1]}{m[2]}?v={h}"'

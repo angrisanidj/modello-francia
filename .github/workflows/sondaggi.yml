@@ -2,6 +2,9 @@ name: Aggiorna sondaggi
 on:
   schedule:
     - cron: '17 7,17 * * *'   # due giri al giorno: 8:17 e 18:17 a Parigi d'inverno, un'ora dopo con l'ora legale
+    # giri di riserva, un'ora e mezza dopo: GitHub a volte ritarda o salta i giri a orario (19 dicembre 2026: nessun giro la mattina,
+    # il 18 sera quasi quattro ore di ritardo). Il lavoro riserva li ferma se nelle ultime tre ore c'e' gia' un giro riuscito o in corso
+    - cron: '47 8,18 * * *'
   workflow_dispatch:
     inputs:
       fase:
@@ -23,8 +26,32 @@ concurrency:
   group: ${{ github.event_name == 'issue_comment' && (github.event.comment.user.login != github.repository_owner || !contains(github.event.issue.labels.*.name, 'sondaggi')) && github.run_id || 'sondaggi' }}
   queue: max   # due commenti ravvicinati si registrano tutti e due: senza, il secondo annulla il primo in attesa
 jobs:
+  riserva:
+    if: github.event_name == 'schedule' && github.event.schedule == '47 8,18 * * *'
+    runs-on: ubuntu-latest
+    permissions: {actions: read}
+    outputs:
+      serve: ${{ steps.c.outputs.serve }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          QUESTO: ${{ github.run_id }}
+        run: |
+          da=$(date -u -d '3 hours ago' +%Y-%m-%dT%H:%M:%SZ)
+          # giri a orario o lanciati a mano dopo $da, escluso questo: riusciti, in coda o in corso
+          n=$(gh api "repos/$REPO/actions/workflows/sondaggi.yml/runs?created=%3E$da&per_page=50" \
+            --jq "[.workflow_runs[] | select(.id != $QUESTO and (.event == \"schedule\" or .event == \"workflow_dispatch\")
+                   and (.conclusion == \"success\" or .status != \"completed\"))] | length")
+          if [ "$n" -gt 0 ]; then echo "Gia' fatto: $n giri dopo $da. Il giro di riserva non serve."; echo serve=no >> "$GITHUB_OUTPUT"
+          else echo "Nessun giro riuscito dopo $da: parte il giro di riserva."; echo serve=si >> "$GITHUB_OUTPUT"; fi
   aggiorna:
+    needs: riserva
+    # senza il lavoro riserva (giri normali, a mano, commenti) o se il suo controllo non riesce, il giro parte comunque
     if: >-
+      !cancelled() &&
+      (needs.riserva.result != 'success' || needs.riserva.outputs.serve == 'si') &&
       !inputs.prova_claude &&
       (github.event_name != 'issue_comment' ||
        (github.event.comment.user.login == github.repository_owner &&
