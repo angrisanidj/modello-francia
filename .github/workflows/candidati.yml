@@ -49,7 +49,7 @@ jobs:
         run: |
           python3 scripts/anteprime.py
           python3 scripts/versioni.py
-          bash scripts/salva.sh "Immagini per i social: aggiornamento $(date +%F)" immagini index.html candidati.html test.html riservato/index.html
+          bash scripts/salva.sh "Immagini per i social: aggiornamento $(date +%F)" immagini index.html candidati.html test.html risultati.html riservato/index.html
       - name: Avvisi
         env:
           GH_TOKEN: ${{ github.token }}

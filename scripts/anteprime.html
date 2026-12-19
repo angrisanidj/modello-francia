@@ -10,11 +10,20 @@ html,body{width:1200px;height:630px;overflow:hidden}body{background:linear-gradi
 .coppia #volti{grid-template-columns:repeat(2,auto);justify-content:center;gap:0 130px;bottom:36px}.coppia #volti img,.coppia #volti .iniz{width:236px!important;height:236px!important;border-width:6px}.coppia #volti div{font-size:34px}
 .candidati h1{font-size:68px}.candidati #testo{top:46px}.iniz{display:grid;place-items:center;margin:0 auto;border-radius:50%;border:5px solid var(--c);background:var(--su);font:600 44px/1 var(--serif);color:var(--fg)}
 .ballottaggio #volti .iniz{width:176px;height:176px;font-size:64px;margin-bottom:10px}.candidati #volti{grid-template-columns:repeat(var(--n),1fr);gap:16px 0;bottom:34px}.candidati #volti img,.candidati #volti .iniz{width:var(--d);height:var(--d);border-width:4px;margin-bottom:4px}.candidati #volti div{font-size:var(--f)}
+.risultati #bandiera{display:none}.risultati #testo{right:auto;width:470px;top:50px}.risultati #sopra{font-size:23px}.risultati h1{white-space:normal;font-size:62px;line-height:1.04;margin:14px 0 18px}.risultati #sotto{font-size:26px;max-width:none}
+#mappe{position:absolute;right:44px;top:46px;width:624px;display:grid;grid-template-columns:repeat(4,1fr);gap:6px 8px}#mappe div{text-align:center;font:600 19px/1 var(--sans);color:var(--mut)}#mappe svg{display:block;width:100%;height:auto;margin-bottom:4px}
+#leg{position:absolute;left:64px;bottom:68px;width:480px}#leg p{margin:0 0 12px;font-size:19px;color:var(--mut)}#leg span{display:inline-flex;align-items:center;gap:8px;font-size:20px;margin:0 15px 10px 0;white-space:nowrap}#leg i{width:18px;height:18px;border-radius:3px;background:var(--c)}
 </style></head><body><div id="bandiera"></div><div id="testo"><p id="sopra">Daniele Angrisani · Sondaggi e proiezioni</p><h1></h1><p id="sotto"></p></div><div id="volti"></div>
 <script src="../comune.js"></script><script>
 const D=__DATI__,p=D.pagina;document.body.className=p;
+if(D.mappe){   // pagina dei risultati: una piccola mappa per elezione e la legenda delle famiglie
+  const box=el('div');box.id='mappe';document.body.append(box);const NS='http://www.w3.org/2000/svg';
+  D.mappe.anni.forEach(([a,col,uniti])=>{const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox','4 0 632 610');
+    for(const [c,d] of Object.entries(D.mappe.paths)){const e=document.createElementNS(NS,'path'),f=col[c]||'#1c2747';e.setAttribute('d',d);e.setAttribute('fill',f);e.setAttribute('stroke',uniti.includes(c)?f:'#0b1228');e.setAttribute('stroke-width',1.4);uniti.includes(c)?s.prepend(e):s.append(e)}
+    const d=el('div');d.append(s,String(a));box.append(d)});
+  const g=el('div');g.id='leg';g.append(el('p',D.nota),...D.mappe.legenda.map(([c,n])=>{const s=el('span'),i=el('i');i.style.setProperty('--c',c);s.append(i,n);return s}));document.body.append(g)}
 const h=document.querySelector('h1');h.textContent=D.titolo;$('sotto').textContent=D.sotto;if(D.volti.length<3)document.body.classList.add('coppia');   // i testi di ogni fase stanno in anteprime.py
 const q=Math.max(5,Math.ceil(D.volti.length/2)),V=$('volti').style;V.setProperty('--n',q);V.setProperty('--d',Math.min(118,1072/q-18)+'px');V.setProperty('--f',Math.min(21,150/q)+'px');   // due file, piu' piccole se i candidati aumentano
 $('volti').append(...D.volti.map(([id,n,s])=>{const d=el('div'),i=s?el('b',s,'iniz'):el('img');if(!s)i.src='../immagini/'+id+'.webp';i.style.setProperty('--c',colore(id));d.append(i,n);return d}));
-document.fonts.ready.then(()=>{for(let k=parseFloat(getComputedStyle(h).fontSize);h.scrollWidth>1072&&k>34;h.style.fontSize=--k+'px');});                // due cognomi lunghi devono stare su una riga
+if(!D.mappe)document.fonts.ready.then(()=>{for(let k=parseFloat(getComputedStyle(h).fontSize);h.scrollWidth>1072&&k>34;h.style.fontSize=--k+'px');});                // due cognomi lunghi devono stare su una riga
 </script></body></html>
