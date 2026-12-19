@@ -9,7 +9,7 @@
     {
      "q": "L1",
      "breve": "Abrogare la riforma del 2023",
-     "testo": "Abrogare la riforma delle pensioni del 2023 (età legale a 64 anni)?"
+     "testo": "Abrogare la riforma delle pensioni del 2023, che alza gradualmente a 64 anni l'età di pensionamento?"
     },
     {
      "q": "L2",
@@ -19,7 +19,7 @@
     {
      "q": "L3",
      "breve": "Pensione oltre i 64 anni",
-     "testo": "Portare l'età legale oltre i 64 anni, o legarla alla speranza di vita?"
+     "testo": "Portare l'età di pensionamento oltre i 64 anni, o legarla alla speranza di vita?"
     },
     {
      "q": "L4",
@@ -1499,7 +1499,7 @@
     "it": "L'età di pensionamento resterà al livello attuale di 62 anni e 9 mesi.",
     "url": "https://www.debout-la-france.fr/projet/economie-travail/",
     "data": "2026-12-15",
-    "nota": "Dal programma economico di Debout la France (opuscolo datato 15 dicembre 2026): l'età legale resta quella attuale e non viene portata oltre."
+    "nota": "Dal programma economico di Debout la France (opuscolo datato 15 dicembre 2026): l'età di pensionamento resta quella attuale e non viene portata oltre."
    }
   },
   "arthaud": {
