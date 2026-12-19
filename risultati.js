@@ -226,6 +226,7 @@ function dettaglioDip(k,nome,r){
   const x=el('button','Chiudi');x.type='button';x.onclick=()=>box.replaceChildren();h.append(x);box.append(h);
   let nota=null;
   const ft=tur().fonte_dip?.[k];if(ft){nota=el('p',{cdsp:'Fonte: CDSP (somma delle circoscrizioni).',cp:'Fonte: J. Cagé e T. Piketty (somma dei comuni); il dato del CDSP non torna con le percentuali di Laurent de Boissieu.',boissieu:''}[ft],'m')}
+  if(tur().incompleti?.includes(k)){const s='Nella raccolta di Cagé e Piketty mancano alcuni comuni di questo dipartimento: nella mappa dei comuni restano grigi.';if(nota?.textContent)nota.textContent+=' '+s;else nota=el('p',s,'m')}
   if(tur().dubbi?.includes(k))nota=el('p','Per questo dipartimento il CDSP e la raccolta di Cagé e Piketty danno risultati diversi di oltre un punto: mostriamo il CDSP.','m nota');
   tabellaRisultati(r,box,nota);
   if(R.geo&&k!='ZZ'){const a=el('button','Vedi i comuni sulla mappa');a.type='button';a.onclick=()=>{zoomDip((E.unita?.[k]||[k])[0]);$('com').scrollIntoView({behavior:'smooth'})};box.append(a)}
@@ -250,26 +251,30 @@ function oltre(){
 function tutte(){
   const t=el('table',null,'ttutte'),h=el('tr');['Anno','Eletto','Ballottaggio','Sconfitto','Affluenza 1º turno','Affluenza ballottaggio'].forEach(x=>h.append(el('th',x)));const th=el('thead');th.append(h);const tb=el('tbody');
   S.elezioni.forEach(e=>{const u=e.turni[1].ufficiale,v=u.riga,w=v[5]>v[6]?0:1,c=e.candidati[u.cand[w]],l=e.candidati[u.cand[1-w]],tr=el('tr');tr.dataset.a=e.anno;tr.tabIndex=0;
-    const nm=(x,i)=>{const s=el('span',x.nome,'nc');s.style.setProperty('--c',e.col[i]);const d=el('td');d.append(s,el('small',' '+x.partito));return d};
-    tr.append(el('td',String(e.anno)),nm(c,u.cand[w]),el('td',num(100*v[5+w]/v[4],1)+'%'),nm(l,u.cand[1-w]),el('td',p1(affl(e.turni[0].ufficiale.riga))),el('td',p1(affl(v))));
+    const nm=(x,i,q)=>{const s=el('span',x.nome,'nc');s.style.setProperty('--c',e.col[i]);const d=el('td'),n=el('span');n.append(s,el('small',' '+x.partito));d.append(n);if(q)d.append(el('b',q,'pc'));return d};   // pc: il voto dello sconfitto, solo sul telefono
+    tr.append(el('td',String(e.anno)),nm(c,u.cand[w]),el('td',num(100*v[5+w]/v[4],1)+'%'),nm(l,u.cand[1-w],num(100*v[6-w]/v[4],1)+'%'),el('td',p1(affl(e.turni[0].ufficiale.riga))),el('td',p1(affl(v))));
     tr.onclick=()=>{scegli(e.anno,T);$('scelta').scrollIntoView({behavior:'smooth'})};tr.onkeydown=k=>{if(k.key=='Enter')tr.onclick()};tb.append(tr)});
   t.append(th,tb);const w=el('div',null,'w');w.append(t);$('btutte').replaceChildren(w);
   esporta('itutte','presidenziali-1965-2022','Tutte le elezioni',()=>immagineR('Le presidenziali francesi dal 1965','Chi ha vinto il ballottaggio, con quale risultato, e l’affluenza ai due turni',[['',tabellaSvg(['Anno','Eletto','Ballottaggio','Sconfitto','Affluenza 1º turno','Affluenza ballottaggio'],S.elezioni.map(e=>{const u=e.turni[1].ufficiale,v=u.riga,w=v[5]>v[6]?0:1;return [String(e.anno),[e.col[u.cand[w]],e.candidati[u.cand[w]].nome],num(100*v[5+w]/v[4],1)+'%',[e.col[u.cand[1-w]],e.candidati[u.cand[1-w]].nome],p1(affl(e.turni[0].ufficiale.riga)),p1(affl(v))]}))]]))}
-function tempo(){
-  const ordine=['esd','sin','soc','eco','cen','des','sov','exd','alt'],W=900,h=30,g=10,lx=46,s=sv('svg',{viewBox:`0 0 ${W} ${S.elezioni.length*(h+g)}`,role:'img','aria-label':'Quote delle famiglie politiche al primo turno, dal 1965 al 2022'});
-  const box=$('btempo');box.className='g';box.replaceChildren(s);
+const ORDINE=['esd','sin','soc','eco','cen','des','sov','exd','alt'];
+function barreTempo(W){   // una barra per elezione; W e' la larghezza vera in pixel, cosi' i numeri restano leggibili anche sul telefono
+  const h=W<560?24:30,g=W<560?8:10,lx=W<560?38:46,s=sv('svg',{viewBox:`0 0 ${W} ${S.elezioni.length*(h+g)}`,role:'img','aria-label':'Quote delle famiglie politiche al primo turno, dal 1965 al 2022'});
   S.elezioni.forEach((e,k)=>{const r=e.turni[0].ufficiale.riga,f={};e.candidati.forEach((c,i)=>f[c.famiglia]=(f[c.famiglia]||0)+100*r[5+i]/r[4]);
     let x=lx;const y=k*(h+g);s.append(sv('text',{x:0,y:y+h/2+5,class:'n'},String(e.anno)));
-    ordine.forEach(o=>{if(!f[o])return;const w=(W-lx)*f[o]/100,rc=sv('rect',{x:x+1,y,width:Math.max(0,w-2),height:h,fill:FC[o],rx:2,'data-f':o,'data-a':e.anno});s.append(rc);
-      if(w>34)s.append(sv('text',{x:x+w/2,y:y+h/2+5,'text-anchor':'middle',class:'in',style:'fill:#0b1228;font-weight:700'},Math.round(f[o])));x+=w})});
-  tocca(s,e=>{const t=e.target.closest('[data-f]');if(!t){via(box);return}const el_=S.elezioni.find(x=>x.anno==t.dataset.a),r=el_.turni[0].ufficiale.riga,o=t.dataset.f;
-    const chi=el_.candidati.map((c,i)=>[c,100*r[5+i]/r[4]]).filter(([c])=>c.famiglia==o).sort((a,b)=>b[1]-a[1]);
-    fumetto(box,e,[`${S.famiglie[o]}, ${t.dataset.a}: ${num(chi.reduce((a,b)=>a+b[1],0),1)}%`,...chi.map(([c,q])=>`${c.nome} ${num(q,1)}%`)])},()=>via(box));
-  $('legtempo').replaceChildren(...ordine.map(o=>{const d=el('span',S.famiglie[o]);d.style.setProperty('--c',FC[o]);return d}));
-  esporta('itempo','famiglie-politiche-1965-2022','Il voto al primo turno per famiglia politica',()=>{
-    const c=s.cloneNode(true),H=S.elezioni.length*(h+g),fine=legendaSvg(c,[{v:ordine.map(o=>[FC[o],S.famiglie[o]])}],0,H+14,W);c.setAttribute('viewBox',`0 0 ${W} ${fine}`);
+    ORDINE.forEach(o=>{if(!f[o])return;const w=(W-lx)*f[o]/100,rc=sv('rect',{x:x+1,y,width:Math.max(0,w-2),height:h,fill:FC[o],rx:2,'data-f':o,'data-a':e.anno});s.append(rc);
+      if(w>(W>=560?34:f[o]<9.5?16:22))s.append(sv('text',{x:x+w/2,y:y+h/2+(W<560?4:5),'text-anchor':'middle',class:'in',style:'fill:#0b1228;font-weight:700'},Math.round(f[o])));x+=w})});
+  return s}
+function tempo(){
+  const box=$('btempo');box.className='g';let largo=0;
+  const fai=()=>{const W=Math.max(300,Math.round(box.clientWidth||900));if(Math.abs(W-largo)<8)return;largo=W;const s=barreTempo(W);box.replaceChildren(s);
+    tocca(s,e=>{const t=e.target.closest('[data-f]');if(!t){via(box);return}const el_=S.elezioni.find(x=>x.anno==t.dataset.a),r=el_.turni[0].ufficiale.riga,o=t.dataset.f;
+      const chi=el_.candidati.map((c,i)=>[c,100*r[5+i]/r[4]]).filter(([c])=>c.famiglia==o).sort((a,b)=>b[1]-a[1]);
+      fumetto(box,e,[`${S.famiglie[o]}, ${t.dataset.a}: ${num(chi.reduce((a,b)=>a+b[1],0),1)}%`,...chi.map(([c,q])=>`${c.nome} ${num(q,1)}%`)])},()=>via(box))};
+  fai();if(!box._ro){box._ro=new ResizeObserver(fai);box._ro.observe(box)}
+  $('legtempo').replaceChildren(...ORDINE.map(o=>{const d=el('span',S.famiglie[o]);d.style.setProperty('--c',FC[o]);return d}));
+  esporta('itempo','famiglie-politiche-1965-2022','Il voto al primo turno per famiglia politica',()=>{   // l'immagine resta larga 900, come prima
+    const W=900,c=barreTempo(W),H=S.elezioni.length*40,fine=legendaSvg(c,[{v:ORDINE.map(o=>[FC[o],S.famiglie[o]])}],0,H+14,W);c.setAttribute('viewBox',`0 0 ${W} ${fine}`);
     return immagineR('Come è cambiato il voto in Francia','Quota dei voti validi per famiglia politica al primo turno delle presidenziali, 1965-2022',[['',c]])})}
-
 // ---------- comuni ----------
 async function apriComuni(){
   const b=$('bapri');b.disabled=true;b.textContent='Caricamento…';
@@ -279,7 +284,7 @@ async function apriComuni(){
       anelli.forEach(a=>{let x=a[0],y=a[1];p.moveTo(x/q,y/q);for(let i=2;i<a.length;i+=2){x+=a[i];y+=a[i+1];p.lineTo(x/q,y/q);if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}p.closePath()});
       return {cod,n,p,b:[x0/q,y0/q,x1/q,y1/q],d:cod.startsWith('97')||cod.startsWith('98')?cod.slice(0,3):cod.slice(0,2),cerca:norm(n)+({'75056':' parigi','69123':' lione','13055':' marsiglia'}[cod]||'')}})};
     R.per=Object.fromEntries(R.geo.c.map(c=>[c.cod,c]));
-    griglia();
+    griglia();R.par=riquadroParigi();
     await caricaAnno();
   }catch(e){console.error(e);b.disabled=false;b.textContent='Riprova';$('ncom').textContent='Non è stato possibile caricare la mappa.';return}
   $('apri').hidden=true;$('cbox').hidden=false;
@@ -306,34 +311,49 @@ function visibile(c){   // la citta' intera o i suoi arrondissement, non entramb
   return true}
 function impostaTela(){
   const cv=$('tela'),box=cv.parentElement;
-  const ridim=()=>{const w=box.clientWidth,h=Math.round(w*R.geo.h/R.geo.w);cv.style.height=h+'px';cv.width=Math.round(w*devicePixelRatio);cv.height=Math.round(h*devicePixelRatio);R.css=w;R.off=null;disegnaComuni(true)};
+  const ridim=()=>{const w=box.clientWidth,h=Math.round(w*R.geo.h/R.geo.w);if(w==R.css&&R.dp)return;R.dp=Math.min(devicePixelRatio||1,2);cv.style.height=h+'px';cv.width=Math.round(w*R.dp);cv.height=Math.round(h*R.dp);R.css=w;R.vista=fissa(R.vista);R.base=R.foto=null;disegnaComuni(true)};
   new ResizeObserver(ridim).observe(box);
-  // trascinamento, pizzico e rotella (con Ctrl o Cmd, per non bloccare lo scorrimento della pagina)
+  // trascinamento, pizzico e rotella (con Ctrl o Cmd, per non bloccare lo scorrimento della pagina).
+  // Sul telefono, con la mappa intera, un dito scorre la pagina e due dita ingrandiscono; ingrandita, un dito la sposta
+  cv.addEventListener('touchstart',e=>{if(e.touches.length>1)e.preventDefault()},{passive:false});
+  cv.addEventListener('touchmove',e=>{if(e.touches.length>1||!intera())e.preventDefault()},{passive:false});
   const pt=new Map();let mosso=0,ini=null;
   cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pt.set(e.pointerId,[e.offsetX,e.offsetY]);mosso=0;ini=vista().slice()});
   cv.addEventListener('pointermove',e=>{
     if(!pt.has(e.pointerId)){if(e.pointerType=='mouse')tip(e);return}
     const prima=pt.get(e.pointerId);pt.set(e.pointerId,[e.offsetX,e.offsetY]);
-    if(pt.size==1){const dx=e.offsetX-prima[0],dy=e.offsetY-prima[1];mosso+=Math.abs(dx)+Math.abs(dy);if(mosso>4){const v=vista(),k=v[2];R.vista=[v[0]-dx/k,v[1]-dy/k,k];disegnaComuni(false)}}
+    if(pt.size==1){const dx=e.offsetX-prima[0],dy=e.offsetY-prima[1];mosso+=Math.abs(dx)+Math.abs(dy);if(mosso>4){const v=vista(),k=v[2];R.vista=fissa([v[0]-dx/k,v[1]-dy/k,k]);disegnaComuni(false)}}
     else if(pt.size==2){const [a,b]=[...pt.values()],o=[[a,b]].map(([p,q])=>Math.hypot(p[0]-q[0],p[1]-q[1]))[0];
       const pa=[...pt.entries()].map(([id,p])=>id==e.pointerId?prima:p),od=Math.hypot(pa[0][0]-pa[1][0],pa[0][1]-pa[1][1]);
       if(od>0){zoom(o/od,(a[0]+b[0])/2,(a[1]+b[1])/2,false);mosso=99}}});
-  const fine=e=>{const era=pt.has(e.pointerId);pt.delete(e.pointerId);if(!era)return;if(mosso<5&&e.type=='pointerup'){const c=sotto(e.offsetX,e.offsetY);if(c)seleziona(c.cod,false)}else disegnaComuni(true)};
+  const fine=e=>{const era=pt.has(e.pointerId);pt.delete(e.pointerId);if(!era)return;if(mosso<5&&e.type=='pointerup'){const v=vista();if(R.par&&inParigi(v[0]+e.offsetX/v[2],v[1]+e.offsetY/v[2])&&R.par.Q.w*v[2]<200){zoomParigi();return}const c=sotto(e.offsetX,e.offsetY);if(c)seleziona(c.cod,false)}else disegnaComuni(true)};
   cv.addEventListener('pointerup',fine);cv.addEventListener('pointercancel',fine);
   cv.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')$('tcom').hidden=true});
   cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(e.deltaY<0?1.25:.8,e.offsetX,e.offsetY)},{passive:false});
 }
-function vista(){if(!R.vista){const k=R.css/R.geo.w;R.vista=[0,0,k]}return R.vista}
-function zoom(f,cx,cy,fine=true){const v=vista(),W=R.css,H=W*R.geo.h/R.geo.w;cx??=W/2;cy??=H/2;const k=Math.max(R.css/R.geo.w,Math.min(v[2]*f,R.css/R.geo.w*80));
-  const gx=v[0]+cx/v[2],gy=v[1]+cy/v[2];R.vista=[gx-cx/k,gy-cy/k,k];disegnaComuni(fine)}
+function vista(){if(!R.vista)R.vista=fissa(null);return R.vista}
+const kmin=()=>R.css/R.geo.w,intera=()=>!R.vista||R.vista[2]<=kmin()*1.001;
+function fissa(v){   // ingrandimento tra la Francia intera e 80 volte, senza uscire dai bordi della mappa
+  const k0=kmin();if(!v)return [0,0,k0];const k=Math.max(k0,Math.min(v[2],k0*80)),gw=R.css/k,gh=gw*R.geo.h/R.geo.w;
+  return [Math.max(0,Math.min(v[0],R.geo.w-gw)),Math.max(0,Math.min(v[1],R.geo.h-gh)),k]}
+function zoom(f,cx,cy,fine=true){const v=vista(),W=R.css,H=W*R.geo.h/R.geo.w;cx??=W/2;cy??=H/2;const k=Math.max(kmin(),Math.min(v[2]*f,kmin()*80));
+  const gx=v[0]+cx/v[2],gy=v[1]+cy/v[2];R.vista=fissa([gx-cx/k,gy-cy/k,k]);disegnaComuni(fine)}
 function zoomDip(d){
   const cs=R.geo.c.filter(c=>c.d==d);if(!cs.length)return;
   const b=cs.reduce((a,c)=>[Math.min(a[0],c.b[0]),Math.min(a[1],c.b[1]),Math.max(a[2],c.b[2]),Math.max(a[3],c.b[3])],[1e9,1e9,-1e9,-1e9]);
   const W=R.css,H=W*R.geo.h/R.geo.w,k=Math.min(W/(b[2]-b[0]),H/(b[3]-b[1]))*.92;
-  R.vista=[(b[0]+b[2])/2-W/2/k,(b[1]+b[3])/2-H/2/k,k];disegnaComuni(true)}
+  R.vista=fissa([(b[0]+b[2])/2-W/2/k,(b[1]+b[3])/2-H/2/k,k]);disegnaComuni(true)}
+function riquadroParigi(){   // Parigi ingrandita, per arrondissement, nella Manica in alto a sinistra: la' la mappa e' vuota (coordinate della mappa)
+  const cs=R.geo.c.filter(c=>c.cod=='75056'||c.cod.startsWith('751'));if(!cs.length)return null;
+  const b=cs.reduce((a,c)=>[Math.min(a[0],c.b[0]),Math.min(a[1],c.b[1]),Math.max(a[2],c.b[2]),Math.max(a[3],c.b[3])],[1e9,1e9,-1e9,-1e9]),
+    Q={x:6,y:6,w:136,h:76},s=Math.min((Q.w-8)/(b[2]-b[0]),(Q.h-8)/(b[3]-b[1]));
+  return {Q,cs,s,ox:Q.x+(Q.w-(b[2]-b[0])*s)/2-b[0]*s,oy:Q.y+(Q.h-(b[3]-b[1])*s)/2-b[1]*s}}
+function zoomParigi(){const Q=R.par.Q;R.vista=fissa([Q.x-6,Q.y-6,R.css/(Q.w+12)]);disegnaComuni(true)}   // se il riquadro e' piccolo (telefono), il tocco lo ingrandisce
+const inParigi=(gx,gy)=>{const P=R.par;return P&&gx>=P.Q.x&&gx<=P.Q.x+P.Q.w&&gy>=P.Q.y&&gy<=P.Q.y+P.Q.h};
 function sotto(x,y){
   const v=vista(),gx=v[0]+x/v[2],gy=v[1]+y/v[2],G=R.G,l=G.c.get(Math.floor(gx/G.w)*1000+Math.floor(gy/G.h))||[],ctx=$('tela').getContext('2d');
   ctx.save();ctx.setTransform(1,0,0,1,0,0);
+  if(inParigi(gx,gy)){const P=R.par,px=(gx-P.ox)/P.s,py=(gy-P.oy)/P.s,c=P.cs.find(c=>visibile(c)&&ctx.isPointInPath(c.p,px,py));ctx.restore();return c||null}
   for(const i of l){const c=R.geo.c[i];if(!visibile(c)||gx<c.b[0]||gx>c.b[2]||gy<c.b[1]||gy>c.b[3])continue;if(ctx.isPointInPath(c.p,gx,gy)){ctx.restore();return c}}
   ctx.restore();return null}
 function tip(e){
@@ -344,34 +364,62 @@ function tip(e){
   const W=$('tela').clientWidth;t.style.left=Math.max(0,Math.min(W-t.offsetWidth,e.offsetX>W/2?e.offsetX-t.offsetWidth-14:e.offsetX+14))+'px';t.style.top=(e.offsetY+14)+'px'}
 const nomeDip=d=>M.p[d]?.n||d;
 const nomeComune=c=>{if(ARR.test(c.cod))return `${{'751':'Parigi','6938':'Lione','132':'Marsiglia'}[pre_(c.cod)]}, ${narr(c.cod)}° arrondissement`;return PLM[c.cod]?{'75056':'Parigi','69123':'Lione','13055':'Marsiglia'}[c.cod]+' (tutta la città)':c.n+` (${nomeDip(c.d)})`};
-let disegnoIn=0;
+// Il disegno di tutti i comuni e' lento (sul telefono anche mezzo secondo): si fa solo a fine gesto, e la Francia intera
+// resta in memoria (R.base) finche' non cambiano anno, turno o modo. Durante il gesto si sposta l'ultima immagine (R.foto).
+function stato(){   // scala, colori e conteggi: dipendono solo da anno, turno e modo
+  const k=[MODO,CAND,E.anno,T].join();if(R.st?.k==k)return R.st;
+  const vis=R.geo.c.filter(visibile),dati=vis.map(c=>datoComune(c.cod)),vinti=new Set();
+  dati.forEach(r=>{if(r&&MODO=='primo')vinti.add(primo(r))});
+  const s=MODO=='primo'?[]:scala(dati.map(r=>r?MODO=='cand'?quota(r,CAND):affl(r):null));
+  return R.st={k,vis,s,vinti,con:dati.filter(Boolean).length,col:dati.map(r=>tinta(r,s))}}
+function tavola(c0){const c=c0||el('canvas'),cv=$('tela');if(c.width!=cv.width||c.height!=cv.height){c.width=cv.width;c.height=cv.height}return c}
+function dipingi(c,v,st){   // tutti i comuni visibili nella vista v, sulla tela c (fuori pagina)
+  const ctx=c.getContext('2d'),dp=R.dp;ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0b1228';ctx.fillRect(0,0,c.width,c.height);
+  ctx.setTransform(dp*v[2],0,0,dp*v[2],-v[0]*v[2]*dp,-v[1]*v[2]*dp);
+  const W=c.width/dp/v[2],H=c.height/dp/v[2],x1=v[0]+W,y1=v[1]+H,fuori=b=>b[2]<v[0]||b[0]>x1||b[3]<v[1]||b[1]>y1;
+  st.vis.forEach((m,i)=>{if(fuori(m.b))return;ctx.fillStyle=st.col[i];ctx.fill(m.p)});
+  if(v[2]>kmin()*3){ctx.lineWidth=.6/v[2];ctx.strokeStyle='#0b1228';st.vis.forEach(m=>{if(!fuori(m.b))ctx.stroke(m.p)})}
+  const P=R.par;if(P&&!fuori([P.Q.x,P.Q.y,P.Q.x+P.Q.w,P.Q.y+P.Q.h])){   // il riquadro di Parigi
+    ctx.fillStyle='#0b1228';ctx.fillRect(P.Q.x,P.Q.y,P.Q.w,P.Q.h);ctx.save();ctx.transform(P.s,0,0,P.s,P.ox,P.oy);
+    const vp=P.cs.filter(visibile);vp.forEach(c=>{ctx.fillStyle=tinta(datoComune(c.cod),st.s);ctx.fill(c.p)});
+    ctx.lineWidth=.8/(v[2]*P.s);ctx.strokeStyle='#0b1228';vp.forEach(c=>ctx.stroke(c.p));ctx.restore()}
+  c.v=v.slice();c.k=st.k;return c}
+function sopra(ctx,v){   // comune scelto, riquadri dell'oltremare e loro nomi
+  const dp=R.dp;ctx.setTransform(dp*v[2],0,0,dp*v[2],-v[0]*v[2]*dp,-v[1]*v[2]*dp);
+  if(R.sel&&R.per[R.sel]){ctx.lineWidth=2.2/v[2];ctx.strokeStyle='#ffffff';ctx.stroke(R.per[R.sel].p)}
+  const P=R.par;
+  if(P&&R.sel&&P.cs.includes(R.per[R.sel])){ctx.save();ctx.transform(P.s,0,0,P.s,P.ox,P.oy);ctx.lineWidth=2.2/(v[2]*P.s);ctx.strokeStyle='#ffffff';ctx.stroke(R.per[R.sel].p);ctx.restore()}
+  ctx.lineWidth=1/v[2];ctx.strokeStyle='#2b3a66';M.riq.forEach(q=>ctx.strokeRect(q.x,q.y,q.w,q.h));if(P)ctx.strokeRect(P.Q.x,P.Q.y,P.Q.w,P.Q.h);
+  const k0=v[2],CORTO={'975':'St-Pierre','977':'St-Barthélemy','978':'St-Martin','988':'N. Caledonia','987':'Polinesia','986':'Wallis e F.'};   // nomi dei riquadri, come nella mappa dei dipartimenti
+  ctx.fillStyle='#9aa6c4';ctx.textAlign='center';ctx.font=`${11/k0}px ${getComputedStyle(document.documentElement).getPropertyValue('--sans')}`;if(P)ctx.fillText('Parigi',P.Q.x+P.Q.w/2,P.Q.y+P.Q.h+13/k0);const nomi=M.riq.map(q=>CORTO[q.c]||q.n);   // sul telefono i riquadri sono troppo stretti per i nomi: allora nessun nome
+  if(M.riq.every((q,i)=>ctx.measureText(nomi[i]).width<=q.w))M.riq.forEach((q,i)=>ctx.fillText(nomi[i],q.x+q.w/2,q.y+q.h+13/k0));ctx.textAlign='left'}
+function incolla(ctx,c,v){   // l'immagine c (disegnata con la vista c.v) nella vista v
+  const s=v[2]/c.v[2],dp=R.dp;ctx.drawImage(c,(c.v[0]-v[0])*v[2]*dp,(c.v[1]-v[1])*v[2]*dp,c.width*s,c.height*s)}
+let quadro=0,attesa=0;
+function veloce(){   // durante il gesto: si spostano le immagini gia' pronte, senza ridisegnare i comuni
+  quadro=0;const cv=$('tela'),ctx=cv.getContext('2d'),v=vista(),st=stato();
+  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0b1228';ctx.fillRect(0,0,cv.width,cv.height);
+  if(R.base?.k==st.k)incolla(ctx,R.base,v);if(R.foto?.k==st.k&&R.foto!=R.base)incolla(ctx,R.foto,v);
+  sopra(ctx,v)}
 function disegnaComuni(fine){
   if(!R.geo||!R.css)return;
-  const cv=$('tela'),ctx=cv.getContext('2d'),v=vista(),dp=devicePixelRatio;
-  // valori per la scala: tutti i comuni con un dato
-  const s=MODO=='primo'?[]:R.scala?.[MODO+CAND+E.anno+T]||(R.scala={[MODO+CAND+E.anno+T]:scala(R.geo.c.filter(visibile).map(c=>{const r=datoComune(c.cod);return r?MODO=='cand'?quota(r,CAND):affl(r):null}))})[MODO+CAND+E.anno+T];
-  ctx.setTransform(1,0,0,1,0,0);ctx.fillStyle='#0b1228';ctx.fillRect(0,0,cv.width,cv.height);
-  ctx.setTransform(dp*v[2],0,0,dp*v[2],-v[0]*v[2]*dp,-v[1]*v[2]*dp);
-  const W=cv.width/dp/v[2],H=cv.height/dp/v[2],vinti=new Set();let n=0,con=0;
-  for(const c of R.geo.c){
-    if(!visibile(c))continue;n++;
-    const r=datoComune(c.cod);if(r){con++;if(MODO=='primo')vinti.add(primo(r))}
-    if(c.b[2]<v[0]||c.b[0]>v[0]+W||c.b[3]<v[1]||c.b[1]>v[1]+H)continue;
-    ctx.fillStyle=tinta(r,s);ctx.fill(c.p)}
-  if(fine&&v[2]>R.css/R.geo.w*3){ctx.lineWidth=.6/v[2];ctx.strokeStyle='#0b1228';for(const c of R.geo.c){if(!visibile(c)||c.b[2]<v[0]||c.b[0]>v[0]+W||c.b[3]<v[1]||c.b[1]>v[1]+H)continue;ctx.stroke(c.p)}}
-  // confini dei dipartimenti e comune scelto
-  if(R.sel&&R.per[R.sel]){ctx.lineWidth=2.2/v[2];ctx.strokeStyle='#ffffff';ctx.stroke(R.per[R.sel].p)}
-  // riquadri dell'oltremare
-  ctx.lineWidth=1/v[2];ctx.strokeStyle='#2b3a66';M.riq.forEach(q=>ctx.strokeRect(q.x,q.y,q.w,q.h));
-  {const k0=R.css/R.geo.w,CORTO={'975':'St-Pierre','977':'St-Barthélemy','978':'St-Martin','988':'N. Caledonia','987':'Polinesia','986':'Wallis e F.'};   // nomi dei riquadri, come nella mappa dei dipartimenti
-   ctx.fillStyle='#9aa6c4';ctx.textAlign='center';ctx.font=`${11/k0}px ${getComputedStyle(document.documentElement).getPropertyValue('--sans')}`;M.riq.forEach(q=>ctx.fillText(CORTO[q.c]||q.n,q.x+q.w/2,q.y+q.h+13/k0));ctx.textAlign='left'}
+  const cv=$('tela');cv.style.touchAction=intera()?'pan-y':'none';
+  if(!fine){if(!quadro)quadro=requestAnimationFrame(veloce);return}
+  if(quadro){cancelAnimationFrame(quadro);quadro=0}
+  const ctx=cv.getContext('2d'),v=vista(),st=stato(),s=st.s,vinti=st.vinti,con=st.con,n=st.vis.length;
+  const uguale=c=>c?.k==st.k&&c.v.join()==v.join()&&c.width==cv.width;
+  if(intera()){if(!uguale(R.base))R.base=dipingi(tavola(R.base),v,st);R.foto=R.base}
+  else{if(!uguale(R.foto)||R.foto==R.base)R.foto=dipingi(tavola(R.foto!=R.base&&R.foto),v,st);
+    clearTimeout(attesa);if(R.base?.k!=st.k)attesa=setTimeout(()=>{if(R.base?.k!=stato().k)R.base=dipingi(tavola(R.base),fissa(null),stato())},400)}
+  ctx.setTransform(1,0,0,1,0,0);ctx.drawImage(R.foto,0,0);sopra(ctx,v);
   if(fine){
     esporta('icom',`mappa-comuni-${tag()}`,`Mappa dei comuni, ${qui()}`,()=>fotoComuni(`Presidenziali ${qui()}`,$('fcom').textContent));
     legenda($('legcom'),s,[...vinti].sort((a,b)=>tur().ufficiale.riga[5+b]-tur().ufficiale.riga[5+a]));
     $('t3com').textContent=`${E.anno}, ${T?'ballottaggio':'primo turno'}`;
     $('fcom').textContent=$('fdip').textContent.replace('dipartimento','comune').replace('dipartimenti','comuni');
     const ok=tur().comuni_ok;
-    $('scom').textContent=E.anno<=1988?`Raccolta di J. Cagé e T. Piketty, solo dove torna con i totali del dipartimento: ${ok?ok.length:0} dipartimenti su ${Object.keys(tur().dip).length}. Gli altri comuni restano grigi.`:E.anno>=2002?'Tocca un comune per vedere i risultati e i suoi seggi elettorali. Trascina per spostarti, usa + e − o due dita per ingrandire.':'Tocca un comune per vedere i suoi risultati. Trascina per spostarti, usa + e − o due dita per ingrandire.';
+    const inc=tur().incompleti?.length||0,min=E.anno==1988||E.anno==1981&&!T;
+    $('scom').textContent=(E.anno<=1988?`Raccolta di J. Cagé e T. Piketty${min?', con i dati del Ministero per i comuni sopra i 9.000 abitanti':''}, dove torna con le percentuali del dipartimento: ${ok?ok.length:0} dipartimenti su ${Object.keys(tur().dip).length}${inc?`, in ${inc} dei quali mancano alcuni comuni`:''}. I comuni senza dato restano grigi. `:'')+(E.anno>=2002?'Tocca un comune per vedere i risultati e i suoi seggi elettorali.':'Tocca un comune per vedere i suoi risultati.')+' Ingrandisci con + o con due dita, poi trascina per spostarti. Parigi, divisa per arrondissement, è ingrandita nel riquadro in alto a sinistra'+(R.par&&R.par.Q.w*kmin()<200?': toccalo per vederlo meglio.':'.');
     $('ncom').textContent=`Comuni con un dato: ${mil(con)} su ${mil(n)}. Confini del 2026.`;
   }
 }

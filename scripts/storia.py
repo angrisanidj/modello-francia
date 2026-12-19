@@ -232,8 +232,34 @@ def numero(s):
 
 
 # ---------- 1965-1988 ----------
-def cage_piketty(anno, cand, com):
-    """Comuni da Cage'-Piketty: righe per turno, con il codice di oggi. Parigi resta per arrondissement."""
+def cdsp_comuni(anno):
+    """Comuni sopra i 9.000 abitanti dal CDSP (dati del Ministero dell'Interno), con il codice del tempo:
+    esistono solo per il primo turno del 1981 e per i due turni del 1988. Parigi resta fuori (in Cage'-Piketty e' per arrondissement)."""
+    out = [{}, {}]
+    with zipfile.ZipFile(CACHE / 'cdsp.zip') as z:
+        for t in (1, 2):
+            nome = f'PRESIDENTIELLES_1965-2012-csv/cdsp_presi{anno}t{t}_commp9000.csv'
+            if nome not in z.namelist():
+                continue
+            r = list(csv.reader(io.StringIO(z.read(nome).decode('latin-1'))))
+            idx = {chiave(n.split('(')[0]): i for i, n in enumerate(r[0][7:], 7)}
+            for x in r[1:]:
+                if not x[0].strip() or x[0].strip().zfill(2) == '75':
+                    continue
+                ins, vot, esp = numero(x[4]), numero(x[5]), numero(x[6])
+                out[t - 1][x[0].strip().zfill(2) + x[2].strip().zfill(3)] = ([ins, vot, None, vot - esp, esp], {k: numero(x[i]) for k, i in idx.items()})
+    return out
+
+
+def cage_piketty(anno, cand, com, uff=None, cambi=None, dip=None):
+    """Comuni da Cage'-Piketty: righe per turno, con il codice di oggi. Parigi resta per arrondissement.
+    uff: comuni ufficiali del CDSP (cdsp_comuni), che prendono il posto di quelli di Cage'-Piketty o li aggiungono;
+    in cambi finiscono i comuni che non coincidevano (percentuali oltre 0,3 punti o iscritti oltre l'1%). Anche il CDSP
+    ha errori (per esempio candidati scambiati di colonna): quando le due fonti non coincidono vale il CDSP, salvo che abbia
+    piu' del 15% di schede non valide o si allontani dalle percentuali del dipartimento (dip, dal CDSP) di oltre 20 punti
+    in piu' di Cage'-Piketty (somma degli scarti dei candidati)."""
+    uff = uff or [{}, {}]
+    visti = [set(), set()]
     righe = [{}, {}]
     chiavi = [c[0] for c in cand]
     with zipfile.ZipFile(CACHE / f'pres{anno}.zip') as z:
@@ -251,13 +277,48 @@ def cage_piketty(anno, cand, com):
         if r['inscrits']:
             bn = numero(r['votants']) - numero(r['exprimes'])
             riga = [numero(r['inscrits']), numero(r['votants']), None, bn, numero(r['exprimes'])] + [numero(r[col1[k]]) for k in chiavi]
+            riga = ufficiale(0, cod, riga, chiavi, uff, visti, cambi, dip)
             righe[0][oggi] = somma(righe[0].get(oggi), riga)
         if r['inscritsT2']:
             fin = [k for k in chiavi if k in col2]
             bn = numero(r['votantsT2']) - numero(r['exprimesT2'])
             riga = [numero(r['inscritsT2']), numero(r['votantsT2']), None, bn, numero(r['exprimesT2'])] + [numero(r[col2[k]]) for k in fin]
+            riga = ufficiale(1, cod, riga, fin, uff, visti, cambi, dip)
             righe[1][oggi] = somma(righe[1].get(oggi), riga)
+    # i comuni ufficiali che mancano in Cage'-Piketty
+    for t in (0, 1):
+        for cod, (base, voti) in uff[t].items():
+            oggi = com.oggi_di(cod, ELEZIONI[anno]['date'][0])
+            if cod in visti[t] or not oggi:
+                continue
+            ks = [k for k in chiavi if k in voti]
+            righe[t][oggi] = somma(righe[t].get(oggi), base + [voti[k] for k in ks])
+            if cambi is not None:
+                cambi.append((t + 1, cod, 'aggiunto'))
     return righe
+
+
+def ufficiale(t, cod, riga, ks, uff, visti, cambi, dip):
+    if cod not in uff[t]:
+        return riga
+    base, voti = uff[t][cod]
+    visti[t].add(cod)
+    nuova = base + [voti[k] for k in ks]
+    if not riga[4]:
+        return nuova
+    s = max(abs(100 * a / riga[4] - 100 * b / nuova[4]) for a, b in zip(riga[5:], nuova[5:])) if nuova[4] else 99
+    if s <= 0.3 and abs(riga[0] / nuova[0] - 1) <= 0.01:
+        return nuova
+    rif = (dip or [{}, {}])[t].get(cod[:2])
+
+    def lontano(x):   # distanza dalle percentuali del dipartimento; fuori gioco con troppe schede non valide
+        if not x[4] or not x[1] or (x[1] - x[4]) / x[1] > 0.15:
+            return 1e9
+        return sum(abs(100 * a / x[4] - 100 * b / rif[4]) for a, b in zip(x[5:], rif[5:])) if rif and rif[4] else 0
+    scelta = nuova if lontano(nuova) <= lontano(riga) + 20 else riga
+    if cambi is not None:
+        cambi.append((t + 1, cod, round(s, 1), 'cdsp' if scelta is nuova else 'cp'))
+    return scelta
 
 
 DIP_NOMI = {'SEINE': '75', 'SEINEETOISE': '78', 'CORSE': '20', 'CORSESUD': '2A', 'HAUTECORSE': '2B', 'PARIS': '75', 'COTESDARMOR': '22'}
@@ -302,7 +363,10 @@ def confronta(anno, chiavi, ordini, dip, comuni, unita):
         for k, r in comuni[t].items():
             d = inv.get(k[:2], k[:2])
             cpd[d] = somma(cpd.get(d), r)
-        ok, dubbi, fonte = [], [], {}
+        # comuni_ok: dipartimenti dove le percentuali di Cage'-Piketty tornano; in quelli incompleti mancano dei comuni
+        # (meno del 97% degli elettori), che restano grigi: dove i comuni grandi si possono confrontare con il Ministero,
+        # quelli presenti coincidono quasi sempre (controllo del 19 dicembre 2026)
+        ok, dubbi, fonte, incompleti = [], [], {}, []
         for d, r in list(dip[t].items()):
             c = cpd.get(d)
             cop = c[0] / r[0] if c and r[0] else 0
@@ -319,18 +383,22 @@ def confronta(anno, chiavi, ordini, dip, comuni, unita):
                     # nessuna delle due torna: restano le sole percentuali di Boissieu (niente voti)
                     dip[t][d] = {'p': b['_p'], 'q': [b.get(k, 0) for k in kt]}
                     fonte[d] = 'boissieu'
-                if c and s_cp <= 0.3 and 0.97 <= cop <= 1.03:
+                if c and s_cp <= 0.3 and cop <= 1.03:
                     ok.append(d)
+                    if cop < 0.97:
+                        incompleti.append(d)
             else:
                 fonte[d] = 'cdsp'
                 s = scarto(qc, qr) if c else 99
-                if c and s <= 0.5 and 0.97 <= cop <= 1.03:
+                if c and s <= 0.5 and cop <= 1.03:
                     ok.append(d)
+                    if cop < 0.97:
+                        incompleti.append(d)
                 elif c and 0.97 <= cop <= 1.03 and s > 1:
                     dubbi.append(d)
         # i comuni dei dipartimenti che non tornano non si pubblicano
         comuni[t] = {k: v for k, v in comuni[t].items() if inv.get(k[:2], k[:2]) in ok}
-        esito.append({'comuni_ok': sorted(ok), 'dubbi': sorted(dubbi), 'fonte_dip': fonte})
+        esito.append({'comuni_ok': sorted(ok), 'incompleti': sorted(incompleti), 'dubbi': sorted(dubbi), 'fonte_dip': fonte})
     return esito
 
 
@@ -478,8 +546,12 @@ def main():
         ordini = [list(range(len(cand))), None]
         seggi_dip = collections.defaultdict(lambda: collections.defaultdict(dict))
         if anno <= 1988:
-            cp = cage_piketty(anno, cand, com)
+            cambi = []
             cd = cdsp(anno, cand)
+            cp = cage_piketty(anno, cand, com, cdsp_comuni(anno), cambi, [cd[0][1], cd[1][1]])
+            if cambi:
+                print(anno, 'comuni sopra 9.000 abitanti dal CDSP:', sum(c[2] == 'aggiunto' for c in cambi), 'aggiunti;',
+                      'diversi da Cage-Piketty:', sum(c[-1] == 'cdsp' for c in cambi), 'presi dal CDSP,', sum(c[-1] == 'cp' for c in cambi), 'lasciati')
             for t in (0, 1):
                 ordine, dd = cd[t]
                 pos = [chiavi.index(chiave(k)) for k in ordine]
