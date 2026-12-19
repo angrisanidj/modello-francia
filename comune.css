@@ -66,8 +66,12 @@ footer{margin-top:52px;padding-top:18px;border-top:1px solid var(--line);font-si
 @media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}:root{color-scheme:light;--bg:#fff;--card:#fff;--su:#fff;--fg:#111;--mut:#444;--line:#ccc;--trk:#e8e8e8}body{background:#fff;color:#111}.card{background:#fff;break-inside:avoid}.bandiera,.es,.gr{display:none}}
 /* pulsanti per salvare e copiare le immagini: icone sul telefono */
 .icb .ic{display:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-@media(max-width:560px){button.icb.icb:not(.esito){width:42px;height:40px;min-height:40px;padding:0;display:inline-grid;place-items:center}button.icb:not(.esito) .ic{display:block}
-button.icb:not(.esito) .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}}
+.icb .co{display:none}
+/* sul telefono: pillola azzurra, unita in due parti quando c'e' anche «Copia»; la parola breve lascia il posto all'esito */
+@media(max-width:560px){button.icb.icb.icb{height:40px;min-height:40px;padding:0 15px 0 12px;display:inline-flex;align-items:center;gap:7px;font-size:15px;font-weight:600;color:var(--acc);background:color-mix(in srgb,var(--acc) 14%,var(--card));border:1px solid color-mix(in srgb,var(--acc) 60%,transparent);border-radius:99px}
+button.icb .ic{display:block}button.icb:not(.esito) .tx{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}button.icb:not(.esito) .co{display:inline}
+.azioni:has(>.icb+.icb){gap:0}.azioni>button.icb.icb.icb:has(+.icb){border-radius:99px 0 0 99px;padding-right:13px}.azioni>button.icb.icb.icb+.icb{border-radius:0 99px 99px 0;margin-left:-1px;padding-left:12px}
+button.icb.icb.icb:active{background:color-mix(in srgb,var(--acc) 26%,var(--card))}button.icb.esito{color:var(--fg)}}
 /* riquadro che porta a un'altra pagina (home, candidati, test) */
 .rimando{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px 18px;margin:16px 0 22px;padding:16px 18px;border:1px solid color-mix(in srgb,var(--acc) 38%,var(--line));border-radius:12px;background:radial-gradient(120% 140% at 0 0,color-mix(in srgb,var(--acc) 15%,var(--card)),var(--card) 62%);color:var(--fg);text-decoration:none;transition:border-color .15s,transform .15s}
 .rimando .rt{display:flex;flex-direction:column;gap:2px;min-width:0}.rimando em{font-style:normal;font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--acc)}.rimando strong{font:600 21px/1.25 var(--serif)}.rimando .rt>span{color:var(--mut);font-size:15px;line-height:1.4}

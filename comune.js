@@ -162,9 +162,9 @@ async function consegna(blob,nome,titolo){
   const a=el('a');a.href=URL.createObjectURL(blob);a.download=f.name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 // «Copia immagine» accanto al pulsante che la salva: la stessa immagine va negli appunti. L'oggetto per gli appunti nasce subito,
 // dentro il clic, con l'immagine ancora da disegnare: Safari rifiuta la copia se arriva dopo un'attesa. Senza appunti per immagini il pulsante non c'e'.
-// sul telefono i due pulsanti diventano icone (condividi e copia); il testo resta per i lettori di schermo e torna visibile per dire l'esito
-const SIMBOLI={salva:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',copia:'<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>'};
-function conIcona(b,tipo){if(b._testo)return;b._testo=b.textContent;b.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${SIMBOLI[tipo]}</svg>`;b.append(el('span',b._testo,'tx'));b.classList.add('icb')}
+// sul telefono i due pulsanti diventano una pillola azzurra in due parti, icona e parole brevi («Salva immagine», «Copia»): il testo intero resta per i lettori di schermo e l'esito si legge al posto della parola
+const SIMBOLI={scarica:'<path d="M12 4v10.5M7.5 10 12 14.5 16.5 10"/><path d="M5 19.5h14"/>',salva:'<path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/>',copia:'<rect x="8.5" y="8.5" width="12" height="12" rx="2"/><path d="M15.5 8.5V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2.5"/>'};
+function conIcona(b,tipo){if(b._testo)return;b._testo=b.textContent;b.innerHTML=`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${SIMBOLI[tipo]}</svg>`;const co=el('span',tipo=='copia'?'Copia':b._testo.trim().replace('l’',''),'co');co.setAttribute('aria-hidden','true');b.append(el('span',b._testo,'tx'),co);b.classList.add('icb')}
 function mostraEsito(b,m){const t=b.querySelector('.tx')||b;clearTimeout(b._fine);t.textContent=m;b.classList.add('esito');b._fine=setTimeout(()=>{t.textContent=b._testo||m;b.classList.remove('esito')},2000)}
 // ---------- condivisione: in fondo alla pagina (#cond, se c'e') e in una barra fissa ----------
 // sul computer largo la barra sta nel margine sinistro, sempre visibile; altrove in basso, dopo la testata e finche' non si vede quella in fondo.

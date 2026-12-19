@@ -47,7 +47,7 @@ function griglie(P,C){
     const a=el('thead');a.append(h);t.append(a,b);const w=el('div',null,'w');w.append(t);box.replaceChildren(w,tip);
     [...$('gtemi').children].forEach(x=>x.setAttribute('aria-pressed',x.dataset.t==tema))}
   $('gtemi').replaceChildren(...P.temi.map(t=>{const x=el('button',t.t);x.type='button';x.dataset.t=t.id;x.onclick=()=>{tema=t.id;disegna()};return x}));
-  const T=()=>P.temi.find(t=>t.id==tema);conIcona($('gsalva'),'salva');$('gsalva').onclick=async()=>{try{await consegna(await immagineGriglia(P,C,T()),'chi-propone-cosa-'+tema,'Chi propone cosa: '+T().t)}catch(e){console.error(e)}};
+  const T=()=>P.temi.find(t=>t.id==tema);conIcona($('gsalva'),'scarica');$('gsalva').onclick=async()=>{try{await consegna(await immagineGriglia(P,C,T()),'chi-propone-cosa-'+tema,'Chi propone cosa: '+T().t)}catch(e){console.error(e)}};
   pulsanteCopia($('gsalva'),'Copia l’immagine',()=>immagineGriglia(P,C,T()));
   $('gpiede').textContent=`Posizioni verificate ${pre('al',lungo(P.aggiornato))}. Ogni pallino ha la sua fonte; il trattino non significa che il candidato sia indifferente, ma che non ne ha parlato in modo esplicito.`;
   MIE.griglia=disegna;if($('gmiac'))$('gmiac').onchange=e=>{MIE.vedi=e.target.checked;disegna()};
@@ -131,7 +131,7 @@ function questionario(P,C,B){
       d.append(s,corpo);out.push(d)});
     if(pochi.length)out.push(el('p',`Meno di ${MINIMO} domande in comune, nessun confronto: ${pochi.map(x=>`${cognome(x.c)} (${x.det.length})`).join(', ')}.`,'m qpochi'));
     const b=el('button','Ricomincia','bot');b.type='button';b.onclick=()=>{questionario(P,C,B);$('quiz').scrollIntoView()};out.push(b);
-    ris.replaceChildren(...out);riempi();pulsanteCopia(sb,'Copia l’immagine',()=>immagineRisultato(dati()));conIcona(sb,'salva')}
+    ris.replaceChildren(...out);riempi();pulsanteCopia(sb,'Copia l’immagine',()=>immagineRisultato(dati()));conIcona(sb,'scarica')}
   aggiorna();$('test').hidden=false}
 // il risultato in un'immagine 1080x1350 da condividere: il candidato piu' vicino in grande, poi gli altri con la barra.
 // Pensata per essere letta piccola sui social: pochi livelli di testo, numeri grandi, barre lunghe sulla stessa scala della prima.

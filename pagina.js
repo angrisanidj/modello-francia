@@ -5,7 +5,7 @@ const SITO='https://angrisanidj.github.io/modello-francia/',FONTE='angrisanidj.g
 const riga=l=>{const o=[];let c='',q=false;for(let i=0;i<l.length;i++){const x=l[i];if(q){if(x=='"'){if(l[i+1]=='"'){c+='"';i++}else q=false}else c+=x}else if(x=='"')q=true;else if(x==','){o.push(c);c=''}else c+=x}o.push(c);return o};
 const indietro=(d,g)=>new Date(+new Date(d+'T12:00Z')-g*864e5).toISOString().slice(0,10),mese={day:'numeric',month:'long'};
 const gruppo=(box,voci,scelto,f)=>box.replaceChildren(...voci.map(([k,t],i)=>{const b=el('button',t);b.type='button';b.setAttribute('aria-pressed',k==scelto);b.onclick=()=>{f(k);box.children[i].focus()};return b}));
-function salva(b,nome,titolo,sotto,blocchi){b=$(b);conIcona(b,'salva');b.setAttribute('aria-label','Salva immagine: '+titolo);b.onclick=async()=>{b.disabled=true;try{await salvaImmagine(nome,titolo,sotto,await blocchi(),FONTE)}catch(e){console.error(e);mostraEsito(b,'Non riuscito')}b.disabled=false};pulsanteCopia(b,'Copia immagine',async()=>immagine(titolo,sotto,await blocchi(),FONTE))}
+function salva(b,nome,titolo,sotto,blocchi){b=$(b);conIcona(b,'scarica');b.setAttribute('aria-label','Salva immagine: '+titolo);b.onclick=async()=>{b.disabled=true;try{await salvaImmagine(nome,titolo,sotto,await blocchi(),FONTE)}catch(e){console.error(e);mostraEsito(b,'Non riuscito')}b.disabled=false};pulsanteCopia(b,'Copia immagine',async()=>immagine(titolo,sotto,await blocchi(),FONTE))}
 
 // ---------- sondaggi ----------
 // ogni ipotesi del primo turno sta nello scenario che la descrive, il resto in "altre"
