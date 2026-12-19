@@ -86,7 +86,7 @@ function nazionale(){
   c.replaceChildren(riga('Iscritti',mil(r[0])),riga('Votanti',mil(r[1]),num(affl(r),2)+'%'),
     r[2]==null?riga('Bianche e nulle',mil(r[3]),num(100*r[3]/r[1],2)+'% dei votanti'):riga('Bianche',mil(r[2]),num(100*r[2]/r[1],2)+'% dei votanti'),
     ...(r[2]==null?[]:[riga('Nulle',mil(r[3]),num(100*r[3]/r[1],2)+'% dei votanti')]),riga('Voti validi',mil(r[4])));
-  $('inaz').onclick=()=>salvaImmagine(`presidenziali-${E.anno}-${T+1}`,`Presidenziali ${E.anno}, ${T?'ballottaggio':'primo turno'}`,`Risultato ufficiale del ${giorno(E.date[T])}`,[['',barreSvg(ord,r)]],'Consiglio costituzionale · elaborazione Daniele Angrisani');
+  esporta('inaz',`presidenziali-${tag()}`,`Presidenziali ${qui()}`,()=>immagineR(`Presidenziali ${qui()}`,`Risultato ufficiale del ${giorno(E.date[T])} · affluenza ${num(affl(r),1)}%`,[['',barreSvg(ord,r)]]));
 }
 function barreSvg(ord,r){   // le barre nazionali in SVG, per l'immagine da salvare
   const h=34,W=900,s=sv('svg',{viewBox:`0 0 ${W} ${ord.length*h+4}`,width:W,height:ord.length*h+4});
@@ -113,18 +113,71 @@ function tinta(r,s){   // colore di un'unita' (dipartimento o comune) nel modo s
   if(MODO=='primo'){const p=primo(r);if(p<0)return VUOTO;const q=quota(r,p),k=T?classe(q,[55,60,70]):classe(q,[30,40,50]);return mescola(col(p),FONDO,[.42,.62,.82,1][k])}
   const x=MODO=='cand'?quota(r,CAND):affl(r);if(x==null)return VUOTO;
   return mescola(MODO=='cand'?col(CAND):AFF,FONDO,.18+.82*classe(x,s)/Math.max(1,s.length))}
-function legenda(box,s,vinti){
-  const L=[];
+function legenda(box,s,vinti){   // la legenda della mappa; i gruppi restano in box._G per le immagini da salvare
+  const pc=x=>num(x,x%1?1:0),G=[];
   if(MODO=='primo'){
-    vinti.forEach(i=>L.push([col(i),cognome(cc(i))]));
+    G.push({v:vinti.map(i=>[col(i),cognome(cc(i))])});
     const b=T?['meno del 55%','55-60%','60-70%','oltre il 70%']:['meno del 30%','30-40%','40-50%','oltre il 50%'];
-    box.replaceChildren(...L.map(([c,n])=>{const d=el('span',n);d.style.setProperty('--c',c);return d}),Object.assign(el('div',null,'int'),{}));
-    const g=box.lastChild;g.append(el('small','Intensità: quota del primo'),...b.map((t,k)=>{const d=el('i',t);d.style.setProperty('--c',mescola('#c8d2ea',FONDO,[.42,.62,.82,1][k]));return d}));
+    G.push({t:'Intensità: quota del primo',v:b.map((x,k)=>[mescola('#c8d2ea',FONDO,[.42,.62,.82,1][k]),x])});
   }else{
-    const c=MODO=='cand'?col(CAND):AFF,lim=['',...s],n=s.length+1;
-    box.replaceChildren(el('small',MODO=='cand'?`${cognome(cc(CAND))}, quota dei voti validi`:'Votanti su iscritti'),...lim.map((x,k)=>{const d=el('i',k==0?`meno del ${num(s[0],s[0]%1?1:0)}%`:k==n-1?`oltre il ${num(x,x%1?1:0)}%`:`${num(x,x%1?1:0)}-${num(s[k],s[k]%1?1:0)}%`);d.style.setProperty('--c',mescola(c,FONDO,.18+.82*k/Math.max(1,s.length)));return d}));
-    box.classList.add('scala');return}
-  box.classList.remove('scala')}
+    const c=MODO=='cand'?col(CAND):AFF,n=s.length+1;
+    G.push({t:MODO=='cand'?`${cognome(cc(CAND))}, quota dei voti validi`:'Votanti su iscritti',v:[...Array(n).keys()].map(k=>[mescola(c,FONDO,.18+.82*k/Math.max(1,s.length)),k==0?`meno del ${pc(s[0])}%`:k==n-1?`oltre il ${pc(s[k-1])}%`:`${pc(s[k-1])}-${pc(s[k])}%`])})}
+  box._G=G;box.classList.toggle('scala',MODO!='primo');
+  box.replaceChildren(...G.flatMap(g=>{
+    if(!g.t)return g.v.map(([c,x])=>{const d=el('span',x);d.style.setProperty('--c',c);return d});
+    const w=el('div',null,'int');w.append(el('small',g.t),...g.v.map(([c,x])=>{const d=el('i',x);d.style.setProperty('--c',c);return d}));return [w]}))}
+
+// ---------- immagini da salvare o copiare ----------
+// i pulsanti «Salva immagine» e «Copia immagine» come nelle altre pagine; fare() disegna l'immagine (una promessa di PNG)
+const FONTE_R='Elaborazione Daniele Angrisani su dati ufficiali (Consiglio costituzionale, Ministero dell’Interno, CDSP, Cagé-Piketty)';
+function esporta(id,nome,titolo,fare){const b=$(id);conIcona(b,'scarica');b.setAttribute('aria-label','Salva immagine: '+titolo);
+  b.onclick=async()=>{b.disabled=true;try{await consegna(await fare(),nome,titolo)}catch(e){console.error(e);mostraEsito(b,'Non riuscito')}b.disabled=false};
+  pulsanteCopia(b,'Copia immagine',fare)}
+const qui=()=>`${E.anno}, ${T?'ballottaggio':'primo turno'}`,tag=()=>`${E.anno}-${T?'ballottaggio':'primo-turno'}`;
+// legenda disegnata dentro un SVG: in colonna da (x,y), oppure in riga fino alla larghezza w
+function legendaSvg(svg,G,x,y,w){
+  let cx=x,cy=y;const riga=18;
+  G.forEach(g=>{
+    if(g.t){if(w&&cx>x){cx=x;cy+=riga+4}svg.append(sv('text',{x:cx,y:cy+12,fill:'#9aa6c4',style:'font-size:13px'},g.t));cy+=riga+2;if(w)cx=x}
+    g.v.forEach(([c,t])=>{const lw=w?34+t.length*7.2:0;if(w&&cx+lw>x+w){cx=x;cy+=riga+4}
+      svg.append(sv('rect',{x:cx,y:cy+1,width:22,height:13,rx:2,fill:c}),sv('text',{x:cx+30,y:cy+12,class:'n',style:'font-size:14px'},t));
+      if(w)cx+=lw+10;else cy+=riga+4});
+    if(w){cx=x;cy+=riga+8}else cy+=8});
+  return cy}
+// la mappa dei dipartimenti con la legenda accanto
+function mappaSvg(){
+  const s=$('gdip').querySelector('svg').cloneNode(true),L=250;
+  s.setAttribute('viewBox',`0 0 ${M.w+L} ${M.h}`);legendaSvg(s,$('legdip')._G||[],M.w+24,20);return s}
+// una tabella come SVG: celle di testo o [colore, testo]; i numeri allineati a destra
+function tabellaSvg(testa,righe){
+  const cv=el('canvas').getContext('2d');cv.font='14px sans-serif';
+  const txt=c=>Array.isArray(c)?c[1]:String(c??''),dx=c=>Array.isArray(c)?18:0,numero=c=>!Array.isArray(c)&&/^[\d.,%–+\s]+$/.test(txt(c));
+  const lar=testa.map((h,j)=>Math.max(cv.measureText(h).width,...righe.map(r=>cv.measureText(txt(r[j])).width+dx(r[j])))+28);
+  const W=lar.reduce((a,b)=>a+b,0),H=34*(righe.length+1),s=sv('svg',{viewBox:`0 0 ${W} ${H}`});
+  const xs=lar.reduce((a,w,j)=>(a.push((a[j]??0)+w),a),[0]);
+  testa.forEach((h,j)=>{const dx_=righe.some(r=>numero(r[j]))&&j;s.append(sv('text',dx_?{x:xs[j+1]-14,y:22,'text-anchor':'end',fill:'#9aa6c4',style:'font-size:14px;font-weight:600'}:{x:xs[j],y:22,fill:'#9aa6c4',style:'font-size:14px;font-weight:600'},h))});
+  righe.forEach((r,i)=>{const y=34*(i+1);s.append(sv('rect',{x:0,y,width:W,height:1,fill:'#2b3a66'}));
+    r.forEach((c,j)=>{if(Array.isArray(c))s.append(sv('rect',{x:xs[j],y:y+11,width:11,height:11,rx:2,fill:c[0]}));
+      s.append(sv('text',numero(c)&&j?{x:xs[j+1]-14,y:y+22,'text-anchor':'end',class:'n',style:'font-size:14px'}:{x:xs[j]+dx(c),y:y+22,class:'n',style:'font-size:14px'},txt(c)))})});
+  return s}
+// gli SVG costruiti per le immagini si mettono per un momento nella pagina, fuori vista: immagine() legge i loro stili calcolati
+async function immagineR(titolo,sotto,blocchi){
+  const g=el('div',null,'g');g.style.cssText='position:absolute;left:-10000px;top:0;width:1000px';document.body.append(g);
+  blocchi.forEach(([,s])=>g.append(s));
+  try{return await immagine(titolo,sotto,blocchi,FONTE_R)}finally{g.remove()}}
+// la mappa dei comuni: il canvas com'e' ora (con lo zoom scelto), con titolo, legenda e fonte
+async function fotoComuni(titolo,sotto){
+  await document.fonts?.ready;
+  const C=getComputedStyle(document.documentElement),v=k=>C.getPropertyValue(k).trim(),tela=$('tela'),W=1600,Mg=70,L=320,mw=W-2*Mg-L-30,mh=mw*tela.height/tela.width;
+  const cv=el('canvas'),x=cv.getContext('2d');cv.width=W;cv.height=Math.round(200+mh+90);
+  x.fillStyle=v('--bg');x.fillRect(0,0,W,cv.height);['#3558d4','#fff','#e1000f'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*W/3,0,W/3+1,12)});
+  x.fillStyle=v('--fg');x.font=`600 50px ${v('--serif')}`;x.fillText(titolo,Mg,96);x.fillStyle=v('--mut');x.font=`400 27px ${v('--sans')}`;x.fillText(sotto,Mg,142);
+  x.drawImage(tela,Mg,190,mw,mh);
+  let y=200;const lx=Mg+mw+30;
+  ($('legcom')._G||[]).forEach(g=>{if(g.t){x.fillStyle=v('--mut');x.font=`400 22px ${v('--sans')}`;g.t.split(', ').forEach((p,k,a)=>{x.fillText(p+(k<a.length-1?',':''),lx,y+20);y+=30});y+=4}
+    g.v.forEach(([c,t])=>{x.fillStyle=c;x.beginPath();x.roundRect(lx,y,34,22,4);x.fill();x.fillStyle=v('--fg');x.font=`400 24px ${v('--sans')}`;x.fillText(t,lx+46,y+19);y+=36});y+=18});
+  x.fillStyle=v('--mut');x.font=`400 23px ${v('--sans')}`;x.fillText(FONTE_R,Mg,cv.height-32);
+  return new Promise(ok=>cv.toBlob(ok,'image/png'))}
 
 // ---------- mappa dei dipartimenti ----------
 function unita(){   // codice nei dati -> dipartimenti di oggi da colorare
@@ -157,7 +210,7 @@ function mappaDip(){
   $('t3dip').textContent=`${E.anno}, ${T?'ballottaggio':'primo turno'}`;
   $('fdip').textContent=MODO=='primo'?'Il candidato più votato in ogni dipartimento; il colore è più intenso dove ha preso una quota maggiore.':MODO=='cand'?`La quota di ${cc(CAND).nome} in ogni dipartimento, in cinque classi con lo stesso numero di dipartimenti.`:'La quota degli iscritti che hanno votato, in cinque classi con lo stesso numero di dipartimenti.';
   $('sdip').textContent=E.anno<=1988?`Solo la Francia metropolitana: per gli anni prima del 1995 non ci sono dati aperti dell’oltremare.${E.anno==1974&&!T?' In molti dipartimenti ci sono solo le percentuali: le fonti con i voti non tornano tra loro.':''}`:E.anno<2012?'Le collettività del Pacifico e il voto all’estero non sono nei file pubblicati per questa elezione.':'Tocca un dipartimento per vedere i suoi risultati.';
-  $('idip').onclick=()=>salvaImmagine(`mappa-dipartimenti-${E.anno}-${T+1}`,`Presidenziali ${E.anno}, ${T?'ballottaggio':'primo turno'}`,$('fdip').textContent,[['',svg]],'Elaborazione Daniele Angrisani su dati ufficiali');
+  esporta('idip',`mappa-dipartimenti-${tag()}`,`Mappa dei dipartimenti, ${qui()}`,()=>immagineR(`Presidenziali ${qui()}`,$('fdip').textContent,[['',mappaSvg()]]));
   $('ddip').replaceChildren();
 }
 function tabellaRisultati(r,box,extra){   // candidati in ordine di voti, con barra
@@ -184,6 +237,8 @@ function oltre(){
   const nomi={'971':'Guadalupa','972':'Martinica','973':'Guyana','974':'Riunione','976':'Mayotte','975':'Saint-Pierre e Miquelon','977':'Saint-Barthélemy','978':'Saint-Martin','986':'Wallis e Futuna','987':'Polinesia francese','988':'Nuova Caledonia'};
   for(const k in nomi)if(D[k])righe.push([nomi[k],D[k]]);
   if(tur().fuori?.ZZ)righe.push(['Francesi all’estero',tur().fuori.ZZ]);
+  $('toltre').hidden=!righe.length;$('t3oltre').textContent=qui()[0].toUpperCase()+qui().slice(1);
+  if(righe.length)esporta('ioltre',`oltremare-${tag()}`,`Oltremare ed estero, ${qui()}`,()=>immagineR(`Oltremare ed estero, ${qui()}`,'Iscritti, affluenza e i due candidati più votati',[['',tabellaSvg(['Territorio','Iscritti','Affluenza','Primo','Secondo'],righe.map(([n,r])=>{const p=primo(r),s=secondo(r,p);return [n,mil(r[0]),p1(affl(r)),[col(p),`${cognome(cc(p))} ${p1(quota(r,p))}`],[col(s),`${cognome(cc(s))} ${p1(quota(r,s))}`]]}))]]));
   if(!righe.length){box.replaceChildren(el('p',E.anno<=1988?'Per questa elezione non ci sono dati aperti dell’oltremare e dell’estero: sono compresi solo nel totale nazionale.':'Nessun dato.','m'));$('soltre').textContent='';return}
   $('soltre').textContent=E.anno<2012?'Le collettività del Pacifico e il voto all’estero non sono nei file pubblicati per questa elezione: sono compresi solo nel totale nazionale.':'';
   const t=el('table',null,'tolt'),h=el('tr');['Territorio','Iscritti','Affluenza','Primo','Secondo'].forEach(x=>h.append(el('th',x)));const th=el('thead');th.append(h);const tb=el('tbody');
@@ -198,18 +253,22 @@ function tutte(){
     const nm=(x,i)=>{const s=el('span',x.nome,'nc');s.style.setProperty('--c',e.col[i]);const d=el('td');d.append(s,el('small',' '+x.partito));return d};
     tr.append(el('td',String(e.anno)),nm(c,u.cand[w]),el('td',num(100*v[5+w]/v[4],1)+'%'),nm(l,u.cand[1-w]),el('td',p1(affl(e.turni[0].ufficiale.riga))),el('td',p1(affl(v))));
     tr.onclick=()=>{scegli(e.anno,T);$('scelta').scrollIntoView({behavior:'smooth'})};tr.onkeydown=k=>{if(k.key=='Enter')tr.onclick()};tb.append(tr)});
-  t.append(th,tb);const w=el('div',null,'w');w.append(t);$('btutte').replaceChildren(w)}
+  t.append(th,tb);const w=el('div',null,'w');w.append(t);$('btutte').replaceChildren(w);
+  esporta('itutte','presidenziali-1965-2022','Tutte le elezioni',()=>immagineR('Le presidenziali francesi dal 1965','Chi ha vinto il ballottaggio, con quale risultato, e l’affluenza ai due turni',[['',tabellaSvg(['Anno','Eletto','Ballottaggio','Sconfitto','Affluenza 1º turno','Affluenza ballottaggio'],S.elezioni.map(e=>{const u=e.turni[1].ufficiale,v=u.riga,w=v[5]>v[6]?0:1;return [String(e.anno),[e.col[u.cand[w]],e.candidati[u.cand[w]].nome],num(100*v[5+w]/v[4],1)+'%',[e.col[u.cand[1-w]],e.candidati[u.cand[1-w]].nome],p1(affl(e.turni[0].ufficiale.riga)),p1(affl(v))]}))]]))}
 function tempo(){
   const ordine=['esd','sin','soc','eco','cen','des','sov','exd','alt'],W=900,h=30,g=10,lx=46,s=sv('svg',{viewBox:`0 0 ${W} ${S.elezioni.length*(h+g)}`,role:'img','aria-label':'Quote delle famiglie politiche al primo turno, dal 1965 al 2022'});
   const box=$('btempo');box.className='g';box.replaceChildren(s);
   S.elezioni.forEach((e,k)=>{const r=e.turni[0].ufficiale.riga,f={};e.candidati.forEach((c,i)=>f[c.famiglia]=(f[c.famiglia]||0)+100*r[5+i]/r[4]);
     let x=lx;const y=k*(h+g);s.append(sv('text',{x:0,y:y+h/2+5,class:'n'},String(e.anno)));
     ordine.forEach(o=>{if(!f[o])return;const w=(W-lx)*f[o]/100,rc=sv('rect',{x:x+1,y,width:Math.max(0,w-2),height:h,fill:FC[o],rx:2,'data-f':o,'data-a':e.anno});s.append(rc);
-      if(w>34)s.append(sv('text',{x:x+w/2,y:y+h/2+5,'text-anchor':'middle',class:'in'},Math.round(f[o])));x+=w})});
+      if(w>34)s.append(sv('text',{x:x+w/2,y:y+h/2+5,'text-anchor':'middle',class:'in',style:'fill:#0b1228;font-weight:700'},Math.round(f[o])));x+=w})});
   tocca(s,e=>{const t=e.target.closest('[data-f]');if(!t){via(box);return}const el_=S.elezioni.find(x=>x.anno==t.dataset.a),r=el_.turni[0].ufficiale.riga,o=t.dataset.f;
     const chi=el_.candidati.map((c,i)=>[c,100*r[5+i]/r[4]]).filter(([c])=>c.famiglia==o).sort((a,b)=>b[1]-a[1]);
     fumetto(box,e,[`${S.famiglie[o]}, ${t.dataset.a}: ${num(chi.reduce((a,b)=>a+b[1],0),1)}%`,...chi.map(([c,q])=>`${c.nome} ${num(q,1)}%`)])},()=>via(box));
-  $('legtempo').replaceChildren(...ordine.map(o=>{const d=el('span',S.famiglie[o]);d.style.setProperty('--c',FC[o]);return d}))}
+  $('legtempo').replaceChildren(...ordine.map(o=>{const d=el('span',S.famiglie[o]);d.style.setProperty('--c',FC[o]);return d}));
+  esporta('itempo','famiglie-politiche-1965-2022','Il voto al primo turno per famiglia politica',()=>{
+    const c=s.cloneNode(true),H=S.elezioni.length*(h+g),fine=legendaSvg(c,[{v:ordine.map(o=>[FC[o],S.famiglie[o]])}],0,H+14,W);c.setAttribute('viewBox',`0 0 ${W} ${fine}`);
+    return immagineR('Come è cambiato il voto in Francia','Quota dei voti validi per famiglia politica al primo turno delle presidenziali, 1965-2022',[['',c]])})}
 
 // ---------- comuni ----------
 async function apriComuni(){
@@ -304,7 +363,10 @@ function disegnaComuni(fine){
   if(R.sel&&R.per[R.sel]){ctx.lineWidth=2.2/v[2];ctx.strokeStyle='#ffffff';ctx.stroke(R.per[R.sel].p)}
   // riquadri dell'oltremare
   ctx.lineWidth=1/v[2];ctx.strokeStyle='#2b3a66';M.riq.forEach(q=>ctx.strokeRect(q.x,q.y,q.w,q.h));
+  {const k0=R.css/R.geo.w,CORTO={'975':'St-Pierre','977':'St-Barthélemy','978':'St-Martin','988':'N. Caledonia','987':'Polinesia','986':'Wallis e F.'};   // nomi dei riquadri, come nella mappa dei dipartimenti
+   ctx.fillStyle='#9aa6c4';ctx.textAlign='center';ctx.font=`${11/k0}px ${getComputedStyle(document.documentElement).getPropertyValue('--sans')}`;M.riq.forEach(q=>ctx.fillText(CORTO[q.c]||q.n,q.x+q.w/2,q.y+q.h+13/k0));ctx.textAlign='left'}
   if(fine){
+    esporta('icom',`mappa-comuni-${tag()}`,`Mappa dei comuni, ${qui()}`,()=>fotoComuni(`Presidenziali ${qui()}`,$('fcom').textContent));
     legenda($('legcom'),s,[...vinti].sort((a,b)=>tur().ufficiale.riga[5+b]-tur().ufficiale.riga[5+a]));
     $('t3com').textContent=`${E.anno}, ${T?'ballottaggio':'primo turno'}`;
     $('fcom').textContent=$('fdip').textContent.replace('dipartimento','comune').replace('dipartimenti','comuni');
@@ -347,6 +409,7 @@ function cerca(){   // prima il nome esatto, poi quelli che cominciano cosi', po
 // ---------- grandi citta' ----------
 function citta(){
   const box=$('bcitta');
+  $('tcitta').hidden=!R.com;$('t3citta').textContent=qui()[0].toUpperCase()+qui().slice(1);
   if(!R.com){box.replaceChildren(el('p','I risultati delle città si caricano con la mappa dei comuni.','m'));const b=el('button','Carica i risultati delle città');b.type='button';b.onclick=async()=>{b.disabled=true;await caricaAnno();citta()};box.append(b);return}
   const t=el('table',null,'tcitta'),h=el('tr');['Città','Iscritti','Affluenza','Primo','Secondo'].forEach(x=>h.append(el('th',x)));const th=el('thead');th.append(h);const tb=el('tbody');
   CITTA.forEach(([cod,n])=>{let r=R.com['t'+(T+1)]?.[cod];const tr=el('tr');tr.append(el('td',n));
@@ -356,4 +419,5 @@ function citta(){
     if(R.geo){tr.classList.add('vai');tr.onclick=()=>{seleziona(cod);$('com').scrollIntoView({behavior:'smooth'})}}
     tb.append(tr)});
   t.append(th,tb);const w=el('div',null,'w');w.append(t);box.replaceChildren(w);
+  esporta('icitta',`grandi-citta-${tag()}`,`Le grandi città, ${qui()}`,()=>immagineR(`Le grandi città, ${qui()}`,'Iscritti, affluenza e i due candidati più votati nelle dieci città più popolose',[['',tabellaSvg(['Città','Iscritti','Affluenza','Primo','Secondo'],CITTA.map(([cod,n])=>{const r=R.com['t'+(T+1)]?.[cod];if(!r)return [n,'–','–','Dato non disponibile',''];const p=primo(r),s=secondo(r,p);return [n,mil(r[0]),p1(affl(r)),[col(p),`${cognome(cc(p))} ${p1(quota(r,p))}`],[col(s),`${cognome(cc(s))} ${p1(quota(r,s))}`]]}))]]));
   if(E.anno<=1988)box.append(el('p','Prima del 1995 mancano le città dei dipartimenti in cui la raccolta di Cagé e Piketty non torna con i totali.','m'))}

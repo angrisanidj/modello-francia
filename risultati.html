@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="versione" content="3d958605"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="it"><head><meta charset="utf-8"><meta name="versione" content="b620a134"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>I risultati delle presidenziali francesi dal 1965: dipartimenti, comuni e seggi</title>
 <meta name="description" content="Tutte le elezioni presidenziali francesi dal 1965 al 2022, primo turno e ballottaggio: risultati ufficiali, mappe dei dipartimenti e dei comuni, e dal 2002 i singoli seggi elettorali.">
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#0b1228">
@@ -10,7 +10,7 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 3 3'%3E%3Cpath d='M0 0h1v3H0z' fill='%231f3f9e'/%3E%3Cpath d='M1 0h1v3H1z' fill='%23fff'/%3E%3Cpath d='M2 0h1v3H2z' fill='%23e1000f'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500..700&amp;family=Source+Sans+3:wght@400..700&amp;display=swap">
-<link rel="stylesheet" href="comune.css?v=83546233"><link rel="stylesheet" href="risultati.css?v=d51af66c"></head><body>
+<link rel="stylesheet" href="comune.css?v=83546233"><link rel="stylesheet" href="risultati.css?v=f59c3c97"></head><body>
 <main>
 <header><p><a href="./" id="testa">← Sondaggi e probabilità</a></p>
 <h1>Come ha votato la Francia</h1>
@@ -31,18 +31,18 @@
 
 <section id="com"><h2>La mappa dei comuni</h2><p class="m" id="scom"></p>
 <div class="card"><div id="apri"><p>La mappa dei circa 35.000 comuni pesa poco meno di un megabyte, più circa un megabyte per ogni elezione: si scarica solo se la apri.</p><button type="button" class="pieno" id="bapri">Apri la mappa dei comuni</button></div>
-<div id="cbox" hidden><div class="testa"><div><h3 id="t3com"></h3><p class="m" id="fcom"></p></div><div class="cerca"><label for="qcom" class="m">Cerca un comune</label><input id="qcom" type="search" autocomplete="off" placeholder="Per esempio Lille"><div id="rcom" class="rcom" role="listbox"></div></div></div>
+<div id="cbox" hidden><div class="testa"><div><h3 id="t3com"></h3><p class="m" id="fcom"></p></div><button type="button" id="icom">Salva immagine</button></div><div class="cerca"><label for="qcom" class="m">Cerca un comune</label><input id="qcom" type="search" autocomplete="off" placeholder="Per esempio Lille"><div id="rcom" class="rcom" role="listbox"></div></div>
 <div class="f modi"><div class="gr" id="mcom" role="group" aria-label="Che cosa mostra la mappa"></div><label id="lcom" hidden>Candidato<select id="ccom"></select></label></div>
 <div class="tela"><canvas id="tela" role="img" aria-label="Mappa dei comuni francesi"></canvas><div class="zoom"><button type="button" id="zpiu" aria-label="Ingrandisci">+</button><button type="button" id="zmeno" aria-label="Riduci">−</button><button type="button" id="ztutta">Tutta la Francia</button></div><div class="tip" id="tcom" hidden></div></div>
 <div class="leg" id="legcom"></div><p class="m" id="ncom"></p><div id="dcom" class="scheda" aria-live="polite"></div></div></div></section>
 
-<section id="oltre"><h2>Oltremare e Francesi all’estero</h2><p class="m" id="soltre"></p><div class="card" id="boltre"></div></section>
+<section id="oltre"><h2>Oltremare e Francesi all’estero</h2><p class="m" id="soltre"></p><div class="card"><div class="testa" id="toltre"><div><h3 id="t3oltre"></h3></div><button type="button" id="ioltre">Salva immagine</button></div><div id="boltre"></div></div></section>
 
-<section id="citta"><h2>Le grandi città</h2><p class="m">Le dieci città più popolose. Parigi, Marsiglia e Lione sono divise in arrondissement.</p><div class="card" id="bcitta"></div></section>
+<section id="citta"><h2>Le grandi città</h2><p class="m">Le dieci città più popolose. Parigi, Marsiglia e Lione sono divise in arrondissement.</p><div class="card"><div class="testa" id="tcitta"><div><h3 id="t3citta"></h3></div><button type="button" id="icitta">Salva immagine</button></div><div id="bcitta"></div></div></section>
 
-<section id="tempo"><h2>Come è cambiato il voto al primo turno</h2><p class="m">La quota dei voti validi raccolta da ciascuna famiglia politica al primo turno, su tutta la Francia. La famiglia di ogni candidato è una nostra classificazione, utile solo per confrontare le elezioni; il partito è indicato accanto al nome.</p><div class="card"><div id="btempo"></div><div class="leg" id="legtempo"></div></div></section>
+<section id="tempo"><h2>Come è cambiato il voto al primo turno</h2><p class="m">La quota dei voti validi raccolta da ciascuna famiglia politica al primo turno, su tutta la Francia. La famiglia di ogni candidato è una nostra classificazione, utile solo per confrontare le elezioni; il partito è indicato accanto al nome.</p><div class="card"><div class="testa"><div><h3>Primo turno, dal 1965 al 2022</h3></div><button type="button" id="itempo">Salva immagine</button></div><div id="btempo"></div><div class="leg" id="legtempo"></div></div></section>
 
-<section id="tutte"><h2>Tutte le elezioni</h2><p class="m">Tocca un anno per vedere i suoi risultati.</p><div class="card" id="btutte"></div></section>
+<section id="tutte"><h2>Tutte le elezioni</h2><p class="m">Tocca un anno per vedere i suoi risultati.</p><div class="card"><div class="testa"><div><h3>Eletti e sconfitti al ballottaggio</h3></div><button type="button" id="itutte">Salva immagine</button></div><div id="btutte"></div></div></section>
 
 <section><details class="come" id="fonti"><summary><h2>Fonti e note</h2></summary>
 <p><strong>Totali nazionali.</strong> Sono i risultati proclamati dal Consiglio costituzionale, con l’oltremare e il voto dei Francesi all’estero. Prima del 2017 le schede bianche e quelle nulle erano contate insieme; dal 2017 sono separate (le nulle del 2017 sono ricavate per differenza).</p>
@@ -58,5 +58,5 @@
 <footer><strong id="condt" style="color:var(--fg)">Condividi la pagina</strong><div class="cond" id="cond" role="group" aria-labelledby="condt"></div><p id="conde" role="status"></p>
 <p class="m">Daniele Angrisani · Elaborazione su dati del Consiglio costituzionale, del Ministero dell’Interno, del CDSP, di J. Cagé e T. Piketty, di Laurent de Boissieu, dell’INSEE e di Etalab.</p></footer>
 </main>
-<script src="comune.js?v=cdf478b6"></script><script src="risultati.js?v=04883d7a"></script>
+<script src="comune.js?v=cdf478b6"></script><script src="risultati.js?v=950157f9"></script>
 </body></html>
