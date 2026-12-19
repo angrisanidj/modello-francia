@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-18",
+ "aggiornato": "2026-12-19",
  "dal": "2026-01-01",
  "temi": [
   {
@@ -1492,6 +1492,14 @@
     "url": "https://www.debout-la-france.fr/projet/defense/",
     "data": "2026-12-10",
     "nota": "Solo il comando integrato."
+   },
+   "L3": {
+    "r": "no",
+    "cit": "L’âge de départ à la retraite restera au niveau actuel de 62 ans et 9 mois.",
+    "it": "L'età di pensionamento resterà al livello attuale di 62 anni e 9 mesi.",
+    "url": "https://www.debout-la-france.fr/projet/economie-travail/",
+    "data": "2026-12-15",
+    "nota": "Dal programma economico di Debout la France (opuscolo datato 15 dicembre 2026): l'età legale resta quella attuale e non viene portata oltre."
    }
   },
   "arthaud": {
