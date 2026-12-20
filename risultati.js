@@ -326,7 +326,7 @@ function impostaTela(){
     else if(pt.size==2){const [a,b]=[...pt.values()],o=[[a,b]].map(([p,q])=>Math.hypot(p[0]-q[0],p[1]-q[1]))[0];
       const pa=[...pt.entries()].map(([id,p])=>id==e.pointerId?prima:p),od=Math.hypot(pa[0][0]-pa[1][0],pa[0][1]-pa[1][1]);
       if(od>0){zoom(o/od,(a[0]+b[0])/2,(a[1]+b[1])/2,false);mosso=99}}});
-  const fine=e=>{const era=pt.has(e.pointerId);pt.delete(e.pointerId);if(!era)return;if(mosso<5&&e.type=='pointerup'){const v=vista();if(R.par&&inParigi(v[0]+e.offsetX/v[2],v[1]+e.offsetY/v[2])&&R.par.Q.w*v[2]<200){zoomParigi();return}const c=sotto(e.offsetX,e.offsetY);if(c)seleziona(c.cod,false)}else disegnaComuni(true)};
+  const fine=e=>{const era=pt.has(e.pointerId);pt.delete(e.pointerId);if(!era)return;if(mosso<5&&e.type=='pointerup'){const v=vista(),gx=v[0]+e.offsetX/v[2],gy=v[1]+e.offsetY/v[2];if(R.par&&inParigi(gx,gy)&&R.par.Q.w*v[2]<200){zoomParigi();return}const z=territorio(gx,gy);if(z){zoomTerritorio(z);return}const c=sotto(e.offsetX,e.offsetY);if(c)seleziona(c.cod,false)}else disegnaComuni(true)};
   cv.addEventListener('pointerup',fine);cv.addEventListener('pointercancel',fine);
   cv.addEventListener('pointerleave',e=>{if(e.pointerType=='mouse')$('tcom').hidden=true});
   cv.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();zoom(e.deltaY<0?1.25:.8,e.offsetX,e.offsetY)},{passive:false});
@@ -349,10 +349,21 @@ function riquadroParigi(){   // Parigi ingrandita, per arrondissement, nella Man
     Q={x:6,y:6,w:136,h:76},s=Math.min((Q.w-8)/(b[2]-b[0]),(Q.h-8)/(b[3]-b[1]));
   return {Q,cs,s,ox:Q.x+(Q.w-(b[2]-b[0])*s)/2-b[0]*s,oy:Q.y+(Q.h-(b[3]-b[1])*s)/2-b[1]*s}}
 function zoomParigi(){const Q=R.par.Q;R.vista=fissa([Q.x-6,Q.y-6,R.css/(Q.w+12)]);disegnaComuni(true)}   // se il riquadro e' piccolo (telefono), il tocco lo ingrandisce
+const confini=cs=>cs.reduce((a,c)=>[Math.min(a[0],c.b[0]),Math.min(a[1],c.b[1]),Math.max(a[2],c.b[2]),Math.max(a[3],c.b[3])],[1e9,1e9,-1e9,-1e9]);
+function territorio(gx,gy){   // un riquadro dell'oltremare con dei dati, o la Corsica, finche' sono troppo piccoli per scegliere un comune
+  const dentro=b=>gx>=b[0]&&gx<=b[2]&&gy>=b[1]&&gy<=b[3],piccolo=b=>Math.max(b[2]-b[0],b[3]-b[1])*vista()[2]<200;
+  const q=M.riq.find(q=>dentro([q.x,q.y,q.x+q.w,q.y+q.h]));
+  const cs=R.geo.c.filter(q?c=>c.d==q.c:c=>c.d=='2A'||c.d=='2B'),b=q?[q.x,q.y,q.x+q.w,q.y+q.h]:confini(cs);
+  return dentro(b)&&piccolo(b)&&cs.some(c=>datoComune(c.cod))?{b,cs}:null}
+function zoomTerritorio({b,cs}){   // al centro della parte di mappa che si vede sullo schermo, sotto i pulsanti
+  const W=R.css,H=W*R.geo.h/R.geo.w,r=$('tela').getBoundingClientRect(),su=Math.max(0,document.querySelector('.scelta').getBoundingClientRect().bottom-r.top)+62,
+    giu=Math.min(H,innerHeight-r.top-(innerWidth<=1270?70:0))-28,w=b[2]-b[0],h=b[3]-b[1],k=Math.max(kmin()*2.4,Math.min((W-16)/w,(giu-su)/h));
+  R.vista=fissa([(b[0]+b[2])/2-W/2/k,(b[1]+b[3])/2-(su+Math.max(giu,su))/2/k,k]);
+  if(cs.length==1)seleziona(cs[0].cod,false);else disegnaComuni(true)}   // Saint-Barthélemy e Saint-Martin sono un comune solo: si apre subito
 function tornaIntera(){   // visibile solo con la mappa ingrandita; se coprirebbe il riquadro di Parigi scende sotto
   const b=$('ztutta'),v=vista(),Q=R.par?.Q;b.hidden=intera();b.style.cssText='';if(b.hidden||!Q)return;
   const x=q=>(q-v[0])*v[2],y=q=>(q-v[1])*v[2],fondo=y(Q.y+Q.h),W=R.css;
-  if(x(Q.x+Q.w)>W-280&&x(Q.x)<W-96&&y(Q.y)<54&&fondo>10&&fondo+80<W*R.geo.h/R.geo.w)b.style.cssText=`position:absolute;right:0;white-space:nowrap;top:${Math.round(fondo+18)}px`}
+  if(x(Q.x+Q.w)>W-280&&x(Q.x)<W-96&&y(Q.y)<54&&fondo>10&&fondo+80<W*R.geo.h/R.geo.w)b.style.cssText=`position:absolute;right:0;white-space:nowrap;top:${Math.round(fondo+18-b.parentElement.offsetTop)}px`}
 const inParigi=(gx,gy)=>{const P=R.par;return P&&gx>=P.Q.x&&gx<=P.Q.x+P.Q.w&&gy>=P.Q.y&&gy<=P.Q.y+P.Q.h};
 function sotto(x,y){
   const v=vista(),gx=v[0]+x/v[2],gy=v[1]+y/v[2],G=R.G,l=G.c.get(Math.floor(gx/G.w)*1000+Math.floor(gy/G.h))||[],ctx=$('tela').getContext('2d');
@@ -423,7 +434,7 @@ function disegnaComuni(fine){
     $('fcom').textContent=$('fdip').textContent.replace('dipartimento','comune').replace('dipartimenti','comuni');
     const ok=tur().comuni_ok;
     const inc=tur().incompleti?.length||0,min=E.anno==1988||E.anno==1981&&!T;
-    $('scom').textContent=(E.anno<=1988?`Raccolta di J. Cagé e T. Piketty${min?', con i dati del Ministero per i comuni sopra i 9.000 abitanti':''}, dove torna con le percentuali del dipartimento: ${ok?ok.length:0} dipartimenti su ${Object.keys(tur().dip).length}${inc?`, in ${inc} dei quali mancano alcuni comuni`:''}. I comuni senza dato restano grigi. `:'')+(E.anno>=2002?'Tocca un comune per vedere i risultati e i suoi seggi elettorali.':'Tocca un comune per vedere i suoi risultati.')+' Ingrandisci con + o con due dita, poi trascina per spostarti. Parigi, divisa per arrondissement, è ingrandita nel riquadro in alto a sinistra'+(R.par&&R.par.Q.w*kmin()<200?': toccalo per vederlo meglio.':'.');
+    $('scom').textContent=(E.anno<=1988?`Raccolta di J. Cagé e T. Piketty${min?', con i dati del Ministero per i comuni sopra i 9.000 abitanti':''}, dove torna con le percentuali del dipartimento: ${ok?ok.length:0} dipartimenti su ${Object.keys(tur().dip).length}${inc?`, in ${inc} dei quali mancano alcuni comuni`:''}. I comuni senza dato restano grigi. `:'')+(E.anno>=2002?'Tocca un comune per vedere i risultati e i suoi seggi elettorali.':'Tocca un comune per vedere i suoi risultati.')+' Ingrandisci con + o con due dita, poi trascina per spostarti. '+(M.riq.some(q=>R.geo.c.some(c=>c.d==q.c&&datoComune(c.cod)))?'Tocca la Corsica o un riquadro dell’oltremare per ingrandirli. ':'Tocca la Corsica per ingrandirla. ')+(usaArr('75056')?'Parigi, divisa per arrondissement,':'Parigi')+' è ingrandita nel riquadro in alto a sinistra'+(R.par&&R.par.Q.w*kmin()<200?': toccalo per vederlo meglio.':'.');
     $('ncom').textContent=`Comuni con un dato: ${mil(con)} su ${mil(n)}. Confini del 2026.`;
   }
 }
