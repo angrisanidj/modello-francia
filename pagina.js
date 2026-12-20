@@ -17,10 +17,14 @@ const cognome=x=>x.startsWith('Candidato')?'Candidato RN':x.replace(/^\S+ (de )?
 function leggiSondaggi(t,J={}){
   const rn=J.rn_misurato||'le-pen',fuori=J.fuori||['hollande','faure'];
   const L=t.trim().split(/\r?\n/).map(riga),H=L.shift(),R=L.map(r=>Object.fromEntries(H.map((h,i)=>[h,r[i]]))),V=R.filter(r=>r.stato=='verificato'),I={},N={},G=Object.fromEntries(SCHEDE.map(s=>[s[0],[]]));
-  V.forEach(r=>{N[r.candidat_id]??=cognome(r.candidat);(I[r.sondage_id+'|'+r.tour+'|'+r.configuration]??={...r,p:{}}).p[r.candidat_id]=+r.score});
+  const ipotesi=(X,O)=>X.forEach(r=>{N[r.candidat_id]??=cognome(r.candidat);(O[r.sondage_id+'|'+r.tour+'|'+r.configuration]??={...r,p:{}}).p[r.candidat_id]=+r.score}),coppia=x=>{const rn=['le-pen','bardella','rn-generico'],k=Object.keys(x.p);x.a=k.find(c=>rn.includes(c))||k.sort()[0];x.b=k.find(c=>c!=x.a)};
+  ipotesi(V,I);
   Object.values(I).sort((a,b)=>b.terrain_fin.localeCompare(a.terrain_fin)||a.institut.localeCompare(b.institut)||a.configuration-b.configuration).forEach(x=>{
-    if(x.tour=='2'){const rn=['le-pen','bardella','rn-generico'],k=Object.keys(x.p);x.a=k.find(c=>rn.includes(c))||k.sort()[0];x.b=k.find(c=>c!=x.a);if(x.b)G.ball.push(x)}else G[tipo(x.p,rn,fuori)].push(x)});
-  return{G,N,V,raccolti:new Set(R.map(r=>r.sondage_id)).size}}
+    if(x.tour=='2'){coppia(x);if(x.b)G.ball.push(x)}else G[tipo(x.p,rn,fuori)].push(x)});
+  // sondaggi gia' raccolti ma senza la scheda ufficiale: non entrano mai nel modello, la pagina li mostra solo a scelta nell'ultimo sondaggio
+  const ok=new Set(V.map(r=>r.sondage_id)),W={};ipotesi(R.filter(r=>r.stato=='in attesa'&&!ok.has(r.sondage_id)),W);
+  const attesa=Object.values(W).filter(x=>x.tour!='2'||(coppia(x),x.b));attesa.forEach(x=>x.attesa=true);
+  return{G,N,V,attesa,raccolti:new Set(R.map(r=>r.sondage_id)).size}}
 function elenco({G,N,V,raccolti}){
   $('s').textContent=`${new Set(V.map(r=>r.sondage_id)).size} sondaggi verificati su ${raccolti} raccolti.`;
   const q=v=>v==null?'–':mil(v),chi=x=>{const d=el('span',x.institut);d.append(el('small',periodo(x.terrain_debut,x.terrain_fin)));return d},base=x=>((x.base_fonte=='documento'?'':'≈ ')+mil(x.base_reale)),sfida=x=>`${N[x.a]} – ${N[x.b]}`;
@@ -115,15 +119,19 @@ function liste(X,N){                                                            
   const b=X.map(x=>{const h=c=>c in x.p,k=['lisnard','philippe','attal','retailleau'].filter(h).map(c=>N[c]),a=[...['hollande','faure'].filter(h).map(c=>N[c]),...(h('bardella')?['Bardella']:[])];return k.length+a.length?'Con '+elenca([...k,...a]):'Senza candidati di centro e di destra'});
   return X.map((x,i)=>{const j=b.indexOf(b[i]);if(j==i)return b[i];const y=X[j],piu=Object.keys(x.p).filter(c=>!(c in y.p)).map(c=>N[c]),meno=Object.keys(y.p).filter(c=>!(c in x.p)).map(c=>N[c]);
     return b[i]+(piu.length?`, più ${elenca(piu)}`:'')+(meno.length?`, senza ${elenca(meno)}`:'')+(piu.length+meno.length?'':` (ipotesi ${x.configuration})`)})}
-function ultimo(J,D,dopo=''){
-  const N=D.N,T=Object.values(D.G).flat(),ids=[...new Set(D.V.filter(r=>r.terrain_fin>dopo).map(r=>r.sondage_id))],S=ids.map(id=>T.filter(x=>x.sondage_id==id)).filter(s=>s.length).sort((a,b)=>b[0].terrain_fin.localeCompare(a[0].terrain_fin));
-  $('ult').hidden=!S.length;if(!S.length)return;
-  const R=S.filter((s,i)=>!i||s[0].terrain_fin>=indietro(S[0][0].terrain_fin,30)),P=Object.fromEntries((J.previsioni?.[J.riferimento+'/'+J.rn]||[]).map(x=>[x.id,x.passa])),quando=x=>{const a=x.terrain_debut,b=x.terrain_fin,f=gm(b,mese);return a==b?f:a.slice(0,7)==b.slice(0,7)?`${+a.slice(8)}–${f}`:`${gm(a,mese)} – ${f}`};
-  scelta($('us'),R.map((s,i)=>[i,`${s[0].institut}, ${quando(s[0])}`]),'0');
+function ultimo(J,D,dopo='',anche=false){
+  const N=D.N,T=Object.values(D.G).flat(),per=X=>[...new Set(X.map(x=>x.sondage_id))].map(id=>X.filter(x=>x.sondage_id==id)),recente=s=>s[0].terrain_fin>dopo,data=(a,b)=>b[0].terrain_fin.localeCompare(a[0].terrain_fin);
+  const S=per(T).filter(recente).sort(data),A=per(D.attesa||[]).filter(recente).filter(s=>!S.length||s[0].terrain_fin>=indietro(S[0][0].terrain_fin,30)).sort(data),U=(anche?[...A,...S]:S).sort(data);
+  $('ult').hidden=!U.length;if(!U.length)return;
+  // i sondaggi in attesa della scheda compaiono solo se il lettore lo chiede
+  $('uaw').hidden=!A.length;if(A.length)gruppo($('ua'),[[0,'Solo verificati'],[1,`Anche da verificare (${A.length})`]],+anche,k=>ultimo(J,D,dopo,!!k));
+  const R=U.filter((s,i)=>!i||s[0].terrain_fin>=indietro(U[0][0].terrain_fin,30)),P=Object.fromEntries((J.previsioni?.[J.riferimento+'/'+J.rn]||[]).map(x=>[x.id,x.passa])),quando=x=>{const a=x.terrain_debut,b=x.terrain_fin,f=gm(b,mese);return a==b?f:a.slice(0,7)==b.slice(0,7)?`${+a.slice(8)}–${f}`:`${gm(a,mese)} – ${f}`};
+  scelta($('us'),R.map((s,i)=>[i,`${s[0].institut}, ${quando(s[0])}${s[0].attesa?' · da verificare':''}`]),'0');
   const sondaggio=()=>{
     const s=R[$('us').value],x0=s[0],A=s.filter(x=>x.tour=='1').sort((a,b)=>b.configuration_principale-a.configuration_principale||a.configuration-b.configuration),B=s.filter(x=>x.tour=='2'&&x.b).sort((a,b)=>(P[b.a]||0)*(P[b.b]||0)-(P[a.a]||0)*(P[a.b]||0)),L=liste(A,N);
     $('ud').textContent=x0.echantillon?`${mil(x0.echantillon)} intervistati. `:'';
-    if(/^https:/.test(x0.documento)){const a=el('a',x0.documento.includes('commission-des-sondages')?'Scheda ufficiale (in francese)':'Rapporto dell’istituto (in francese)');a.href=x0.documento;$('ud').append(a)}
+    if(/^https:/.test(x0.documento)){const a=el('a',x0.documento.includes('commission-des-sondages')?'Scheda ufficiale (in francese)':x0.attesa?'Dove è stato pubblicato (in francese)':'Rapporto dell’istituto (in francese)');a.href=x0.documento;$('ud').append(a)}
+    $('uw').hidden=!x0.attesa;
     scelta($('ul'),L.map((l,i)=>[i,l]),'0');$('ul').parentElement.hidden=A.length<2;
     const lista=()=>{
       const x=A[$('ul').value],q=x&&precedente(x,T),y=q?.y,d=c=>y&&c in y.p&&!sottoUno(x,c)&&!sottoUno(y,c)?x.p[c]-y.p[c]:null,f=c=>d(c)!=null&&oltre(x.p[c],y.p[c],+x.base_reale,+y.base_reale),C=x?Object.keys(x.p).sort((a,b)=>x.p[b]-x.p[a]||N[a].localeCompare(N[b],'it')):[],alti=C.filter((c,i)=>x.p[c]>=5||i<3),bassi=C.filter(c=>!alti.includes(c));
@@ -146,7 +154,7 @@ function ultimo(J,D,dopo=''){
         cambi=`Confronto con il sondaggio ${x.institut} ${pre('del',al)}, con gli stessi candidati${di.length?` principali (${di.join('; ')})`:''}. `+(F.length?`${F.length==1?'Supera il margine di errore soltanto la variazione in grassetto':'Superano il margine di errore soltanto le variazioni in grassetto'}: ${elenca(F.map(c=>N[c]))}.`:C.some(c=>d(c))?'Nessuna variazione supera il margine di errore: sono differenze che possono dipendere semplicemente dal caso.':'')}
       else if(x)cambi=`Nessuna variazione da mostrare: negli ultimi due mesi ${x.institut} non aveva ancora esaminato una lista con gli stessi candidati principali.`;
       $('uf').textContent=testo;$('uf').hidden=!testo;$('uv').textContent=cambi;$('uv').hidden=!cambi;
-      salva('im7','ultimo-sondaggio',`Presidenziali francesi: il sondaggio ${x0.institut}`,`${quando(x0)}${x0.echantillon?`, ${mil(x0.echantillon)} intervistati`:''}. ${x?`${L[$('ul').value]}. `:''}${y?`Variazioni${date.every(g=>g==y.terrain_fin)?'':' del primo turno'} in punti ${risp(y.terrain_fin)}, stesso istituto${C.some(f)||V.some(({z,w})=>w&&netta(z,w))?' (in grassetto quelle oltre il margine di errore)':''}. `:''}Intenzioni di voto, non previsioni del modello.`,async()=>{
+      salva('im7','ultimo-sondaggio',`Presidenziali francesi: il sondaggio ${x0.institut}`,`${x0.attesa?'Non ancora verificato sulla scheda ufficiale. ':''}${quando(x0)}${x0.echantillon?`, ${mil(x0.echantillon)} intervistati`:''}. ${x?`${L[$('ul').value]}. `:''}${y?`Variazioni${date.every(g=>g==y.terrain_fin)?'':' del primo turno'} in punti ${risp(y.terrain_fin)}, stesso istituto${C.some(f)||V.some(({z,w})=>w&&netta(z,w))?' (in grassetto quelle oltre il margine di errore)':''}. `:''}Intenzioni di voto, non previsioni del modello.`,async()=>{
         const solo=!x||!V.length,W=solo?1460:720;return[...(x?[['Primo turno',await svgPrimo(alti,bassi,c=>[N[c],x.p[c],d(c),f(c),quota(x,c)],W)]]:[]),...(V.length?[['Ballottaggio',svgDuelli(V,N,W)]]:[])]})};
     $('ul').onchange=lista;lista()};
   $('us').onchange=sondaggio;sondaggio()}
