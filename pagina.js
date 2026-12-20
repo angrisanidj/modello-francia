@@ -122,7 +122,7 @@ function ultimo(J,D,dopo=''){
   scelta($('us'),R.map((s,i)=>[i,`${s[0].institut}, ${quando(s[0])}`]),'0');
   const sondaggio=()=>{
     const s=R[$('us').value],x0=s[0],A=s.filter(x=>x.tour=='1').sort((a,b)=>b.configuration_principale-a.configuration_principale||a.configuration-b.configuration),B=s.filter(x=>x.tour=='2'&&x.b).sort((a,b)=>(P[b.a]||0)*(P[b.b]||0)-(P[a.a]||0)*(P[a.b]||0)),L=liste(A,N);
-    $('ut').textContent=`${x0.institut}, ${quando(x0)}`;$('ud').textContent=x0.echantillon?`${mil(x0.echantillon)} intervistati. `:'';
+    $('ud').textContent=x0.echantillon?`${mil(x0.echantillon)} intervistati. `:'';
     if(/^https:/.test(x0.documento)){const a=el('a',x0.documento.includes('commission-des-sondages')?'Scheda ufficiale (in francese)':'Rapporto dell’istituto (in francese)');a.href=x0.documento;$('ud').append(a)}
     scelta($('ul'),L.map((l,i)=>[i,l]),'0');$('ul').parentElement.hidden=A.length<2;
     const lista=()=>{
@@ -131,20 +131,22 @@ function ultimo(J,D,dopo=''){
       const righe=alti.map(c=>{const e=el('div',null,'ur'),t=el('div',null,'t'),i=el('i');i.style.cssText=`width:${x.p[c]/Math.max(40,x.p[C[0]])*100}%;--c:${colore(c)}`;t.append(i);e.append(chi(c,N[c],true),t,el('b',quota(x,c)),segno(d(c),f(c)));return e});
       $('u1').hidden=!x;$('u1r').replaceChildren(...righe);$('u1m').replaceChildren(...bassi.map(c=>{const e=el('span');e.append(N[c]+' ',el('b',quota(x,c)),' ',segno(d(c),f(c)));return e}));
       const V=B.map(z=>({z,w:precedente(z,T)?.y})).map(({z,w})=>({z,w,v:w?z.p[z.a]-w.p[z.a]:null}));
+      // la data del confronto sta una volta sola accanto al titolo della colonna; se le sfide ne hanno piu' d'una, sotto ognuna
+      const date=[...new Set(V.filter(q=>q.w).map(q=>q.w.terrain_fin))],una=date.length==1,risp=g=>`rispetto ${pre('al',gm(g,mese))}`;$('u1d').textContent=y?risp(y.terrain_fin):'';$('u2d').textContent=una?risp(date[0]):'';
       $('u2').hidden=!V.length;$('u2').parentElement.classList.toggle('sola',!V.length||!x);
       $('u2r').replaceChildren(...V.map(({z,w,v})=>{const e=el('div',null,'ub'),t=el('div',null,'capi'),capo=c=>{const h=el('div',null,'ch');h.style.setProperty('--c',colore(c));h.append(el('span',N[c]),el('b',mil(z.p[c])+'%'));return h},m=el('div',null,'mezzo'),i1=el('i'),i2=el('i');
         t.append(capo(z.a),capo(z.b));i1.style.cssText=`width:${z.p[z.a]}%;background:${colore(z.a)}`;i2.style.cssText=`flex:1;background:${colore(z.b)}`;m.append(i1,i2,el('u'));m.setAttribute('aria-hidden','true');
-        const r=el('p',null,'m');if(v==null)r.textContent='Nessun confronto recente dello stesso istituto.';else if(Math.abs(v)<.05)r.textContent=`Invariato rispetto ${pre('al',gm(w.terrain_fin,mese))}.`;else{const g=v>0?z.a:z.b;r.append(el('span',`${N[g]} ${scarto(Math.abs(v))}`,'dl'+(netta(z,w)?' forte':'')),` rispetto ${pre('al',gm(w.terrain_fin,mese))}${netta(z,w)?', oltre il margine di errore':''}.`)}
+        const r=el('p',null,'m');if(v==null)r.textContent='Nessun confronto recente dello stesso istituto';else if(Math.abs(v)<.05)r.textContent=una?'Invariato':`Invariato ${risp(w.terrain_fin)}`;else{const g=v>0?z.a:z.b;r.append(el('span',`${N[g]} ${scarto(Math.abs(v))}`,'dl'+(netta(z,w)?' forte':'')),`${una?'':' '+risp(w.terrain_fin)}${netta(z,w)?', oltre il margine di errore':''}`)}
         e.append(t,m,r);return e}));
       // due frasi: com'e' la corsa in questo sondaggio, che cosa e' cambiato
       let testo='',cambi='';
       if(x&&C.length>2){const [a,b,c]=C,pari=C.slice(1).filter(k=>x.p[k]==x.p[b]),g=x.p[b]-x.p[c];
         testo=pari.length>1?`${N[a]} è in testa; ${elenca(pari.map(k=>N[k]))} sono alla pari per il secondo posto.`:`I primi due sono ${N[a]} e ${N[b]}. ${N[c]} è a ${quanti(num(g,g%1?1:0),'punto','punti')} dal secondo posto${1.96*Math.sqrt(100*(x.p[b]+x.p[c]-g*g/100)/x.base_reale)>=g?', un distacco che rientra nel margine di errore':''}.`}
       if(x&&y){const F=C.filter(f),al=gm(y.terrain_fin,mese),di=[...(q.meno.length?[`allora c’era anche ${elenca(q.meno.map(c=>N[c]))}`.replace('c’era',q.meno.length>1?'c’erano':'c’era')]:[]),...(q.piu.length?[`allora ${q.piu.length>1?'mancavano':'mancava'} ${elenca(q.piu.map(c=>N[c]))}`]:[])];
-        cambi=`Le variazioni sono calcolate rispetto al sondaggio ${x.institut} ${pre('del',al)}, con gli stessi candidati${di.length?` principali (${di.join('; ')})`:''}. `+(F.length?`Al primo turno ${F.length==1?'supera il margine di errore soltanto quella in grassetto':'superano il margine di errore soltanto quelle in grassetto'}: ${elenca(F.map(c=>N[c]))}.`:C.some(c=>d(c))?'Al primo turno nessuna supera il margine di errore: possono dipendere semplicemente dal caso.':'')}
+        cambi=`Confronto con il sondaggio ${x.institut} ${pre('del',al)}, con gli stessi candidati${di.length?` principali (${di.join('; ')})`:''}. `+(F.length?`${F.length==1?'Supera il margine di errore soltanto la variazione in grassetto':'Superano il margine di errore soltanto le variazioni in grassetto'}: ${elenca(F.map(c=>N[c]))}.`:C.some(c=>d(c))?'Nessuna variazione supera il margine di errore: sono differenze che possono dipendere semplicemente dal caso.':'')}
       else if(x)cambi=`Nessuna variazione da mostrare: negli ultimi due mesi ${x.institut} non aveva ancora esaminato una lista con gli stessi candidati principali.`;
       $('uf').textContent=testo;$('uf').hidden=!testo;$('uv').textContent=cambi;$('uv').hidden=!cambi;
-      salva('im7','ultimo-sondaggio',`Presidenziali francesi: il sondaggio ${x0.institut}`,`${quando(x0)}${x0.echantillon?`, ${mil(x0.echantillon)} intervistati`:''}. ${x?`${L[$('ul').value]}. `:''}${y?`Variazioni in punti rispetto ${pre('al',gm(y.terrain_fin,mese))}, stesso istituto${C.some(f)||V.some(({z,w})=>w&&netta(z,w))?' (in grassetto quelle oltre il margine di errore)':''}. `:''}Intenzioni di voto, non previsioni del modello.`,async()=>{
+      salva('im7','ultimo-sondaggio',`Presidenziali francesi: il sondaggio ${x0.institut}`,`${quando(x0)}${x0.echantillon?`, ${mil(x0.echantillon)} intervistati`:''}. ${x?`${L[$('ul').value]}. `:''}${y?`Variazioni${date.every(g=>g==y.terrain_fin)?'':' del primo turno'} in punti ${risp(y.terrain_fin)}, stesso istituto${C.some(f)||V.some(({z,w})=>w&&netta(z,w))?' (in grassetto quelle oltre il margine di errore)':''}. `:''}Intenzioni di voto, non previsioni del modello.`,async()=>{
         const solo=!x||!V.length,W=solo?1460:720;return[...(x?[['Primo turno',await svgPrimo(alti,bassi,c=>[N[c],x.p[c],d(c),f(c),quota(x,c)],W)]]:[]),...(V.length?[['Ballottaggio',svgDuelli(V,N,W)]]:[])]})};
     $('ul').onchange=lista;lista()};
   $('us').onchange=sondaggio;sondaggio()}
@@ -179,22 +181,22 @@ async function campagne(J){
   const h0=J.giorni,d=$('s5').querySelector('details');$('cam').hidden=!(h0>0&&h0<=120&&(J.fase==1||J.fase==2));$('cric').hidden=true;if($('cam').hidden)return;
   let C;try{C=await prendi('dati/campagne.json','json')}catch(e){console.error(e);$('cam').hidden=true;return}
   const G=h=>h==1?'1 giorno':h+' giorni',R=allora(C,h0),a=el('a','Guarda chi era in testa allora');a.href='#s5';a.onclick=()=>apri('s5');$('cric').hidden=!R.V.length;
-  $('cric').replaceChildren(`Nelle elezioni passate, a ${G(h0)} dal voto i primi due nei sondaggi erano quelli giusti in ${R.due.length} casi su ${R.V.length}. `,a);
+  $('cric').replaceChildren(`Nelle elezioni passate, a ${G(h0)} dal voto, i primi due nei sondaggi arrivarono poi entrambi al ballottaggio in ${R.due.length} casi su ${R.V.length}. `,a);
   const fare=()=>{
     if(!d.open||fare.fatto)return;fare.fatto=true;scelta($('cg'),[h0,...[90,60,30,14,7].filter(h=>h<h0)].map((h,i)=>[h,i?G(h):`Come oggi: ${G(h)}`]),h0);
     const f=()=>{
       const h=+$('cg').value,{V,due,primo,manca}=allora(C,h);
       const oggi=h==h0?{a:'2027, oggi',fin:[],m:Object.entries(J.medie[J.riferimento]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([c,v],i)=>[c,v,i+1])}:null,T=[...(oggi?[oggi]:[]),...V].map(e=>({t:String(e.a),oggi:e==oggi,r:e.m.map(([c,v,p])=>({n:e==oggi?J.nomi[c]:antico(c,e.a,h),v,p,si:e.fin.includes(c)}))}));
       $('ct').textContent=`Chi era in testa nei sondaggi a ${G(h)} dal voto?`;
-      $('cs').textContent=`A ${G(h)} dal voto, i primi due nei sondaggi erano quelli che poi arrivarono al ballottaggio in ${due.length} elezioni su ${V.length}. Chi era in testa ci arrivò ${primo.length==V.length?'sempre':`in ${primo.length} su ${V.length}`}.`;
+      $('cs').textContent=`I primi due arrivarono poi entrambi al ballottaggio in ${due.length} elezioni su ${V.length}. Chi era in testa ci arrivò ${primo.length==V.length?'sempre':`in ${primo.length} su ${V.length}`}.`;
       $('cr').replaceChildren(...T.map(e=>{const b=el('div',null,'ce'+(e.oggi?' ora':''));b.append(el('h4',e.t));e.r.forEach(x=>{const r=el('div',null,'cl'+(x.si?' si':'')),n=el('span',(x.p>4?x.p+'º ':'')+x.n),t=el('div',null,'t'),i=el('i');i.style.width=Math.min(100,x.v/40*100)+'%';if(x.si){const s=el('span','✓','cv');s.setAttribute('role','img');s.setAttribute('aria-label','arrivò al ballottaggio');n.append(' ',s)}t.append(i);r.append(n,el('b',num(x.v,0)+'%'),t);b.append(r)});return b}));
       $('cn').textContent=(manca.length?`Manca il ${manca.map(e=>e.a).join(', ')}: a quella distanza dal voto Jospin non era ancora candidato. `:'')+'Le percentuali sono la media dei sondaggi usciti fino a quel giorno, calcolata come quella di oggi. I sondaggi del passato vengono da Wikipedia e non sono stati verificati uno per uno; fino al 1995 sono pochi e quasi tutti di un solo istituto.';
-      salva('im8','campagne-passate',`A ${G(h)} dal voto, chi era in testa?`,`Media dei sondaggi francesi di allora: in azzurro e con la spunta chi arrivò poi al ballottaggio. I primi due erano quelli giusti in ${due.length} elezioni su ${V.length}. Sondaggi storici da Wikipedia, non verificati.`,()=>T.map(e=>[e.t,svgCampagna(e.r,e.oggi)]))};
+      salva('im8','campagne-passate',`A ${G(h)} dal voto, chi era in testa?`,`Media dei sondaggi francesi di allora: in bianco e con la spunta chi arrivò poi al ballottaggio. I primi due ci arrivarono entrambi in ${due.length} elezioni su ${V.length}. Sondaggi storici da Wikipedia, non verificati.`,()=>T.map(e=>[e.t,svgCampagna(e.r,e.oggi)]))};
     $('cg').onchange=f;f()};
   d.addEventListener('toggle',fare);fare()}
 function svgCampagna(R,ora){
   const W=440,P=56,s=sv('svg',{viewBox:`0 0 ${W} ${R.length*P}`});
-  R.forEach((x,i)=>{const y=i*P,c=x.si||ora?'var(--fg)':'var(--mut)';s.append(sv('text',{x:0,y:y+24,style:`font:${x.si?600:400} 22px var(--sans);fill:${c}`},(x.p>4?x.p+'º ':'')+x.n+(x.si?'  ✓':'')),sv('text',{x:W,y:y+24,'text-anchor':'end',style:`font:600 22px var(--sans);fill:${c}`},num(x.v,0)+'%'),sv('rect',{x:0,y:y+33,width:W,height:9,fill:'var(--trk)'}),sv('rect',{x:0,y:y+33,width:W*Math.min(1,x.v/40),height:9,fill:x.si?'var(--bar)':'var(--no)'}))});
+  R.forEach((x,i)=>{const y=i*P,c=x.si||ora?'var(--fg)':'var(--mut)';s.append(sv('text',{x:0,y:y+24,style:`font:${x.si?600:400} 22px var(--sans);fill:${c}`},(x.p>4?x.p+'º ':'')+x.n+(x.si?'  ✓':'')),sv('text',{x:W,y:y+24,'text-anchor':'end',style:`font:600 22px var(--sans);fill:${c}`},num(x.v,0)+'%'),sv('rect',{x:0,y:y+33,width:W,height:9,fill:'var(--trk)'}),sv('rect',{x:0,y:y+33,width:W*Math.min(1,x.v/40),height:9,fill:x.si?'var(--fg)':'var(--no)'}))});
   return fuori(b=>b.append(s),W)}
 
 // ---------- secondo parere e condivisione ----------
