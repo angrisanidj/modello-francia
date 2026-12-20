@@ -46,4 +46,4 @@ body.senza :is(#p1,#p2,#sim,#prova)>h2::after{content:"Senza correzione";display
 .cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;font-size:15px;color:var(--mut);margin-bottom:8px}.cl b{font-weight:600}.cl .t{grid-column:1/-1;height:6px;background:var(--trk);border-radius:0 3px 3px 0}.cl .t i{display:block;height:100%;background:var(--no);border-radius:0 3px 3px 0}.cl.si,.ora .cl{color:var(--fg)}.cl.si{font-weight:600}.cl.si .t i{background:var(--fg)}.cv{color:var(--pro);font-weight:700}.cleg{margin:0}#cn{margin:0}.ch5{margin:30px 0 4px}
 @media(max-width:820px){.cr{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 20px}}@media(max-width:560px){.cl{font-size:14px}}
 .ric{margin:24px 0 28px}
-#uaw .m{display:block;margin-bottom:4px}.avvisa{font-size:15px;color:var(--fg);background:var(--su);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:10px 0 0;max-width:68ch}
+#uaw .m{display:block;margin-bottom:4px}.avvisa{font-size:15px;color:var(--fg);background:var(--su);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:0 0 18px}

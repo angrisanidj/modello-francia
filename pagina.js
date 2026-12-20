@@ -127,11 +127,13 @@ function ultimo(J,D,dopo='',anche=false){
   $('uaw').hidden=!A.length;if(A.length)gruppo($('ua'),[[0,'Solo verificati'],[1,`Anche da verificare (${A.length})`]],+anche,k=>ultimo(J,D,dopo,!!k));
   const R=U.filter((s,i)=>!i||s[0].terrain_fin>=indietro(U[0][0].terrain_fin,30)),P=Object.fromEntries((J.previsioni?.[J.riferimento+'/'+J.rn]||[]).map(x=>[x.id,x.passa])),quando=x=>{const a=x.terrain_debut,b=x.terrain_fin,f=gm(b,mese);return a==b?f:a.slice(0,7)==b.slice(0,7)?`${+a.slice(8)}–${f}`:`${gm(a,mese)} – ${f}`};
   scelta($('us'),R.map((s,i)=>[i,`${s[0].institut}, ${quando(s[0])}${s[0].attesa?' · da verificare':''}`]),'0');
+  // l'avviso parla anche degli altri sondaggi da verificare, se ce ne sono
+  const altri=R.filter(s=>s[0].attesa).length-1;
   const sondaggio=()=>{
     const s=R[$('us').value],x0=s[0],A=s.filter(x=>x.tour=='1').sort((a,b)=>b.configuration_principale-a.configuration_principale||a.configuration-b.configuration),B=s.filter(x=>x.tour=='2'&&x.b).sort((a,b)=>(P[b.a]||0)*(P[b.b]||0)-(P[a.a]||0)*(P[a.b]||0)),L=liste(A,N);
     $('ud').textContent=x0.echantillon?`${mil(x0.echantillon)} intervistati. `:'';
     if(/^https:/.test(x0.documento)){const a=el('a',x0.documento.includes('commission-des-sondages')?'Scheda ufficiale (in francese)':x0.attesa?'Dove è stato pubblicato (in francese)':'Rapporto dell’istituto (in francese)');a.href=x0.documento;$('ud').append(a)}
-    $('uw').hidden=!x0.attesa;
+    $('uw').hidden=!x0.attesa;if(x0.attesa)$('uw').replaceChildren(el('b','Non ancora verificato.'),` I numeri ${altri?`di questo sondaggio e ${altri==1?'dell’altro':`degli altri ${altri}`} segnati «da verificare»`:'di questo sondaggio'} sono ripresi da Sondax, sulla base di Wikipedia, e non sono ancora stati controllati sulla scheda ufficiale della Commission des sondages. La previsione, la media e le probabilità si basano solo sui sondaggi verificati: ${altri?'questi sondaggi vi entreranno quando le loro schede saranno pubblicate':'questo sondaggio vi entrerà quando la scheda sarà pubblicata'} e i numeri risulteranno corretti.`);
     scelta($('ul'),L.map((l,i)=>[i,l]),'0');$('ul').parentElement.hidden=A.length<2;
     const lista=()=>{
       const x=A[$('ul').value],q=x&&precedente(x,T),y=q?.y,d=c=>y&&c in y.p&&!sottoUno(x,c)&&!sottoUno(y,c)?x.p[c]-y.p[c]:null,f=c=>d(c)!=null&&oltre(x.p[c],y.p[c],+x.base_reale,+y.base_reale),C=x?Object.keys(x.p).sort((a,b)=>x.p[b]-x.p[a]||N[a].localeCompare(N[b],'it')):[],alti=C.filter((c,i)=>x.p[c]>=5||i<3),bassi=C.filter(c=>!alti.includes(c));
