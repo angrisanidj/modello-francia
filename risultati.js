@@ -290,7 +290,7 @@ async function apriComuni(){
   $('apri').hidden=true;$('cbox').hidden=false;
   impostaTela();R.vista=null;disegnaComuni(true);citta();
   $('qcom').oninput=cerca;
-  $('ztutta').onclick=()=>{R.vista=null;disegnaComuni(true)};
+  $('ztutta').onclick=()=>{R.vista=null;disegnaComuni(true);$('zpiu').focus({preventScroll:true})};   // il pulsante sparisce: chi usa la tastiera resta sui comandi della mappa
   $('zpiu').onclick=()=>zoom(1.6);$('zmeno').onclick=()=>zoom(1/1.6);
 }
 const norm=s=>s.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
@@ -349,6 +349,10 @@ function riquadroParigi(){   // Parigi ingrandita, per arrondissement, nella Man
     Q={x:6,y:6,w:136,h:76},s=Math.min((Q.w-8)/(b[2]-b[0]),(Q.h-8)/(b[3]-b[1]));
   return {Q,cs,s,ox:Q.x+(Q.w-(b[2]-b[0])*s)/2-b[0]*s,oy:Q.y+(Q.h-(b[3]-b[1])*s)/2-b[1]*s}}
 function zoomParigi(){const Q=R.par.Q;R.vista=fissa([Q.x-6,Q.y-6,R.css/(Q.w+12)]);disegnaComuni(true)}   // se il riquadro e' piccolo (telefono), il tocco lo ingrandisce
+function tornaIntera(){   // visibile solo con la mappa ingrandita; se coprirebbe il riquadro di Parigi scende sotto
+  const b=$('ztutta'),v=vista(),Q=R.par?.Q;b.hidden=intera();b.style.cssText='';if(b.hidden||!Q)return;
+  const x=q=>(q-v[0])*v[2],y=q=>(q-v[1])*v[2],fondo=y(Q.y+Q.h),W=R.css;
+  if(x(Q.x+Q.w)>W-280&&x(Q.x)<W-96&&y(Q.y)<54&&fondo>10&&fondo+80<W*R.geo.h/R.geo.w)b.style.cssText=`position:absolute;right:0;white-space:nowrap;top:${Math.round(fondo+18)}px`}
 const inParigi=(gx,gy)=>{const P=R.par;return P&&gx>=P.Q.x&&gx<=P.Q.x+P.Q.w&&gy>=P.Q.y&&gy<=P.Q.y+P.Q.h};
 function sotto(x,y){
   const v=vista(),gx=v[0]+x/v[2],gy=v[1]+y/v[2],G=R.G,l=G.c.get(Math.floor(gx/G.w)*1000+Math.floor(gy/G.h))||[],ctx=$('tela').getContext('2d');
@@ -403,7 +407,7 @@ function veloce(){   // durante il gesto: si spostano le immagini gia' pronte, s
   sopra(ctx,v)}
 function disegnaComuni(fine){
   if(!R.geo||!R.css)return;
-  const cv=$('tela');cv.style.touchAction=intera()?'pan-y':'none';
+  const cv=$('tela');cv.style.touchAction=intera()?'pan-y':'none';if(fine||intera())tornaIntera();else $('ztutta').hidden=false;
   if(!fine){if(!quadro)quadro=requestAnimationFrame(veloce);return}
   if(quadro){cancelAnimationFrame(quadro);quadro=0}
   const ctx=cv.getContext('2d'),v=vista(),st=stato(),s=st.s,vinti=st.vinti,con=st.con,n=st.vis.length;
