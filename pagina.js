@@ -173,13 +173,17 @@ scelta($('tg'),R.map(r=>[r.giorni,r.giorni+' giorni']),R.reduce((a,r)=>Math.abs(
 // le campagne passate alla stessa distanza dal voto: chi era in testa nella media dei sondaggi e chi arrivo' al ballottaggio (dati/campagne.json, da scripts/campagne.py)
 const ANTICHI={mitterrand:'Mitterrand',giscard:'Giscard',chirac:'Chirac',marchais:'Marchais',barre:'Barre',jospin:'Jospin',balladur:'Balladur',sarkozy:'Sarkozy',royal:'Royal',bayrou:'Bayrou',hollande:'Hollande',macron:'Macron',fillon:'Fillon',pecresse:'Pécresse',jadot:'Jadot',hamon:'Hamon',melenchon:'Mélenchon',zemmour:'Zemmour',chevenement:'Chevènement',hue:'Hue',laguiller:'Laguiller',lajoinie:'Lajoinie',mamere:'Mamère',besancenot:'Besancenot',buffet:'Buffet',villiers:'Villiers',joly:'Joly'};
 const antico=(c,a,h)=>c=='le-pen'?(a<2012?'J.-M. Le Pen':'Le Pen'):c=='hamon'&&h>84?'Socialisti':ANTICHI[c]||cognome(c);          // i socialisti scelsero Hamon il 29 gennaio 2017
+// elezioni confrontabili a h giorni dal voto (dalla piu' recente), quelle in cui i primi due erano i finalisti e quelle in cui chi era in testa si qualifico'
+function allora(C,h){const E=Object.entries(C).map(([a,o])=>({a:+a,fin:o.risultato.slice(0,2).map(x=>x[0]),m:o.media[h]})).reverse(),V=E.filter(e=>e.m);return{V,due:V.filter(e=>e.m.filter(x=>x[2]<3&&e.fin.includes(x[0])).length==2),primo:V.filter(e=>e.fin.includes(e.m[0][0])),manca:E.filter(e=>!e.m)}}
 async function campagne(J){
-  const h0=J.giorni,d=$('s5').querySelector('details');$('cam').hidden=!(h0>0&&h0<=120&&(J.fase==1||J.fase==2));if($('cam').hidden)return;
-  const fare=async()=>{
-    if(!d.open||fare.fatto)return;fare.fatto=true;let C;try{C=await prendi('dati/campagne.json','json')}catch(e){console.error(e);$('cam').hidden=true;return}
-    const G=h=>h==1?'1 giorno':h+' giorni';scelta($('cg'),[h0,...[90,60,30,14,7].filter(h=>h<h0)].map((h,i)=>[h,i?G(h):`Come oggi: ${G(h)}`]),h0);
+  const h0=J.giorni,d=$('s5').querySelector('details');$('cam').hidden=!(h0>0&&h0<=120&&(J.fase==1||J.fase==2));$('cric').hidden=true;if($('cam').hidden)return;
+  let C;try{C=await prendi('dati/campagne.json','json')}catch(e){console.error(e);$('cam').hidden=true;return}
+  const G=h=>h==1?'1 giorno':h+' giorni',R=allora(C,h0),a=el('a','Guarda chi era in testa allora');a.href='#s5';a.onclick=()=>apri('s5');$('cric').hidden=!R.V.length;
+  $('cric').replaceChildren(`Nelle elezioni passate, a ${G(h0)} dal voto i primi due nei sondaggi erano quelli giusti in ${R.due.length} casi su ${R.V.length}. `,a);
+  const fare=()=>{
+    if(!d.open||fare.fatto)return;fare.fatto=true;scelta($('cg'),[h0,...[90,60,30,14,7].filter(h=>h<h0)].map((h,i)=>[h,i?G(h):`Come oggi: ${G(h)}`]),h0);
     const f=()=>{
-      const h=+$('cg').value,E=Object.entries(C).map(([a,o])=>({a:+a,fin:o.risultato.slice(0,2).map(x=>x[0]),m:o.media[h]})).reverse(),V=E.filter(e=>e.m),due=V.filter(e=>e.m.filter(x=>x[2]<3&&e.fin.includes(x[0])).length==2),primo=V.filter(e=>e.fin.includes(e.m[0][0])),manca=E.filter(e=>!e.m);
+      const h=+$('cg').value,{V,due,primo,manca}=allora(C,h);
       const oggi=h==h0?{a:'2027, oggi',fin:[],m:Object.entries(J.medie[J.riferimento]).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([c,v],i)=>[c,v,i+1])}:null,T=[...(oggi?[oggi]:[]),...V].map(e=>({t:String(e.a),oggi:e==oggi,r:e.m.map(([c,v,p])=>({n:e==oggi?J.nomi[c]:antico(c,e.a,h),v,p,si:e.fin.includes(c)}))}));
       $('ct').textContent=`Chi era in testa nei sondaggi a ${G(h)} dal voto?`;
       $('cs').textContent=`A ${G(h)} dal voto, i primi due nei sondaggi erano quelli che poi arrivarono al ballottaggio in ${due.length} elezioni su ${V.length}. Chi era in testa ci arrivò ${primo.length==V.length?'sempre':`in ${primo.length} su ${V.length}`}.`;
