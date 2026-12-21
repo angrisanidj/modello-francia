@@ -1689,25 +1689,31 @@
 "hash": "9fe838c48a8127f2a96549a72930336187207d32",
 "res": {
 "1|1": {
-"docs": [
-"https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-melenchon-en-legere-progression-et-lisnard-solide-les-candidats-au-coude-a-coude-pour-le-second-tour-7900709381"
-],
-"esito": "in attesa",
-"motivo": "scheda non ancora pubblicata"
+"base": 1347,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2470",
+"esito": "verificato",
+"win": [
+859,
+871
+]
 },
 "1|2": {
-"docs": [
-"https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-melenchon-en-legere-progression-et-lisnard-solide-les-candidats-au-coude-a-coude-pour-le-second-tour-7900709381"
-],
-"esito": "in attesa",
-"motivo": "scheda non ancora pubblicata"
+"base": 1345,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2470",
+"esito": "verificato",
+"win": [
+859,
+871
+]
 },
 "1|3": {
-"docs": [
-"https://www.rtl.fr/actu/politique/sondage-rtl-presidentielle-2027-melenchon-en-legere-progression-et-lisnard-solide-les-candidats-au-coude-a-coude-pour-le-second-tour-7900709381"
-],
-"esito": "in attesa",
-"motivo": "scheda non ancora pubblicata"
+"base": 1341,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2470",
+"esito": "verificato",
+"win": [
+859,
+871
+]
 }
 }
 },
