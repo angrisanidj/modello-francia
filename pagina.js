@@ -318,10 +318,58 @@ function ballottaggio(J){
   $('come').replaceChildren(el('p','Il modello parte dai risultati del primo turno e dalla media dei sondaggi sul ballottaggio, attribuendo maggiore importanza a quelli recenti. Simula quindi il risultato del secondo turno un milione di volte, tenendo conto degli errori commessi dai sondaggi francesi nelle elezioni presidenziali dal 2002 al 2022.'),...(correzioneRN(J)?[el('p',`Il modello tiene conto anche di un errore osservato più volte in passato. Nei ballottaggi del 2002, 2017 e 2022, i sondaggi tendevano a sovrastimare, in media di 3 o 4 punti percentuali, il consenso del candidato del Rassemblement national, denominato Front national fino al 2018. Il modello applica quindi una correzione di ${num(J.correzione_rn)} punti percentuali a sfavore del candidato del partito. Questa correzione si basa, tuttavia, su tre sole elezioni.`)]:[]));
   q.append(isSfida(n[b.a],n[b.b],COL[b.a]||'--bar',cb,Q[b.a].vince,b.quota,Math.min(680,larga($('ball')))));
   $('ball').replaceChildren(el('p','Il grafico mostra i possibili risultati del ballottaggio simulati sulla base del primo turno e dei sondaggi più recenti. Ogni barra raggruppa le simulazioni in base alla percentuale di voti ottenuta dal vincitore.','m'),q,el('p',`In nove simulazioni su dieci, ${n[b.a]} ottiene tra il ${num(b.min90,0)}% e il ${num(b.max90,0)}% dei voti, mentre ${n[b.b]} ottiene tra il ${num(100-b.max90,0)}% e il ${num(100-b.min90,0)}%.`))}
-function principali(J,D,P,s){
-  const n=J.nomi,A=J.andamento[s],c=(t,b,m)=>{const d=el('div');d.append(el('span',t),el('b',b),el('span',m));return d};$('kpi').hidden=P.length<3;if(P.length<3)return;
-  const fa=indietro(J.data,30),re=D?D.V.filter(r=>r.terrain_fin>=fa):[],j=A?Math.max(0,A.date.findIndex(d=>d>=fa)):0,m=A&&Object.entries(A.serie).filter(([,v])=>v[j]!=null&&v.at(-1)!=null).map(([c,v])=>[c,v.at(-1)-v[j]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0];
-  $('kpi').replaceChildren(c('Il favorito per il ballottaggio',n[P[0].id],`si qualifica in ${quanti(su100(P[0].passa),'simulazione','simulazioni')} su 100`),c('In corsa per il secondo posto',`${n[P[1].id]} e ${n[P[2].id]}`,`si qualificano rispettivamente in ${su100(P[1].passa)} e ${su100(P[2].passa)} simulazioni su 100`),
+// l'apertura: cento punti per candidato attorno alla soglia per il ballottaggio. I punti sono i centesimi della distribuzione del modello (quella di «Dentro le simulazioni»),
+// divisi in modo che a destra della linea ce ne siano tanti quante sono le simulazioni su cento in cui il candidato si qualifica
+function centesimi(passa,h){
+  const c=h.length/2,passo=2.5,destra=Math.round(passa),parte=(a,z,n)=>{const v=h.slice(a,z),tot=v.reduce((x,y)=>x+y,0),out=[];let i=0,s=0;
+    for(let k=0;k<n;k++){const q=(k+.5)/n*tot;while(i<v.length-1&&s+v[i]<q)s+=v[i++];out.push((a+i-c+(v[i]?Math.min(1,(q-s)/v[i]):.5))*passo)}return out};
+  return[...parte(0,c,100-destra),...parte(c,2*c,destra)]}
+// i punti si dispongono attorno alla riga senza toccarsi: prima quelli al centro del gruppo, poi gli altri verso l'esterno
+function sciame(X,D){
+  const o=X.map((x,i)=>i),me=X[50],P=[];o.sort((a,b)=>Math.abs(X[a]-me)-Math.abs(X[b]-me));const Y=[];
+  o.forEach((i,k)=>{const V=P.filter(p=>Math.abs(p.x-X[i])<D),q=[0];V.forEach(p=>{const d=Math.sqrt(D*D-(p.x-X[i])**2);q.push(p.y+d,p.y-d)});
+    const y=q.filter(y=>V.every(p=>(p.x-X[i])**2+(p.y-y)**2>=D*D-.01)).sort((a,b)=>Math.abs(a)-Math.abs(b)||(k%2?a-b:b-a))[0];Y[i]=y;P.push({x:X[i],y})});return Y}
+function campo(W,R,n,F={},pre='cp'){
+  const st=W<640,r=st?Math.max(2.7,W/118):5,D=2*r+(st?.9:1.4),alto=st?30:0,sx=st?r+1:196,dx=st?W-r-1:W-104,T=36,Q=R.map(x=>centesimi(x.passa,x.margine)),tutti=Q.flat();
+  const lo=Math.min(-15,Math.min(...tutti)-1),hi=Math.max(15,Math.max(...tutti)+1),vuoto=r+(st?2:3.5),z=(dx-sx-2*vuoto)/(hi-lo),s0=sx+vuoto-lo*z,x=v=>s0+v*z+Math.sign(v)*vuoto;   // attorno alla linea c'e' un piccolo vuoto: nessun punto la tocca e nessuno si ammassa
+  const G=Q.map(q=>{const X=q.map(x),Y=sciame(X,D);return{X,Y,h:Math.max(...Y.map(Math.abs))+r}});
+  let y=T;const righe=G.map(g=>{const h=Math.max(st?34:64,2*g.h+(st?10:18)),o={y,c:y+alto+h/2,h:h+alto};y+=o.h;return o}),fine=y,H=fine+34;
+  const s=sv('svg',{viewBox:`0 0 ${W} ${H.toFixed(1)}`,class:'campo'+(st?' st':''),role:'img','aria-label':`Simulazioni su cento in cui ogni candidato arriva al ballottaggio: ${R.map(p=>`${n[p.id]} ${su100(p.passa)}`).join(', ')}.`}),f=v=>v.toFixed(1);
+  const de=sv('defs',{}),gr=sv('linearGradient',{id:pre+'z'});[[0,.13],[1,0]].forEach(([o,a])=>gr.append(sv('stop',{offset:o,'stop-color':'#a9c1ff','stop-opacity':a})));de.append(gr);s.append(de,sv('rect',{x:f(s0),y:0,width:f(dx-s0+(st?r+1:0)),height:f(fine),fill:`url(#${pre}z)`}));
+  s.append(sv('text',{x:f(s0-12),y:19,'text-anchor':'end',class:'cz'},'Resta fuori'),sv('text',{x:f(s0+12),y:19,class:'cz n'},'Va al ballottaggio'));
+  R.forEach((p,i)=>{const o=righe[i],g=G[i],c=colore(p.id),b=sv('g',{class:'cr','data-id':p.id}),fr=st?13:22,fx=st?fr+3:fr+4,fy=st?o.y+17:o.c;
+    b.append(sv('rect',{x:0,y:f(o.y),width:W,height:f(o.h),fill:'transparent'}),sv('line',{x1:f(sx),x2:f(dx),y1:f(o.c),y2:f(o.c),stroke:'var(--line)'}));
+    g.X.forEach((X,k)=>b.append(sv('circle',{class:'pt',cx:f(X),cy:f(o.c+g.Y[k]),r:f(r),fill:k<100-Math.round(p.passa)?'var(--fuo)':c})));
+    const k=sv('clipPath',{id:pre+i});k.append(sv('circle',{cx:fx,cy:f(fy),r:fr}));b.append(k,sv('circle',{cx:fx,cy:f(fy),r:fr+2.5,fill:c}),sv('circle',{cx:fx,cy:f(fy),r:fr,fill:'var(--trk)'}));
+    const im=F[p.id]===undefined?PARTITI[p.id]&&IMG+p.id+'.webp':F[p.id];if(im)b.append(sv('image',{href:im,x:fx-fr,y:f(fy-fr),width:2*fr,height:2*fr,'clip-path':`url(#${pre}${i})`,preserveAspectRatio:'xMidYMid slice'}));
+    b.append(sv('text',{x:st?fx+fr+9:fx+fr+13,y:f(fy+(st?5:6)),class:'cn'},n[p.id]),sv('text',{x:W,y:f(st?fy+8:o.c+14),'text-anchor':'end',class:'cp'},su100(p.passa)));s.append(b)});
+  s.append(sv('line',{class:'soglia',x1:f(s0),x2:f(s0),y1:0,y2:f(fine+6),stroke:'var(--fg)','stroke-width':2}));
+  const passo=st||hi-lo>90?20:10;for(let v=Math.ceil(lo/passo)*passo;v<=hi;v+=passo)if(x(v)>sx+12&&x(v)<dx-12)s.append(sv('text',{x:f(x(v)),y:f(fine+25),'text-anchor':'middle',class:v?'':'n'},v?`${v>0?'+':'−'}${Math.abs(v)}${v>0&&v+passo>hi||v>0&&x(v+passo)>=dx-12?' punti':''}`:'soglia'));
+  return s}
+// alla prima apertura i punti partono da sinistra e prendono colore quando passano la linea; quando cambia lo scenario vanno dal posto vecchio a quello nuovo.
+// Si muovono su un canvas sopra la figura: cinquecento cerchi SVG animati uno per uno vanno a scatti. Senza animazione la figura e' gia' completa
+function muovi(da,a){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.hidden)return;const z=a.getBoundingClientRect();if(z.bottom<0||z.top>innerHeight)return;
+  const leggi=s=>Object.fromEntries([...s.querySelectorAll('.cr')].map(g=>[g.dataset.id,[...g.querySelectorAll('.pt')].map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),f:getComputedStyle(c).fill}))]));
+  const V=da?da._punti:null,N=leggi(a),vb=a.viewBox.baseVal,s0=+a.querySelector('.soglia').getAttribute('x1'),x0=+a.querySelector('.cr line').getAttribute('x1'),r=+a.querySelector('.pt').getAttribute('r'),fuo=getComputedStyle(a).getPropertyValue('--fuo').trim();
+  const Q=Object.entries(N).flatMap(([id,L],i)=>L.map((p,k)=>{const o=V?.[id]?.[k];return{p,da:V?(o||p):{x:x0,y:p.y,f:fuo},rit:V?0:i*70+(99-k)*4,nuovo:V&&!o}})),dur=V?650:1000,fine=dur+Math.max(...Q.map(q=>q.rit));
+  const c=el('canvas'),d=Math.min(2,devicePixelRatio||1),k=z.width/vb.width,x=c.getContext('2d');c.width=z.width*d;c.height=z.height*d;c.style.cssText=`position:absolute;left:0;top:0;width:${z.width}px;height:${z.height}px;pointer-events:none`;c.setAttribute('aria-hidden','true');
+  a.parentNode.append(c);a.classList.add('corre');const ferma=()=>{c.remove();a.classList.remove('corre')},sicuro=setTimeout(ferma,fine+1500);let t0;
+  const passo=t=>{if(!c.isConnected)return;t0??=t;const e=t-t0;if(e>=fine){clearTimeout(sicuro);ferma();return}
+    x.setTransform(d*k,0,0,d*k,0,0);x.clearRect(0,0,vb.width,vb.height);
+    for(const q of Q){const u=Math.max(0,Math.min(1,(e-q.rit)/dur));if(!u&&!V)continue;const w=1-(1-u)**3,X=q.da.x+(q.p.x-q.da.x)*w,Y=q.da.y+(q.p.y-q.da.y)*w;x.globalAlpha=q.nuovo?u:V?1:Math.min(1,u*8);x.fillStyle=V?(X<s0?fuo:q.p.x>s0?q.p.f:q.da.f):X<s0?fuo:q.p.f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
+    requestAnimationFrame(passo)};requestAnimationFrame(passo)}
+function principali(J,D,P,s,nomeSc,senza){
+  const n=J.nomi,A=J.andamento[s],R=P.filter(x=>x.margine&&x.passa>=1);$('kpi').hidden=P.length<3||!R.length;if($('kpi').hidden)return;
+  const altro=s!=J.riferimento||nomeSc.endsWith('Bardella')!=(J.rn=='bardella');$('csc').hidden=!altro;if(altro){const a=el('a','Cambia scenario');a.href='#scelte';$('csc').replaceChildren(`Scenario: ${nomeSc}. `,a)}   // un link condiviso puo' aprire uno scenario diverso da quello di riferimento
+  $('cat').textContent=`${n[P[0].id]} arriva al ballottaggio in ${quanti(su100(P[0].passa),'simulazione','simulazioni')} su 100. Per l’altro posto sono in corsa ${n[P[1].id]} (${su100(P[1].passa)}) e ${n[P[2].id]} (${su100(P[2].passa)}).`;
+  const box=$('campo'),prima=box.querySelector('svg'),stessa=prima?.viewBox.baseVal.width,W=Math.round(box.clientWidth),g=el('div',null,'g'),q=campo(W,R,n);g.append(q);
+  q.querySelectorAll('.cr').forEach((e,i)=>{const x=R[i],v=x.margine,vic=v.slice(14,18).reduce((a,b)=>a+b,0);tocca(e,o=>{q.classList.toggle('scelta',o.pointerType!='touch');q.querySelectorAll('.cr').forEach(u=>u.classList.toggle('si',u==e));fumetto(g,o,[n[x.id],`Al ballottaggio: ${su100(x.passa)} su 100`,`Distacco sotto i 5 punti: ${quanti(su100(vic),'simulazione','simulazioni')} su 100`],null)},()=>{q.classList.remove('scelta');via(g)})});
+  if(prima)prima._punti=Object.fromEntries([...prima.querySelectorAll('.cr')].map(e=>[e.dataset.id,[...e.querySelectorAll('.pt')].map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),f:getComputedStyle(c).fill}))]));   // i colori si leggono finche' la figura vecchia e' nella pagina
+  box.replaceChildren(g);if(!prima||stessa==W)muovi(prima,q);
+  salva('im8','corsa-al-ballottaggio'+(senza?'-senza-correzione':''),'Chi arriverà al ballottaggio in Francia?',`Ogni punto vale una simulazione su cento: a destra della linea il candidato va al ballottaggio. ${nomeSc}.${senza?NOTAZ:''} Aggiornato ${pre('al',lungo(J.data))}.`,async()=>{const F=Object.fromEntries(await Promise.all(R.map(async x=>[x.id,await foto(x.id)])));return[['',fuori(b=>b.append(campo(1060,R,n,F,'ce')),1060)]]});
+  const fa=indietro(J.data,30),re=D?D.V.filter(r=>r.terrain_fin>=fa):[],j=A?Math.max(0,A.date.findIndex(d=>d>=fa)):0,m=A&&Object.entries(A.serie).filter(([,v])=>v[j]!=null&&v.at(-1)!=null).map(([c,v])=>[c,v.at(-1)-v[j]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0],c=(t,b,m)=>{const d=el('div');d.append(el('span',t),el('b',b),el('span',m));return d};
+  $('fatti').replaceChildren(c('Il favorito per il ballottaggio',n[P[0].id],`si qualifica in ${quanti(su100(P[0].passa),'simulazione','simulazioni')} su 100`),c('In corsa per il secondo posto',`${n[P[1].id]} e ${n[P[2].id]}`,`si qualificano rispettivamente in ${su100(P[1].passa)} e ${su100(P[2].passa)} simulazioni su 100`),
     ...(m?[c('La variazione più significativa',n[m[0]],Math.abs(m[1])<.05?'media stabile nell’ultimo mese':`${piu(m[1])} ${num(Math.abs(m[1]))=='1,0'?'punto':'punti'} nella media dei sondaggi nell’ultimo mese`)]:[]),...(re.length?[c('Sondaggi negli ultimi 30 giorni',new Set(re.map(r=>r.sondage_id)).size,`di ${quanti(new Set(re.map(r=>r.institut)).size,'istituto','istituti')}`)]:[]))}
 
 // ---------- avvio ----------
@@ -358,7 +406,7 @@ Promise.all([pub,sondaggi.catch(()=>null)]).then(([J,D])=>{
     const s=$('sc').value,rn=$('rn').value,k=s+'/'+rn,X=F<3?vista(J,k):J,sc=X!=J,nomeSc=J.scenari[s]+(rn=='bardella'?', con Bardella':', con Le Pen');$('nb').hidden=rn!='bardella'||J.rn_misurato=='bardella';
     const fe=J.fermi?.[s];$('fermo').hidden=!(J.fermi&&s in J.fermi);if(!$('fermo').hidden)$('fermo').textContent=`Attenzione: i sondaggi più recenti non provano più questa lista di candidati. I numeri di questo scenario ${fe?`sono fermi ${pre('al',gm(fe,mese))}`:'non sono aggiornati'}.`;
     document.body.classList.toggle('senza',sc);$('avv').hidden=!sc;
-    if(F<3){principali(J,D,probabilita(X,D,k,nomeSc,J,x=>correzione(x,$('corg'))),s);media(J,D,s,J.scenari[s],disegna);istituti(J,s,J.scenari[s])}else ballottaggio(J);
+    if(F<3){principali(J,D,probabilita(X,D,k,nomeSc,J,x=>correzione(x,$('corg'))),s,nomeSc,sc);media(J,D,s,J.scenari[s],disegna);istituti(J,s,J.scenari[s])}else ballottaggio(J);
     if(F==2){const n=J.nomi,v=X.previsioni[k].filter(x=>x.media>=2).sort((a,b)=>b.mediana-a.mediana);$('p2').hidden=false;forchette($('forc'),v.map(x=>({nome:n[x.id],...x})));$('forct').replaceChildren();
       tabella($('forct'),['Candidato','Media dei sondaggi','Stima centrale','Intervallo al 50%','Intervallo al 90%'],v.map(x=>[n[x.id],num(x.media),num(x.mediana),`${num(x.min50)} – ${num(x.max50)}`,`${num(x.min90)} – ${num(x.max90)}`]))}
     if(J.prova){$('pt').textContent=F==3?'Che cosa accadrebbe se i sondaggi sul ballottaggio si rivelassero imprecisi? Modifica le percentuali di voto e osserva come cambiano le probabilità di vittoria.':'Che cosa accadrebbe se un candidato ottenesse un risultato migliore o peggiore del previsto? Modifica la sua percentuale di voti e osserva come cambiano le probabilità degli altri candidati. I pulsanti permettono di riprodurre le variazioni osservate nelle precedenti elezioni, a partire dalla stessa distanza temporale dal voto.';allaProva($('prova'),X.prova,F==3?Object.keys(J.prova.griglia)[0]:k,J.nomi,[['passa','']],sc)}

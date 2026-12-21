@@ -238,9 +238,3 @@ async function immagineGriglia(P,C,T){
   let yy=yf;fr.forEach(l=>{scrivi(l,M,yy,ff,V.mut);yy+=28});
   x.fillStyle=V.line;x.fillRect(M,H-78,W-2*M,1);scrivi('Il modello sulle presidenziali francesi',M,H-40,`600 23px ${SANS}`,V.fg);scrivi('angrisanidj.github.io/modello-francia',W-M,H-40,`400 23px ${SANS}`,V.mut,'right');
   return new Promise(ok=>cv.toBlob(ok,'image/png'))}
-// Ritorno alla pagina principale: un pulsante fisso compare quando il link in alto esce dallo schermo. Se si arriva
-// dalla pagina principale si torna indietro nella cronologia, cosi' si ritrova il punto da cui si era partiti.
-(()=>{const b=$('indietro'),h=$('testa');if(!b||!h)return;b.hidden=false;
-  const dalla=document.referrer&&new URL(document.referrer,location.href).origin==location.origin&&/\/(index\.html)?$/.test(new URL(document.referrer).pathname);
-  [b,h].forEach(a=>a.addEventListener('click',e=>{if(dalla&&history.length>1){e.preventDefault();history.back()}}));
-  if('IntersectionObserver' in window)new IntersectionObserver(([v])=>b.classList.toggle('vis',!v.isIntersecting)).observe(h);else b.classList.add('vis')})();

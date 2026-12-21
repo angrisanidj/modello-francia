@@ -47,15 +47,33 @@ function scegli(anno,t,prima){
   E=S.elezioni.find(e=>e.anno==anno);T=t;
   if(CAND>=tur().cand.length)CAND=0;
   $('anni').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a==anno));
-  {const g=$('anni'),b=g.querySelector('[aria-pressed=true]');g.scrollLeft=b.offsetLeft-g.offsetLeft-(g.clientWidth-b.offsetWidth)/2}   // sul telefono gli anni scorrono: quello scelto resta in vista
+  {const g=$('anni'),b=g.querySelector('[aria-pressed=true]');g.scrollLeft=b.offsetLeft-g.offsetLeft-(g.clientWidth-b.offsetWidth)/2;requestAnimationFrame(()=>$('undici').scrollLeft=g.scrollLeft)}   // sul telefono gli anni scorrono: quello scelto resta in vista
   $('turni').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.t==t));
   if(!prima)history.replaceState(null,'','#'+anno+'-'+(t+1));
-  kpi();nazionale();modi();mappaDip();oltre();
+  undici();kpi();nazionale();modi();mappaDip();oltre();
   if(R.geo)caricaAnno().then(()=>{disegnaComuni(true);dettaglioComune(R.sel)});
   citta();
   document.querySelectorAll('#btutte tr[data-a]').forEach(r=>r.classList.toggle('sel',r.dataset.a==anno));
 }
 const giorno=d=>lungo(d);
+
+// ---------- undici mappe in apertura ----------
+// una per elezione, allineate ai pulsanti degli anni: il colore e' la famiglia del piu' votato in ogni dipartimento. Canvas e non SVG: sono quasi mille contorni
+// la Corsica sta un po' piu' vicina alla costa, cosi' la mappa e' piu' grande
+const MINI={x:4,y:1,w:592,h:590,cx:-40,cy:-20},LATO=200;let FORME;
+function undici(){
+  const box=$('undici');FORME??=Object.entries(M.p).filter(([c])=>c.length<3).map(([c,p])=>[c,new Path2D(p.d)]);
+  if(!box.children.length){box.append(...S.elezioni.map(e=>{const b=el('button'),c=el('canvas');b.type='button';b.dataset.a=e.anno;c.width=LATO;c.height=Math.round(LATO*MINI.h/MINI.w);b.append(c);b.onclick=()=>scegli(e.anno,T);return b}));
+    const a=$('anni');let chi;[[box,a],[a,box]].forEach(([x,y])=>{x.addEventListener('pointerdown',()=>chi=x);x.addEventListener('scroll',()=>{if(chi&&chi!=x)return;y.scrollLeft=x.scrollLeft},{passive:true})})}   // sul telefono mappe e anni scorrono insieme
+  const viste=new Set(),tutte_=new Set(S.elezioni.flatMap(e=>e.turni.flatMap(t=>Object.values(t.dip).map(r=>e.candidati[t.cand[primo(r)]]?.famiglia))));   // la legenda ha le stesse voci nei due turni: se cambiasse altezza, i pulsanti scapperebbero da sotto il dito
+  S.elezioni.forEach((e,i)=>{const b=box.children[i],t=e.turni[T],x=b.firstChild.getContext('2d'),k=LATO/MINI.w,inv={},vinti={};b.setAttribute('aria-pressed',e==E);
+    for(const u in t.dip)(e.unita?.[u]||[u]).forEach(c=>inv[c]=u);
+    x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,LATO,LATO);x.setTransform(k,0,0,k,-MINI.x*k,-MINI.y*k);x.lineWidth=1.5;x.lineJoin='round';
+    FORME.forEach(([c,p])=>{const u=inv[c],r=u&&t.dip[u],q=r?primo(r):-1,f=q<0?null:e.candidati[t.cand[q]];if(f){viste.add(f.famiglia);if((e.unita?.[u]||[u])[0]==c)vinti[cognome(f)]=(vinti[cognome(f)]||0)+1}
+      const cor=c=='2A'||c=='2B';if(cor)x.translate(MINI.cx,MINI.cy);x.fillStyle=x.strokeStyle=f?FC[f.famiglia]:VUOTO;x.fill(p);x.stroke(p);if(cor)x.translate(-MINI.cx,-MINI.cy)});
+    const testo=`${e.anno}, ${T?'ballottaggio':'primo turno'}: `+Object.entries(vinti).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`${n} in testa in ${quanti(v,'dipartimento','dipartimenti')}`).join(', ');b.setAttribute('aria-label',testo);b.title=testo});
+  $('legu').replaceChildren(...ORDINE.filter(o=>tutte_.has(o)).map(o=>{const d=el('span',S.famiglie[o]);d.style.setProperty('--c',FC[o]);d.classList.toggle('spenta',!viste.has(o));return d}));
+}
 
 // ---------- riepilogo ----------
 function kpi(){
@@ -155,7 +173,7 @@ function tabellaSvg(testa,righe){
   const lar=testa.map((h,j)=>Math.max(cv.measureText(h).width,...righe.map(r=>cv.measureText(txt(r[j])).width+dx(r[j])))+28);
   const W=lar.reduce((a,b)=>a+b,0),H=34*(righe.length+1),s=sv('svg',{viewBox:`0 0 ${W} ${H}`});
   const xs=lar.reduce((a,w,j)=>(a.push((a[j]??0)+w),a),[0]);
-  testa.forEach((h,j)=>{const dx_=righe.some(r=>numero(r[j]))&&j;s.append(sv('text',dx_?{x:xs[j+1]-14,y:22,'text-anchor':'end',fill:'#9aa6c4',style:'font-size:14px;font-weight:600'}:{x:xs[j],y:22,fill:'#9aa6c4',style:'font-size:14px;font-weight:600'},h))});
+  testa.forEach((h,j)=>{const dLATO=righe.some(r=>numero(r[j]))&&j;s.append(sv('text',dLATO?{x:xs[j+1]-14,y:22,'text-anchor':'end',fill:'#9aa6c4',style:'font-size:14px;font-weight:600'}:{x:xs[j],y:22,fill:'#9aa6c4',style:'font-size:14px;font-weight:600'},h))});
   righe.forEach((r,i)=>{const y=34*(i+1);s.append(sv('rect',{x:0,y,width:W,height:1,fill:'#2b3a66'}));
     r.forEach((c,j)=>{if(Array.isArray(c))s.append(sv('rect',{x:xs[j],y:y+11,width:11,height:11,rx:2,fill:c[0]}));
       s.append(sv('text',numero(c)&&j?{x:xs[j+1]-14,y:y+22,'text-anchor':'end',class:'n',style:'font-size:14px'}:{x:xs[j]+dx(c),y:y+22,class:'n',style:'font-size:14px'},txt(c)))})});

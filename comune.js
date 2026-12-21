@@ -145,13 +145,13 @@ function allaProva(box,P,k,n,misure,senza=false){
 async function immagine(titolo,sotto,blocchi,fonte){
   await document.fonts?.ready;const W=1600,M=70,C=getComputedStyle(document.documentElement),v=k=>C.getPropertyValue(k).trim(),cv=el('canvas'),x=cv.getContext('2d'),n=blocchi.length,col=n>4?3:n>1?2:1,w=(W-2*M-(col-1)*50)/col;
   const im=await Promise.all(blocchi.map(([,s])=>new Promise((ok,no)=>{const k=s.cloneNode(true),a=[s,...s.querySelectorAll('*')],b=[k,...k.querySelectorAll('*')];a.forEach((e,i)=>{const c=getComputedStyle(e);['fill','stroke','stroke-width','stroke-dasharray','opacity','font','text-anchor','visibility'].forEach(p=>b[i].style.setProperty(p,c.getPropertyValue(p)))});
-    const te=a.flatMap((e,i)=>{if(e.tagName!='text')return[];b[i].remove();const c=getComputedStyle(e);return[{t:e.textContent,x:+e.getAttribute('x'),y:+e.getAttribute('y'),al:c.textAnchor,f:c.fill,p:c.fontWeight,g:parseFloat(c.fontSize)}]});   // le scritte si disegnano sul canvas: dentro l'SVG il carattere della pagina non c'e'
+    const te=a.flatMap((e,i)=>{if(e.tagName!='text')return[];b[i].remove();const c=getComputedStyle(e);return[{t:e.textContent,x:+e.getAttribute('x'),y:+e.getAttribute('y'),al:c.textAnchor,f:c.fill,p:c.fontWeight,g:parseFloat(c.fontSize),ff:c.fontFamily}]});   // le scritte si disegnano sul canvas: dentro l'SVG il carattere della pagina non c'e'
     const [,,lw,lh]=s.getAttribute('viewBox').split(' ').map(Number),h=w*lh/lw;k.setAttribute('width',w);k.setAttribute('height',h);k.setAttribute('xmlns','http://www.w3.org/2000/svg');const i=new Image;i.onload=()=>ok({i,h,te,z:w/lw});i.onerror=no;i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(k))})));
   const alt=[];for(let r=0;r<Math.ceil(n/col);r++)alt.push(Math.max(...im.slice(r*col,r*col+col).map(q=>q.h))+(blocchi[r*col][0]?44:0)+36);
   const righe=[];x.font=`400 27px ${v('--sans')}`;sotto.split(' ').forEach(p=>{const u=righe.at(-1);if(u!=null&&x.measureText(u+' '+p).width<W-2*M)righe[righe.length-1]=u+' '+p;else righe.push(p)});
   const su=150+righe.length*36;cv.width=W;cv.height=su+alt.reduce((a,b)=>a+b,0)+70;x.fillStyle=v('--bg');x.fillRect(0,0,W,cv.height);['#3558d4','#fff','#e1000f'].forEach((c,i)=>{x.fillStyle=c;x.fillRect(i*W/3,0,W/3+1,12)});
   x.fillStyle=v('--fg');x.font=`600 50px ${v('--serif')}`;x.fillText(titolo,M,96);x.fillStyle=v('--mut');x.font=`400 27px ${v('--sans')}`;righe.forEach((r,i)=>x.fillText(r,M,142+i*36));
-  let y=su;alt.forEach((h,r)=>{for(let k=0;k<col;k++){const j=r*col+k;if(!im[j])break;const X=M+k*(w+50),d=blocchi[j][0]?44:0;if(d){x.fillStyle=v('--fg');x.font=`600 28px ${v('--sans')}`;x.fillText(blocchi[j][0],X,y+26)}x.drawImage(im[j].i,X,y+d,w,im[j].h);im[j].te.forEach(q=>{x.font=`${q.p} ${q.g*im[j].z}px ${v('--sans')}`;x.fillStyle=q.f;x.textAlign={middle:'center',end:'right'}[q.al]||'left';x.fillText(q.t,X+q.x*im[j].z,y+d+q.y*im[j].z)});x.textAlign='left'}y+=h});
+  let y=su;alt.forEach((h,r)=>{for(let k=0;k<col;k++){const j=r*col+k;if(!im[j])break;const X=M+k*(w+50),d=blocchi[j][0]?44:0;if(d){x.fillStyle=v('--fg');x.font=`600 28px ${v('--sans')}`;x.fillText(blocchi[j][0],X,y+26)}x.drawImage(im[j].i,X,y+d,w,im[j].h);im[j].te.forEach(q=>{x.font=`${q.p} ${q.g*im[j].z}px ${q.ff}`;x.fillStyle=q.f;x.textAlign={middle:'center',end:'right'}[q.al]||'left';x.fillText(q.t,X+q.x*im[j].z,y+d+q.y*im[j].z)});x.textAlign='left'}y+=h});
   x.fillStyle=v('--mut');x.font=`400 23px ${v('--sans')}`;x.fillText(fonte,M,cv.height-32);
   return new Promise(ok=>cv.toBlob(ok,'image/png'))}
 const salvaImmagine=async(nome,titolo,sotto,blocchi,fonte)=>consegna(await immagine(titolo,sotto,blocchi,fonte),nome,titolo);
@@ -203,3 +203,10 @@ function pulsanteCopia(b,testo,fare){
   if(!c){c=el('button',testo);c.type='button';c.className=b.className;conIcona(c,'copia');const w=el('span',null,'azioni');b.before(w);w.append(b,c);b._copia=c}
   c.onclick=async()=>{c.disabled=true;let m='Copiata';try{await navigator.clipboard.write([new ClipboardItem({'image/png':fare()})])}catch(e){console.error(e);m='Non riuscito'}
     mostraEsito(c,m);c.disabled=false}}
+
+// Ritorno alla pagina principale: un pulsante fisso compare quando il link in alto esce dallo schermo. Se si arriva
+// dalla pagina principale si torna indietro nella cronologia, cosi' si ritrova il punto da cui si era partiti.
+(()=>{const b=$('indietro'),h=$('testa');if(!b||!h)return;b.hidden=false;
+  const dalla=document.referrer&&new URL(document.referrer,location.href).origin==location.origin&&/\/(index\.html)?$/.test(new URL(document.referrer).pathname);
+  [b,h].forEach(a=>a.addEventListener('click',e=>{if(dalla&&history.length>1){e.preventDefault();history.back()}}));
+  if('IntersectionObserver' in window)new IntersectionObserver(([v])=>b.classList.toggle('vis',!v.isIntersecting)).observe(h);else b.classList.add('vis')})();

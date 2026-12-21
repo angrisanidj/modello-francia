@@ -19,7 +19,6 @@ html{scroll-padding-top:0}
 /* «Come è realizzata questa pagina»: chiusa, si apre con il + */
 .come>summary{display:flex;justify-content:space-between;align-items:baseline;gap:16px;list-style:none;color:var(--fg);min-height:44px}.come>summary::-webkit-details-marker{display:none}.come>summary::after{content:"+";font:400 26px/1 var(--sans)}.come[open]>summary::after{content:"−"}.come>summary,.come>summary:hover{text-decoration:none}.come[open]>summary{margin-bottom:8px}@media(hover:hover){.come>summary:hover::after,.come>summary:hover h2{color:var(--acc)}}
 /* ritorno alla pagina principale: compare quando il link in alto non si vede piu' */
-#indietro{position:fixed;left:max(16px,env(safe-area-inset-left));bottom:max(16px,env(safe-area-inset-bottom));z-index:5;background:var(--su);box-shadow:0 4px 18px #0008;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .2s,transform .2s}#indietro.vis{opacity:1;transform:none;pointer-events:auto}#indietro[hidden]{display:none}@media(prefers-reduced-motion:reduce){#indietro{transition:none}}@media print{#indietro{display:none}}
 /* «Chi propone cosa»: griglia delle posizioni, con la nota che si apre su ogni simbolo */
 .gb{display:flex;flex-wrap:wrap;gap:10px}.f.gf{display:flex;flex-wrap:wrap;gap:10px 16px;margin:16px 0 0;justify-content:space-between;align-items:center}.leg{display:flex;flex-wrap:wrap;gap:6px 22px;margin:16px 0 0;font-size:15px;color:var(--mut)}.leg span{display:inline-flex;align-items:center;gap:8px}
 .gbox{position:relative;margin:12px 0 0}.gbox .w{border-radius:6px}

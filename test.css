@@ -49,7 +49,7 @@ header .sopra{margin:18px 0 0;font-weight:600;letter-spacing:.02em}
 .qtrk{height:6px;border-radius:3px;background:var(--trk);overflow:hidden}.qtrk i{display:block;height:100%;width:0;background:var(--acc);border-radius:3px;transition:width .25s}
 #qvai{flex:none;min-height:44px;padding:8px 16px;font-size:15px}#qvai:disabled{opacity:1;border-color:var(--line);color:var(--mut);font-weight:400;cursor:default}
 /* con la barra accesa il ritorno alla pagina principale si nasconde dove le due si sovrapporrebbero */
-body.qconbarra #indietro{opacity:0;pointer-events:none}   /* mentre si risponde c'e' la barra in basso: il pulsante coprirebbe le domande */
+@media(max-width:1269.98px),(max-height:559.98px){body.qconbarra #indietro{opacity:0;visibility:hidden;pointer-events:none}}   /* mentre si risponde c'e' la barra in basso: il pulsante coprirebbe le domande. Nel margine del computer largo no */
 main{padding-bottom:96px}
 
 /* fondo pagina: le altre pagine affiancate */
