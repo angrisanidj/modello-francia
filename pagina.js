@@ -272,7 +272,7 @@ const NOTAZ=' Simulazione senza la correzione per Mélenchon: non è la previsio
 function probabilita(J,D,k,nomeSc,U,cambia){
   const n=J.nomi,s=J!=U,P=[...(J.previsioni[k]||[])].sort((a,b)=>b.passa-a.passa),v=P.filter(x=>x.passa>=1).map(x=>[x.id,n[x.id],x.passa]);
   $('p1').hidden=$('sim').hidden=false;if(s)nomeSc+='.'+NOTAZ.slice(0,-1);
-  const pesa=conta(U,k),Z=U.senza?.previsioni?.[k],uf=c=>passaDi(U.previsioni[k],c);$('corw').hidden=$('corr').hidden=!pesa;if($('mel'))$('mel').hidden=!pesa;
+  const pesa=conta(U,k),Z=U.senza?.previsioni?.[k],uf=c=>passaDi(U.previsioni[k],c);$('corw').hidden=$('corn').hidden=$('corr').hidden=!pesa;if($('mel'))$('mel').hidden=!pesa;
   const dubbio='Le elezioni passate sono troppo poche per stabilire con sicurezza quale delle due stime sia più attendibile. ';
   {
     const w=v,q=P.filter(x=>x.passa<1);
