@@ -17,8 +17,8 @@ Come funziona
    sottovalutano Melenchon e sopravvalutano il candidato socialista o ecologista (voto utile). Vedi spinta().
 3. La taratura usa i candidati che contano (almeno SOGLIA): i piccoli sbagliano meno e renderebbero le forchette troppo strette.
 
-Il modello si stringe da solo con l'avvicinarsi del voto: meno giorni (quindi meno errore, come misurato nel passato), piu' sondaggi,
-piu' peso ai recenti. Dopo il primo turno si scrive il risultato in dati/primo_turno_2027.csv (candidat_id,score): la coppia diventa
+Il modello si stringe da solo con l'avvicinarsi del voto: meno giorni (quindi meno errore, come misurato nel passato) e
+piu' peso ai sondaggi recenti. Il numero di sondaggi non stringe le forchette del primo turno: provato, non cambia nulla. Dopo il primo turno si scrive il risultato in dati/primo_turno_2027.csv (candidat_id,score): la coppia diventa
 certa e contano i sondaggi usciti dopo quella sera. Secondo turno: vedi secondo.py.
 
 Le elezioni sono cinque: le probabilita' sono ordini di grandezza. Vanno in cache/simulazione (fuori da git) e NON si pubblicano

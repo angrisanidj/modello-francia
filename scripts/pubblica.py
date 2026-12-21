@@ -20,7 +20,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 import processi                                                                  # prima di numpy
 import media as M,secondo as Z,simula as S,verifica as V
 from consigli import NOMI,SCENARI,consiglia,giorno,it,nome,pronti
-import ombra,svolta
+import confronto,ombra,svolta,veloci
 D=M.D;PUB=D/'pubblico.json';RIS=M.Q/'riservato'/'dati.json';GIRI=600000;MINIMA=16
 b64=lambda b:base64.b64encode(b).decode()
 def chiave(parola,sale,giri):return PBKDF2HMAC(SHA256(),32,sale,giri).derive(parola.encode('utf-8'))
@@ -158,9 +158,16 @@ def main():
     om=None if fase['fase']==3 else ombra.calcola(oggi,rif);x=ombra.avviso(om,nome,it)   # modello ombra: solo un avviso nel pannello
     if x:av.append(x)
     print('modello ombra:','non calcolato' if not om else f"fattore {om['fattore']:g}, differenza massima {abs(om['scarto']):g} punti, avviso {'si' if om['avviso'] else 'no'}")
+    ve=None if fase['fase']==3 else veloci.calcola(oggi,rif,t)                      # secondo modello ombra: resta nell'archivio, per confrontarlo con il voto
+    if ve:
+        uv={r[4]:float(r[11]) for r in F1 if (r[0],r[1])==(rif,M.CANDIDATO_RN)};ve['ufficiale']={c:uv[c] for c in uv if c in ve['passa']}
+        arch['veloci']=sorted([r for r in arch.get('veloci',[]) if r[0]!=str(oggi)]+[[str(oggi),rif,c,ve['ufficiale'][c],ve['passa'][c]] for c in ve['ufficiale'] if max(ve['ufficiale'][c],ve['passa'][c])>=1])
+    if fase['fase']!=3:arch['modelli']=confronto.aggiorna(arch.get('modelli',[]),oggi)   # quale dei tre modelli anticipa meglio i sondaggi; dopo il primo turno resta com'era
+    gm=confronto.giudizio(arch.get('modelli',[]));print('confronto tra i modelli:',gm['sondaggi'],'sondaggi, indicazione',gm['stato'])
+    print('modello ombra delle velocita\':','calcolato' if ve else 'non calcolato')
     pr=None if fase['fase']==3 or not test else svolta.prompt(oggi,(S.VOTO27-oggi).days,F1,F2,arch['evoluzione'],arch['verifica'],bl,av,cons,t,test,rif,nomi_scenari()[rif],nome,it,giorno,ultimi(oggi))
     ids={r[4] for r in F1}|{c for r in arch['verifica'] for c in r[4].split('/')}|{c for r in arch['coppie'] for c in r[3:5]}
-    RIS.parent.mkdir(exist_ok=True);scrivi(RIS,cifra(dict(data=str(oggi),ora=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),giorni=(S.VOTO27-oggi).days,fase=fase,azione=dict(repo=os.environ.get('GITHUB_REPOSITORY','angrisanidj/modello-francia'),token=os.environ.get('MODELLO_TOKEN','').strip()),nomi={c:nome(c) for c in ids},scenari=nomi_scenari(),senza=passa0,candidati=F1,coppie=F2,istogrammi={k:IS[k] for k in('margine','quota')},prova=comandi(oggi,IS,fase['fase'],True),svolte=av,ombra=om,prompt=pr,consigli=cons,condizioni=pronti(arch['verifica'],cons,test,fase),
+    RIS.parent.mkdir(exist_ok=True);scrivi(RIS,cifra(dict(data=str(oggi),ora=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),giorni=(S.VOTO27-oggi).days,fase=fase,azione=dict(repo=os.environ.get('GITHUB_REPOSITORY','angrisanidj/modello-francia'),token=os.environ.get('MODELLO_TOKEN','').strip()),nomi={c:nome(c) for c in ids},scenari=nomi_scenari(),senza=passa0,candidati=F1,coppie=F2,istogrammi={k:IS[k] for k in('margine','quota')},prova=comandi(oggi,IS,fase['fase'],True),svolte=av,ombra=om,veloci=ve,modelli=gm,prompt=pr,consigli=cons,condizioni=pronti(arch['verifica'],cons,test,fase),
         sintesi=[V.sintesi(arch['verifica'],1),V.sintesi(arch['verifica'],2)],test=test,risultato=S.risultato() if S.PRIMO.exists() else None,archivio=arch),parola));print(f"pannello riservato: {len(av)} avvisi, {len(cons)} consigli, {len(arch['verifica'])} valori verificati, {RIS.stat().st_size//1024} KB")
 def imposta(f):
     """cambia la fase pubblica: la usa il flusso quando si preme il pulsante del pannello"""
