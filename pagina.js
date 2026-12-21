@@ -239,6 +239,7 @@ function icona(n){
   const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),d=document.createElementNS('http://www.w3.org/2000/svg','path');s.setAttribute('viewBox','0 0 24 24');s.setAttribute('aria-hidden','true');d.setAttribute('d',ICONE[n]);if(n==='link')s.setAttribute('class','tratto');s.append(d);return s}
 // le parti tecniche in fondo sono chiuse: chi ci arriva dall'indice, da un link o perche' le previsioni mancano le trova aperte
 const apri=id=>{const d=$(id)?.querySelector(':scope>.appr');if(d)d.open=true};
+$('cdis').querySelector('a').onclick=()=>apri('sim');
 $('ist').querySelector('.appr').addEventListener('toggle',e=>{if(e.target.open&&e.target.classList.contains('appr'))$('ic').onchange?.()});   // da chiuso il grafico non conosce la sua larghezza
 function indice(){const v=[...document.querySelectorAll('main section')].filter(s=>!s.hidden);$('indice').hidden=!v.length;$('indice').querySelector('ol').replaceChildren(...v.map(s=>{const l=el('li'),a=el('a',s.querySelector('h2,h3').textContent);a.href='#'+s.id;a.onclick=()=>apri(s.id);l.append(a);return l}))}
 
@@ -349,7 +350,7 @@ function campo(W,R,n,F={},pre='cp'){
 // alla prima apertura i punti partono da sinistra e prendono colore quando passano la linea; quando cambia lo scenario vanno dal posto vecchio a quello nuovo.
 // Si muovono su un canvas sopra la figura: cinquecento cerchi SVG animati uno per uno vanno a scatti. Senza animazione la figura e' gia' completa
 function muovi(da,a){
-  if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.hidden)return;const z=a.getBoundingClientRect();if(z.bottom<0||z.top>innerHeight)return;
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||document.hidden){a.classList.remove('corre');return}const z=a.getBoundingClientRect();if(z.bottom<0||z.top>innerHeight){a.classList.remove('corre');return}
   const leggi=s=>Object.fromEntries([...s.querySelectorAll('.cr')].map(g=>[g.dataset.id,[...g.querySelectorAll('.pt')].map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),f:getComputedStyle(c).fill}))]));
   const V=da?da._punti:null,N=leggi(a),vb=a.viewBox.baseVal,s0=+a.querySelector('.soglia').getAttribute('x1'),x0=+a.querySelector('.cr line').getAttribute('x1'),r=+a.querySelector('.pt').getAttribute('r'),fuo=getComputedStyle(a).getPropertyValue('--fuo').trim();
   const Q=Object.entries(N).flatMap(([id,L],i)=>L.map((p,k)=>{const o=V?.[id]?.[k];return{p,da:V?(o||p):{x:x0,y:p.y,f:fuo},rit:V?0:i*70+(99-k)*4,nuovo:V&&!o}})),dur=V?650:1000,fine=dur+Math.max(...Q.map(q=>q.rit));
@@ -359,6 +360,10 @@ function muovi(da,a){
     x.setTransform(d*k,0,0,d*k,0,0);x.clearRect(0,0,vb.width,vb.height);
     for(const q of Q){const u=Math.max(0,Math.min(1,(e-q.rit)/dur));if(!u&&!V)continue;const w=1-(1-u)**3,X=q.da.x+(q.p.x-q.da.x)*w,Y=q.da.y+(q.p.y-q.da.y)*w;x.globalAlpha=q.nuovo?u:V?1:Math.min(1,u*8);x.fillStyle=V?(X<s0?fuo:q.p.x>s0?q.p.f:q.da.f):X<s0?fuo:q.p.f;x.beginPath();x.arc(X,Y,r,0,7);x.fill()}
     requestAnimationFrame(passo)};requestAnimationFrame(passo)}
+// la prima volta si parte quando il grafico entra nello schermo: sul telefono sta sotto l'apertura, e partendo subito l'animazione finirebbe prima che qualcuno ci arrivi
+function entra(a){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches||!window.IntersectionObserver)return;a.classList.add('corre');a._attesa=true;
+  const o=new IntersectionObserver(([e])=>{if(!a.isConnected){o.disconnect();return}if(e.intersectionRatio<.29)return;o.disconnect();a._attesa=false;muovi(null,a)},{threshold:.3});o.observe(a)}
 function principali(J,D,P,s,nomeSc,senza){
   const n=J.nomi,A=J.andamento[s],R=P.filter(x=>x.margine&&x.passa>=1);$('kpi').hidden=P.length<3||!R.length;if($('kpi').hidden)return;
   const altro=s!=J.riferimento||nomeSc.endsWith('Bardella')!=(J.rn=='bardella');$('csc').hidden=!altro;if(altro){const a=el('a','Cambia scenario');a.href='#scelte';$('csc').replaceChildren(`Scenario: ${nomeSc}. `,a)}   // un link condiviso puo' aprire uno scenario diverso da quello di riferimento
@@ -366,8 +371,8 @@ function principali(J,D,P,s,nomeSc,senza){
   const box=$('campo'),prima=box.querySelector('svg'),stessa=prima?.viewBox.baseVal.width,W=Math.round(box.clientWidth),g=el('div',null,'g'),q=campo(W,R,n);g.append(q);
   q.querySelectorAll('.cr').forEach((e,i)=>{const x=R[i],v=x.margine,vic=v.slice(14,18).reduce((a,b)=>a+b,0);tocca(e,o=>{q.classList.toggle('scelta',o.pointerType!='touch');q.querySelectorAll('.cr').forEach(u=>u.classList.toggle('si',u==e));fumetto(g,o,[n[x.id],`Al ballottaggio: ${su100(x.passa)} su 100`,`Distacco sotto i 5 punti: ${quanti(su100(vic),'simulazione','simulazioni')} su 100`],null)},()=>{q.classList.remove('scelta');via(g)})});
   if(prima)prima._punti=Object.fromEntries([...prima.querySelectorAll('.cr')].map(e=>[e.dataset.id,[...e.querySelectorAll('.pt')].map(c=>({x:+c.getAttribute('cx'),y:+c.getAttribute('cy'),f:getComputedStyle(c).fill}))]));   // i colori si leggono finche' la figura vecchia e' nella pagina
-  box.replaceChildren(g);if(!prima||stessa==W)muovi(prima,q);
-  salva('im8','corsa-al-ballottaggio'+(senza?'-senza-correzione':''),'Chi arriverà al ballottaggio in Francia?',`Ogni punto vale una simulazione su cento: a destra della linea il candidato va al ballottaggio. ${nomeSc}.${senza?NOTAZ:''} Aggiornato ${pre('al',lungo(J.data))}.`,async()=>{const F=Object.fromEntries(await Promise.all(R.map(async x=>[x.id,await foto(x.id)])));return[['',fuori(b=>b.append(campo(1060,R,n,F,'ce')),1060)]]});
+  box.replaceChildren(g);if(!prima||prima._attesa)entra(q);else if(stessa==W)muovi(prima,q);
+  salva('im9','corsa-al-ballottaggio'+(senza?'-senza-correzione':''),'Chi arriverà al ballottaggio in Francia?',`Ogni punto vale una simulazione su cento: a destra della linea il candidato va al ballottaggio. ${nomeSc}.${senza?NOTAZ:''} Aggiornato ${pre('al',lungo(J.data))}.`,async()=>{const F=Object.fromEntries(await Promise.all(R.map(async x=>[x.id,await foto(x.id)])));return[['',fuori(b=>b.append(campo(1060,R,n,F,'ce')),1060)]]});
   const fa=indietro(J.data,30),re=D?D.V.filter(r=>r.terrain_fin>=fa):[],j=A?Math.max(0,A.date.findIndex(d=>d>=fa)):0,m=A&&Object.entries(A.serie).filter(([,v])=>v[j]!=null&&v.at(-1)!=null).map(([c,v])=>[c,v.at(-1)-v[j]]).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]))[0],c=(t,b,m)=>{const d=el('div');d.append(el('span',t),el('b',b),el('span',m));return d};
   $('fatti').replaceChildren(c('Il favorito per il ballottaggio',n[P[0].id],`si qualifica in ${quanti(su100(P[0].passa),'simulazione','simulazioni')} su 100`),c('In corsa per il secondo posto',`${n[P[1].id]} e ${n[P[2].id]}`,`si qualificano rispettivamente in ${su100(P[1].passa)} e ${su100(P[2].passa)} simulazioni su 100`),
     ...(m?[c('La variazione più significativa',n[m[0]],Math.abs(m[1])<.05?'media stabile nell’ultimo mese':`${piu(m[1])} ${num(Math.abs(m[1]))=='1,0'?'punto':'punti'} nella media dei sondaggi nell’ultimo mese`)]:[]),...(re.length?[c('Sondaggi negli ultimi 30 giorni',new Set(re.map(r=>r.sondage_id)).size,`di ${quanti(new Set(re.map(r=>r.institut)).size,'istituto','istituti')}`)]:[]))}
