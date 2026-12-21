@@ -1686,7 +1686,7 @@
 }
 },
 "harris-2026-12-17": {
-"hash": "9fe838c48a8127f2a96549a72930336187207d32",
+"hash": "1035b2ac1d7ef49874090f1bc03d2376d14aa1a8",
 "res": {
 "1|1": {
 "base": 1347,
@@ -1713,6 +1713,24 @@
 "win": [
 859,
 871
+]
+},
+"2|806": {
+"base": 1103,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2470",
+"esito": "verificato",
+"win": [
+1389,
+1394
+]
+},
+"2|850": {
+"base": 1135,
+"doc": "https://www.commission-des-sondages.fr/medias/fichiers/add/2470",
+"esito": "verificato",
+"win": [
+1389,
+1394
 ]
 }
 }

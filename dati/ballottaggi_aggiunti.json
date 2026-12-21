@@ -1,0 +1,22 @@
+{
+ "harris-2026-12-17": [
+  {
+   "numero": "806",
+   "punti": {
+    "lisnard": 50.0,
+    "le-pen": 50.0
+   },
+   "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
+   "rev": 242557558
+  },
+  {
+   "numero": "850",
+   "punti": {
+    "melenchon": 34.0,
+    "le-pen": 66.0
+   },
+   "url": "https://www.commission-des-sondages.fr/files/notices/2026/decembre/10442-pres-iv-toluna-harris-interactive-20-decembre.pdf",
+   "rev": 242557558
+  }
+ ]
+}
