@@ -60,7 +60,7 @@ def prompt(oggi,giorni,F1,F2,evo,ver,ball,avvisi,cons,tar,test,rif,scenario,nome
 
 # Situazione al {giorno(oggi)} {oggi.year}
 Presidenziali francesi: primo turno il {giorno(SI.VOTO27)} {SI.VOTO27.year} (mancano {giorni} giorni), ballottaggio il {giorno(SI.BALL27)}.
-Scenario di riferimento: «{scenario}», con {nome(M.CANDIDATO_RN)} per il Rassemblement national.
+Scenario di riferimento: «{scenario}», con {nome(M.CANDIDATO_RN)} per il Rassemblement National.
 
 # Segnali di svolta
 {av}

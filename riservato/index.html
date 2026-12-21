@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="it"><head><meta charset="utf-8"><meta name="versione" content="e768d7d6"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<html lang="it"><head><meta charset="utf-8"><meta name="versione" content="a4ce4ca9"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark"><title>Pannello</title><link rel="stylesheet" href="../comune.css?v=961ec2be"><style>
 .c{border-top:1px solid var(--line);padding:14px 0}.c p{margin:0 0 4px}.tag{display:inline-block;font-size:13px;font-weight:600;margin-bottom:2px}.intervento .tag{color:var(--int)}.attenzione .tag{color:var(--att)}.bene .tag{color:var(--ok)}.k{list-style:none;padding:0;margin:8px 0}.k li{padding:4px 0}
 #stato{border:1px solid var(--line);border-radius:6px;background:var(--card);padding:16px;margin:20px 0 0}#stato h2{margin:0 0 6px}#stato p:last-child{margin:0}#az{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
@@ -13,6 +13,7 @@
 <h3 style="margin-top:20px">Quale modello promette di più</h3><p id="mog"></p><div id="mob"></div><p class="m" id="mon" style="margin-top:12px"></p>
 <h3 style="margin-top:20px">Modello ombra: la media reattiva</h3><p class="m">Una media che segue più in fretta i sondaggi quando la campagna si muove più del solito. Sul passato non ha superato la prova, quindi non entra nella previsione: serve solo come avviso, che scatta se si stacca di almeno 1,5 punti dalla media ufficiale per uno dei primi cinque o se cambia i primi due.</p><p class="m" id="omt"></p><div id="omb"></div>
 <h3 style="margin-top:20px">Modello ombra: chi va in fretta</h3><p class="m">Dà più incertezza ai candidati che nei sondaggi si muovono in fretta e meno a chi è fermo. Sul passato aiuta un po’, ma peggiora il 2002: non entra nella previsione. Le due probabilità si salvano ogni giorno nell’archivio, per confrontarle con il voto. Velocità 1: come la media dei candidati principali.</p><p class="m" id="vet"></p><div id="veb"></div>
+<h3 style="margin-top:20px">Modello ombra: la tendenza</h3><p class="m">Suppone che chi si è mosso nell’ultimo mese prosegua per circa metà nella stessa direzione. Il valore viene da 43 elezioni straniere. In Francia stima meglio le percentuali, ma peggiora la coppia del 2017: non entra nella previsione. Agisce solo negli ultimi 60 giorni.</p><p class="m" id="tet"></p><div id="teb"></div>
 <h3 style="margin-top:20px">Chiedi un'analisi a Claude</h3><p class="m">La richiesta è già pronta, con i dati di oggi. Copiala e incollala in una conversazione nuova, meglio con la ricerca sul web attiva. Contiene anche le previsioni riservate.</p><button id="copia">Copia la richiesta</button> <span class="m" id="copiato" role="status"></span><details><summary>Leggi la richiesta</summary><pre id="pr"></pre></details></section>
 <h2>Consigli</h2><p class="m">Il modello non si modifica da solo: qui trovi cosa si vede nei dati e cosa conviene fare.</p><div id="cons"></div>
 <h2>La previsione completa</h2><div class="f"><label>Scenario<select id="sc"></select></label><label>Candidato RN<select id="rn"></select></label></div>
@@ -24,7 +25,7 @@
 <h2>Sondaggi nuovi contro previsione</h2><p class="m">Per ogni sondaggio, di quanti punti si è scostato da ciò che il modello si aspettava prima di vederlo. I cerchi vuoti sono fuori dal margine al 90%: è normale che lo sia circa uno su dieci.</p><div class="f"><label>Candidato o sfida<select id="vc"></select></label></div><div id="ver"></div><div id="vert" style="margin-top:12px"></div>
 <h2>Le elezioni passate</h2><p class="m">Probabilità che il modello avrebbe dato alla coppia vera e al vincitore vero, per giorni al primo turno.</p><div id="test"></div><p class="m" id="testp" style="margin-top:8px"></p>
 <section id="ris" hidden><h2>Previsione e risultato del primo turno</h2><div id="rist"></div></section>
-</div></main><script src="../comune.js?v=f4e25b3d"></script><script>
+</div></main><script src="../comune.js?v=edb702d6"></script><script>
 const U=b=>Uint8Array.from(atob(b),c=>c.charCodeAt(0));
 // la chiave resta in questo browser finche' non si cancellano i dati del sito. Si conserva un oggetto che sa aprire il pannello ma da cui la chiave non si puo' rileggere
 const importa=p=>crypto.subtle.importKey('raw',new TextEncoder().encode(p),'PBKDF2',false,['deriveKey']);
@@ -66,9 +67,9 @@ function mostra(J){
   $('cons').replaceChildren(...J.consigli.map(c=>{const d=el('div',null,'c '+c.livello);d.append(el('span',ET[c.livello],'tag'),el('h3',c.titolo),el('p',c.perche));if(c.proposta)d.append(el('p',c.proposta,'m'));return d}));
   if(J.prompt){$('svolta').hidden=false;$('pr').textContent=J.prompt;
     $('svo').replaceChildren(...(J.svolte.length?J.svolte.map(a=>{const d=el('div',null,'c attenzione');d.append(el('span','● Segnale','tag'),el('h3',a.titolo),el('p',a.testo));return d}):[el('p','Nessun segnale in questo momento.')]));
-    const G=J.modelli,NM={ufficiale:'Modello ufficiale',reattiva:'Media reattiva',veloci:'Chi va in fretta'};$('mob').replaceChildren();
+    const G=J.modelli,NM={ufficiale:'Modello ufficiale',reattiva:'Media reattiva',veloci:'Chi va in fretta',tendenza:'Tendenza'};$('mob').replaceChildren();
     if(G){const a=G.modelli.find(x=>x.id==G.migliore),b=el('strong',a?`${NM[a.id]}: ${G.stato=='solida'?'indicazione solida.':'indicazione debole.'}`:'Troppo presto per dirlo.');
-      $('mog').replaceChildren(b,a?G.stato=='solida'?' Finora la differenza dagli altri è più grande di quella che può venire dal caso.':' È avanti, ma la differenza può ancora dipendere dal caso.':` Servono almeno ${G.minimo[0]} sondaggi in ${G.minimo[1]} settimane.`);
+      $('mog').replaceChildren(b,a?G.stato=='solida'?` Finora la differenza ${a.id=='ufficiale'?'dagli altri':'dal modello ufficiale'} è più grande di quella che può venire dal caso.`:' È avanti, ma la differenza può ancora dipendere dal caso.':` Servono almeno ${G.minimo[0]} sondaggi in ${G.minimo[1]} settimane.`);
       if(G.modelli.length)tabella($('mob'),['Modello','Vantaggio','Caso','Meglio in'],G.modelli.map(x=>x.id=='ufficiale'?[NM[x.id],'–','–','–']:[NM[x.id],(x.vantaggio>=0?'+':'')+x.vantaggio.toFixed(3).replace('.',','),'±'+x.margine.toFixed(3).replace('.',','),`${x.meglio}/${G.sondaggi}`]));
       $('mon').textContent=`Ogni sondaggio nuovo si confronta con quello che ogni modello si aspettava ${G.giorni} giorni prima: ${quanti(G.sondaggi,'sondaggio','sondaggi')} da ottobre 2026. Il vantaggio misura quanto bene il modello aveva stimato i risultati, incertezza compresa: sopra lo zero fa meglio dell'ufficiale. «Caso» è il margine che può venire dal caso, «Meglio in» i sondaggi stimati meglio dell'ufficiale. Dice chi anticipa meglio i sondaggi, non il voto: è un indizio, non una prova.`}
     const o=J.ombra;$('omb').replaceChildren();
@@ -76,6 +77,8 @@ function mostra(J){
     if(o)tabella($('omb'),['Candidato','Ufficiale','Reattiva','Diff.'],Object.keys(o.ufficiale).map(c=>[n[c],num(o.ufficiale[c]),num(o.ombra[c]),(o.ombra[c]>=o.ufficiale[c]?'+':'')+num(o.ombra[c]-o.ufficiale[c])]));
     const v=J.veloci;$('veb').replaceChildren();$('vet').textContent=v?'Probabilità di arrivare al ballottaggio, nello scenario di riferimento.':'Oggi non è calcolato.';
     if(v)tabella($('veb'),['Candidato','Velocità','Uffic.','Ombra','Diff.'],Object.keys(v.velocita).filter(c=>c in v.ufficiale).map(c=>[n[c],num(v.velocita[c]),num(v.ufficiale[c]),num(v.passa[c]),(v.passa[c]>=v.ufficiale[c]?'+':'')+num(v.passa[c]-v.ufficiale[c])]));
+    const t=J.tendenza,sg=x=>(x>=0?'+':'')+num(x);$('teb').replaceChildren();$('tet').textContent=!t?'Oggi non è calcolata.':t.passa?`Attiva al ${Math.round(100*t.attiva)}%. Probabilità di arrivare al ballottaggio, nello scenario di riferimento.`:`Comincerà ad agire il ${lungo(t.dal)}. Intanto, ecco i movimenti dell’ultimo mese nella media ufficiale.`;
+    if(t)tabella($('teb'),t.passa?['Candidato','30 giorni','Uffic.','Ombra','Diff.']:['Candidato','Punti nell’ultimo mese'],Object.keys(t.movimento).filter(c=>n[c]).map(c=>[n[c],sg(t.movimento[c]),...(t.passa?[num(t.ufficiale[c]),num(t.passa[c]),sg(t.passa[c]-t.ufficiale[c])]:[])]));
     $('copia').onclick=async()=>{try{await navigator.clipboard.writeText(J.prompt);$('copiato').textContent='Copiata.'}catch{const s=getSelection(),r=document.createRange();$('pr').parentElement.open=true;r.selectNodeContents($('pr'));s.removeAllRanges();s.addRange(r);$('copiato').textContent='Il testo è selezionato: copialo a mano.'}}}
   const ok=J.condizioni.filter(c=>c.ok).length;
   const tutte=ok==J.condizioni.length,F=J.fase.fase;
