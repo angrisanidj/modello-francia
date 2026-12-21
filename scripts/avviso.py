@@ -4,7 +4,7 @@ import collections as C,csv,datetime as dt,json,re,sys
 from pathlib import Path
 Q=Path(__file__).resolve().parent.parent
 for x in(sys.stdout,sys.stderr):x.reconfigure(encoding='utf-8')
-ISTR='''Devi risolvere alcuni casi dubbi nei sondaggi per le presidenziali francesi 2027. Per ogni caso ti do i punteggi raccolti da Sondax e i documenti ufficiali in cui cercarli.
+ISTR='''Devi risolvere alcuni casi dubbi nei sondaggi per le presidenziali francesi 2027. Per ogni caso ti do i punteggi raccolti da Sondax (o da Wikipedia, dove e' indicato) e i documenti ufficiali in cui cercarli.
 
 Regole
 1. Apri i documenti indicati. Se il link porta a una pagina dell'istituto, cerca al suo interno il rapporto completo in PDF. Se un link non si apre, cerca la scheda su commission-des-sondages.fr con istituto e date.

@@ -241,7 +241,7 @@ def verifica(sid,conf,ind,oggi,log):
     return res
 
 # ---------- controllo incrociato con Wikipedia ----------
-# Segnala soltanto: Sondax deriva da Wikipedia, quindi l'accordo non e' una prova e la differenza non cambia lo stato.
+# Segnala soltanto (tranne i ballottaggi mancanti, piu' sotto): Sondax deriva da Wikipedia, quindi l'accordo non e' una prova e la differenza non cambia lo stato.
 class Tabelle(HTMLParser):
     """tabelle della pagina, ognuna con i titoli delle sezioni che la contengono; le note a pie' di pagina si saltano"""
     def __init__(s):super().__init__();s.titoli={};s.tab=[];s.cella=s.titolo=None;s.nota=0
@@ -365,6 +365,52 @@ def confronta(righe,W):
         if j not in presi:nota(f"{na(w['istituto'])}-{w['al']}",w['tour'],'','ipotesi assente dai nostri dati','',f"rilevazione {w['dal']} / {w['al']}, campione {w['campione']}",' '.join(f'{c}={v:g}' for c,v in w['punti'].items()),'da controllare',w)
     return out,len(coppie),len(H)
 
+# ---------- ballottaggi che Sondax non ha ----------
+# Wikipedia li segnala, la scheda decide: entrano "in attesa" e seguono la stessa verifica di tutti gli altri.
+RN={'le-pen','bardella','rn-generico'}
+def stessa_sfida(a,b):return a==b or('rn-generico' in a|b and a-RN==b-RN and bool(a&RN) and bool(b&RN))
+def numero(coppia):
+    """numero dell'ipotesi: dipende solo dai due nomi, cosi' non cambia di giorno in giorno e non urta quelli di Sondax (da 1 in su)"""
+    return str(100+int(hashlib.sha1(' '.join(sorted(coppia)).encode()).hexdigest(),16)%900)
+def ballottaggi_mancanti(P,W,prima,S,cor,log):
+    """ballottaggi di Wikipedia, dentro sondaggi che Sondax ha gia', che Sondax non riporta: {sondaggio: [ipotesi]}.
+    prima: quelli del giro precedente. Restano se Wikipedia non risponde (W None) o se sono gia' verificati; spariscono quando Sondax li inserisce"""
+    T={sid:next(iter(c.values()))[0] for sid,c in P.items()};noti={r['candidat_id'] for c in P.values() for g in c.values() for r in g}|RN;sfide={}
+    for sid,conf in P.items():
+        sfide[sid]=[]
+        for k,g in conf.items():
+            if k[0]!='2':continue
+            x={r['candidat_id'] for r in g};sfide[sid].append(x)
+            nomi={c['candidato']:c['valore'] for c in cor.get((sid,'|'.join(k)),[]) if c['azione']=='nome'}
+            if nomi:sfide[sid].append({nomi.get(c,c) for c in x})
+    libera=lambda sid,x:not any(stessa_sfida(x,y) for y in sfide[sid]);nuovi={}
+    for w in W or []:
+        x=set(w['punti'])
+        if w['tour']!='2' or len(x)!=2 or x-noti:continue
+        q=[]
+        for sid,r in T.items():
+            if r['institut']!=w['istituto']:continue
+            a,b=(abs((w[c]-dt.date.fromisoformat(r[d])).days) for c,d in(('dal','terrain_debut'),('al','terrain_fin')));camp=w['campione']==int(r['echantillon'] or 0)
+            if(b==0 and(a==0 or camp)) or(camp and a+b<=3):q.append((a+b,not camp,sid))   # lo stesso sondaggio, non uno vicino
+        if q and libera(min(q)[2],x):nuovi.setdefault((min(q)[2],numero(x)),[]).append(dict(numero=numero(x),punti=w['punti'],url=w['url'],rev=w['rev']))
+    out={}
+    for (sid,n),v in nuovi.items():
+        if any(x['punti']!=v[0]['punti'] for x in v):log.append((sid,'2|'+n,'ballottaggio con punteggi diversi su Wikipedia: non ripreso'));continue
+        out.setdefault(sid,{})[n]=v[0]
+    for sid,v in prima.items():
+        for x in v:
+            if sid not in P or not libera(sid,set(x['punti'])):continue
+            k='2|'+x['numero'];sicuro=S.get(sid,{}).get('res',{}).get(k,{}).get('esito')=='verificato'
+            if W is None or sicuro or(cor.get((sid,k)) and x['numero'] not in out.get(sid,{})):out.setdefault(sid,{})[x['numero']]=x
+    return {sid:[v[n] for n in sorted(v)] for sid,v in sorted(out.items())}
+def aggiungi(P,B):
+    """le ipotesi riprese da Wikipedia, con la stessa forma delle righe di Sondax"""
+    N={r['candidat_id']:(r['candidat'],r['parti']) for c in P.values() for g in c.values() for r in g};N['rn-generico']=('Candidato RN (Le Pen o Bardella)','RN')
+    for sid,v in B.items():
+        r0=next(iter(P[sid].values()))[0]
+        for x in v:
+            P[sid]['2',x['numero']]=[dict(r0,tour='2',configuration=x['numero'],configuration_principale='0',echantillon_configuration='',candidat_id=c,candidat=N[c][0],parti=N[c][1],score=f'{s:g}',source='wikipedia',wikipedia_revid=str(x['rev']),url_source=x['url'] or r0['url_source']) for c,s in x['punti'].items()]
+
 def carica_correzioni():
     f=D/'correzioni.csv';out=C.defaultdict(list)
     if f.exists():
@@ -381,7 +427,10 @@ def main():
     P=C.OrderedDict()
     for r in R:P.setdefault(r['sondage_id'],C.OrderedDict()).setdefault((r['tour'],r['configuration']),[]).append(r)
     sf=D/'stato.json';S={} if a.da_zero or not sf.exists() else json.loads(sf.read_text(encoding='utf-8'))
-    ind=indice(sorted({r['terrain_fin'][:4] for r in R}));cor=carica_correzioni();vf=D/'correzioni_valori.json';VAL=json.loads(vf.read_text(encoding='utf-8')) if vf.exists() else {};log=[];righe=[];casi=[]
+    cor=carica_correzioni();log=[];bf=D/'ballottaggi_aggiunti.json';prima=json.loads(bf.read_text(encoding='utf-8')) if bf.exists() else {}
+    W=wikipedia({r['institut'] for r in R});B=ballottaggi_mancanti(P,W,prima,json.loads(sf.read_text(encoding='utf-8')) if sf.exists() else {},cor,log);aggiungi(P,B)
+    ripresi={(sid,'2',x['numero']) for sid,v in B.items() for x in v}
+    ind=indice(sorted({r['terrain_fin'][:4] for r in R}));vf=D/'correzioni_valori.json';VAL=json.loads(vf.read_text(encoding='utf-8')) if vf.exists() else {};righe=[];casi=[]
     for sid,conf in P.items():
         visti={};attivi=C.OrderedDict()
         for k,g in conf.items():
@@ -395,6 +444,7 @@ def main():
         S[sid]=dict(hash=h,res={'|'.join(k):v for k,v in res.items()})
         for k,g in attivi.items():
             v=res[k];ck=(sid,'|'.join(k));g=[dict(r) for r in g];note=[];es=v['esito'];fonte='documento'
+            if (sid,*k) in ripresi:note.append('ripreso da Wikipedia: Sondax non lo riporta');v=dict(v,motivo=(v.get('motivo','')+' (ripreso da Wikipedia: Sondax non lo riporta)').strip())
             if v.get('scambio'):
                 x,y=v['scambio']
                 for r in g:
@@ -431,7 +481,6 @@ def main():
             if es=='esclusa':log.append((sid,'|'.join(k),'esclusa: '+v.get('motivo','')))
             if es=='da controllare':casi.append(dict(id=sid,ipotesi='|'.join(k),istituto=g[0]['institut'],dal=g[0]['terrain_debut'],al=g[0]['terrain_fin'],campione=g[0]['echantillon'],motivo=v.get('motivo',''),punteggi={r['candidat_id']:float(r['score']) for r in g},documenti=v.get('docs',[])))
             for r in g:righe.append(dict(r,_k=k,_b=v.get('base'),stato=es,doc=v.get('doc',''),nota='; '.join(note)))
-    W=wikipedia({r['institut'] for r in R})
     if W is None:print('Wikipedia non raggiungibile o cambiata: confronto lasciato invariato')
     else:
         diff,ab,tot=confronta(righe,W);print(f'Wikipedia: {ab} ipotesi abbinate su {tot} | differenze',dict(C.Counter(x['tipo'] for x in diff)))
@@ -451,6 +500,7 @@ def main():
     with (D/'registro.csv').open('w',newline='',encoding='utf-8') as fo:
         w=csv.writer(fo);w.writerow(['sondage_id','ipotesi','intervento']);w.writerows(log)
     vf.write_text(json.dumps(VAL,indent=1,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
+    bf.write_text(json.dumps(B,indent=1,ensure_ascii=False)+'\n',encoding='utf-8',newline='\n')
     sf.write_text(json.dumps(S,indent=0,ensure_ascii=False,sort_keys=True),encoding='utf-8',newline='\n');(D/'casi.json').write_text(json.dumps(casi,indent=1,ensure_ascii=False),encoding='utf-8',newline='\n')
-    e=C.Counter((r['sondage_id'],r['_k'],r['stato']) for r in righe);print('sondaggi',len(P),'| ipotesi',dict(C.Counter(k[2] for k in e)),'| interventi',len(log),'| casi',len(casi))
+    e=C.Counter((r['sondage_id'],r['_k'],r['stato']) for r in righe);print('sondaggi',len(P),'| ipotesi',dict(C.Counter(k[2] for k in e)),'| interventi',len(log),'| casi',len(casi),'| ballottaggi ripresi da Wikipedia',len(ripresi))
 if __name__=='__main__':main()
