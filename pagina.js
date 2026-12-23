@@ -257,12 +257,26 @@ function novita(J,D,H){
   $('novt').replaceChildren(riga(S.length?S.length==1?'Un nuovo sondaggio:':`${S.length} nuovi sondaggi:`:'Nessun nuovo sondaggio.',S.length?S.join(', ')+'.':''),
     riga('Le probabilità di accedere al ballottaggio:',M.length?M.map(([c,v])=>`${n[c]} da ${su100(v[i])} a ${su100(v.at(-1))} su 100`).join(', ')+'.':'sostanzialmente invariate.'),
     el('p','Una variazione di pochi punti può dipendere semplicemente dalle differenze tra gli istituti che hanno pubblicato nuovi sondaggi.','m'))}
+// un riquadro per ogni mese con una data: sopra i giorni, sotto che cosa succede. I mesi gia' passati spariscono
 function calendario(J){
-  const c=J.calendario,o=$('cal'),T=[...c.tappe,{data:c.primo,quando:gm(c.primo,mese),titolo:'Il primo turno',testo:'I seggi chiudono tra le 19 e le 20. Le prime stime dei risultati sono attese alle 20.'},{data:c.secondo,quando:gm(c.secondo,mese),titolo:'Il ballottaggio',testo:'Si sfidano i due candidati più votati al primo turno.'}].sort((a,b)=>a.data.localeCompare(b.data));
+  const c=J.calendario,o=$('cal'),T=[...c.tappe,{data:c.primo,voto:1,quando:gm(c.primo,mese),titolo:'Il primo turno',testo:'I seggi chiudono tra le 19 e le 20. Le prime stime dei risultati sono attese alle 20.'},{data:c.secondo,voto:1,quando:gm(c.secondo,mese),titolo:'Il ballottaggio',testo:'Si sfidano i due candidati più votati al primo turno.'}].sort((a,b)=>a.data.localeCompare(b.data));
   $('s8').hidden=false;$('caln').textContent=c.ufficiale?'Le date delle elezioni sono ufficiali.':c.nota+' ';if(!c.ufficiale&&c.nota_fonte){const a=el('a','Fonte');a.href=c.nota_fonte;$('caln').append(a)}
-  const oggi=new Date().toISOString().slice(0,10),pros=T.find(t=>t.data>=oggi);
-  o.replaceChildren(...T.map(t=>{const l=el('li',null,t.data<oggi?'fatta':t==pros?'pros':''),d=el('div'),g=Math.round((new Date(t.data)-new Date(oggi))/864e5),q=el('b',t.quando);if(!t.circa||g<0)q.append(el('small',g<0?'Trascorso':g==0?'Oggi':g==1?'Domani':`Tra ${g} giorni`));
-    const p=el('p',t.testo+' ');if(t.fonte){const a=el('a','Fonte');a.href=t.fonte;a.setAttribute('aria-label','Fonte: '+t.titolo);p.append(a)}d.append(el('strong',t.titolo),p);l.append(q,d);return l}))}
+  const oggi=new Date().toISOString().slice(0,10),pros=T.find(t=>t.data>=oggi),tutti=[...new Set(T.map(t=>t.data.slice(0,7)))],vivi=tutti.filter(m=>m>=oggi.slice(0,7)),M=vivi.length?vivi:tutti;
+  const stretto=innerWidth<=560;   // sul telefono le spiegazioni si aprono con un tocco, tranne quella della prossima data
+  const nomeMese=(a,m)=>new Date(Date.UTC(a,m-1,1)).toLocaleDateString('it-IT',{month:'long',timeZone:'UTC'}),tipo=t=>(t.voto?'voto':t.circa?'circa':'')+(t.data<oggi?' fatta':'');
+  o.replaceChildren(...M.map((k,i)=>{
+    const [a,m]=k.split('-').map(Number),s=el('section',null,'card mese'),g=el('div',null,'giorni'),l=el('ol',null,'date'),E=T.filter(t=>t.data.startsWith(k)),nm=nomeMese(a,m);
+    g.setAttribute('aria-hidden','true');g.append(...'LMMGVSD'.split('').map(x=>el('i',x)));
+    const primo=(new Date(Date.UTC(a,m-1,1)).getUTCDay()+6)%7,quanti=new Date(Date.UTC(a,m,0)).getUTCDate(),celle={};
+    for(let d=1;d<=quanti;d++){const id=`${k}-${String(d).padStart(2,'0')}`,t=E.find(t=>t.data==id),b=el('b',String(d),(t?'ev '+tipo(t):'')+(id==oggi?' oggi':''));if(d==1)b.style.gridColumn=primo+1;celle[id]=b;g.append(b)}
+    E.forEach(t=>{const r=el('li',null,tipo(t)+(t==pros?' pros':'')),d=el('div'),n=Math.round((new Date(t.data)-new Date(oggi))/864e5),q=el('small',t.quando),p=el('p',t.testo+' '),h=el('span',String(+t.data.slice(8)),'ev '+tipo(t));h.setAttribute('aria-hidden','true');
+      if(!t.circa||n<0)q.append(' · ',el('em',n<0?'trascorso':n==0?'oggi':n==1?'domani':`tra ${n} giorni`));
+      if(t.fonte){const x=el('a','Fonte');x.href=t.fonte;x.setAttribute('aria-label','Fonte: '+t.titolo);p.append(x)}
+      const v=stretto?el('summary'):d;v.append(q,el('strong',t.titolo));if(stretto){const z=el('details');z.open=t==pros;z.append(v,p);d.append(z)}else d.append(p);r.append(h,d);l.append(r);
+      const acc=v=>()=>{r.classList.toggle('qui',v);celle[t.data].classList.toggle('qui',v)};for(const x of [r,celle[t.data]]){x.addEventListener('pointerenter',acc(true));x.addEventListener('pointerleave',acc(false))}});
+    s.append(el('h3',`${nm[0].toUpperCase()+nm.slice(1)} ${a}`),g,l);
+    if(M[i+1]){const [a2,m2]=M[i+1].split('-').map(Number),v=[];for(let x=a*12+m;x<a2*12+m2-1;x++)v.push(nomeMese(Math.floor(x/12),x%12+1));if(v.length)s.append(el('p',`${/^a/.test(v[0])?'Ad':'A'} ${v.join(' e ')} nessuna scadenza.`,'m vuoti'))}
+    return s}))}
 // «senza correzione»: gli stessi dati della pagina, ma dalla simulazione senza la spinta a Melenchon. Cambia tutto cio' che esce dal modello; media e sondaggi restano
 const passaDi=(v,c)=>v?.find(x=>x.id==c)?.passa||0;
 const conta=(J,k)=>{const Z=J.fase&&J.fase<3&&J.senza?.previsioni?.[k];return!!Z&&passaDi(J.previsioni[k],'melenchon')-passaDi(Z,'melenchon')>=5};   // se la correzione non sposta quasi nulla l'interruttore non serve

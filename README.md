@@ -1,5 +1,5 @@
 # modello-francia
-Sondaggi verificati per le presidenziali francesi del 18 aprile e 2 maggio 2027.
+Sondaggi verificati per le presidenziali francesi dell'11 e 25 aprile 2027.
 
 - `scripts/aggiorna.py`: scarica i dati da Sondax e li confronta con le schede della Commission des sondages o con il rapporto dell'istituto
 - `scripts/avviso.py`: prepara l'avviso con i casi aperti e il testo da incollare in Claude

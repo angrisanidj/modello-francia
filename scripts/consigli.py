@@ -9,6 +9,7 @@ def nome(c):return NOMI.get(c,c.replace('-',' ').title())
 def it(x,d=1):return f'{x:.{d}f}'.replace('.',',')
 def quota(n):return ("l'" if n in(8,11) or 80<=n<90 else 'il ')+f'{n}%'
 def giorno(d):return f"{d.day} {'gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre'.split()[d.month-1]}"
+def con(p,d):return ({'al':"all'",'del':"dell'",'il':"l'"}[p] if d.day in(8,11) else p+' ')+giorno(d)   # il 25 aprile, l'11 aprile
 
 def consiglia(oggi,ver,F1,F2,evo,test,fase,tar=None):
     """[dict(livello, titolo, perche, proposta)]"""
@@ -55,10 +56,10 @@ def consiglia(oggi,ver,F1,F2,evo,test,fase,tar=None):
     if M.CANDIDATO_RN=='bardella':
         if M.rn_misurato(P,oggi)!='bardella':ag('attenzione','Bardella è ancora ricavato da Le Pen',f'Servono {M.DIRETTI} sondaggi su di lui negli ultimi 60 giorni, ora sono {sum((oggi-x).days<=60 for x in b)}.','Nessuna modifica: il passaggio ai sondaggi diretti è automatico.')
     elif nb>=2:ag('attenzione','Bardella è di nuovo sondato',f'{nb} sondaggi negli ultimi 30 giorni.',"Se Le Pen è esclusa o si ritira, scrivere \"candidato_rn\": \"bardella\" in dati/fase.json: il modello passa a lui, e ai sondaggi diretti appena sono abbastanza.")
-    elif b and (oggi-max(b)).days>60:ag('attenzione','Bardella è ricavato, non misurato',f"L'ultimo sondaggio con Bardella al primo turno è del {giorno(max(b))}: i suoi numeri vengono da Le Pen più una differenza misurata allora.",'Nessuna modifica possibile senza sondaggi nuovi. Va scritto accanto ai suoi numeri.')
+    elif b and (oggi-max(b)).days>60:ag('attenzione','Bardella è ricavato, non misurato',f"L'ultimo sondaggio con Bardella al primo turno è {con('del',max(b))}: i suoi numeri vengono da Le Pen più una differenza misurata allora.",'Nessuna modifica possibile senza sondaggi nuovi. Va scritto accanto ai suoi numeri.')
     # 4b. scenari che i sondaggi nuovi non provano piu'
     f=M.fermi(P,oggi)
-    if f:ag('intervento','Scenari fermi: '+', '.join(SCENARI.get(k,k) for k in f),'I sondaggi nuovi non provano più queste liste di candidati, quindi i loro numeri non si aggiornano. '+'; '.join(f"{SCENARI.get(k,k)}: ultimo sondaggio usato del {giorno(dt.date.fromisoformat(u))}" if u else SCENARI.get(k,k)+': nessun sondaggio' for k,u in f.items())+'.','Togliere chi si è ritirato dagli scenari in testa a media.py. La pagina intanto lo segnala.')
+    if f:ag('intervento','Scenari fermi: '+', '.join(SCENARI.get(k,k) for k in f),'I sondaggi nuovi non provano più queste liste di candidati, quindi i loro numeri non si aggiornano. '+'; '.join(f"{SCENARI.get(k,k)}: ultimo sondaggio usato {con('del',dt.date.fromisoformat(u))}" if u else SCENARI.get(k,k)+': nessun sondaggio' for k,u in f.items())+'.','Togliere chi si è ritirato dagli scenari in testa a media.py. La pagina intanto lo segnala.')
     # 5. coppie importanti senza sondaggi recenti
     cop=C.defaultdict(set);al={}
     for r in csv.DictReader((M.D/'sondaggi.csv').open(encoding='utf-8')):
@@ -67,7 +68,7 @@ def consiglia(oggi,ver,F1,F2,evo,test,fase,tar=None):
     for r in F2:
         if r[0]==fase.get('riferimento','ampia') and r[1]==M.CANDIDATO_RN and float(r[5])>=4:
             u=vis.get(frozenset(r[3:5]))
-            if not u or (oggi-u).days>45:ag('attenzione',f'Ballottaggio {nome(r[3])}-{nome(r[4])} poco coperto',f"Ha il {float(r[5]):.0f}% di probabilità, ma "+(f"l'ultimo sondaggio è del {giorno(u)}." if u else 'nessun istituto lo ha mai sondato.'),'Margini già allargati: basta aspettare sondaggi nuovi.')
+            if not u or (oggi-u).days>45:ag('attenzione',f'Ballottaggio {nome(r[3])}-{nome(r[4])} poco coperto',f"Ha il {float(r[5]):.0f}% di probabilità, ma "+(f"l'ultimo sondaggio è {con('del',u)}." if u else 'nessun istituto lo ha mai sondato.'),'Margini già allargati: basta aspettare sondaggi nuovi.')
     # 6. salti improvvisi
     k=fase.get('riferimento','ampia');date=sorted({r[2] for r in evo if r[0]==k});prima=[d for d in date if 5<=(oggi-dt.date.fromisoformat(d)).days<=10]
     if prima:
@@ -77,7 +78,7 @@ def consiglia(oggi,ver,F1,F2,evo,test,fase,tar=None):
     # 7. dati
     att={r['sondage_id']:r for r in csv.DictReader((M.D/'sondaggi.csv').open(encoding='utf-8')) if r['stato'] not in('verificato','esclusa') and (oggi-dt.date.fromisoformat(r['terrain_fin'])).days>14}
     if att:ag('attenzione',('Un sondaggio aspetta' if len(att)==1 else f'{len(att)} sondaggi aspettano')+' una verifica da più di due settimane',', '.join(sorted(att)),'Guardare il messaggio dei casi aperti su GitHub: finché la verifica manca, il modello non li usa.')
-    if P and (oggi-P[-1]['al']).days>14:ag('intervento','Nessun sondaggio verificato da più di due settimane',f"L'ultimo è del {giorno(P[-1]['al'])}.",'Controllare che la raccolta su GitHub funzioni.')
+    if P and (oggi-P[-1]['al']).days>14:ag('intervento','Nessun sondaggio verificato da più di due settimane',f"L'ultimo è {con('del',P[-1]['al'])}.",'Controllare che la raccolta su GitHub funzioni.')
     # 8. calendario
     g=(S.VOTO27-oggi).days
     if 0<g<=45 and not fase.get('lista_ufficiale'):ag('intervento','Serve la lista ufficiale dei candidati',f'Mancano {g} giorni al voto.','Appena il Consiglio costituzionale la pubblica: lasciare un solo scenario in media.py e mettere lista_ufficiale a true in dati/fase.json.')

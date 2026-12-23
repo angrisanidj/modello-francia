@@ -13,8 +13,10 @@ const num=(x,d=1)=>Number(x).toLocaleString('it-IT',{minimumFractionDigits:d,max
 const gm=(d,o={day:'numeric',month:'short'})=>new Date(d+'T12:00').toLocaleDateString('it-IT',o).replace(/^1 /,'1º '),lungo=d=>gm(d,{day:'numeric',month:'long',year:'numeric'});
 const pre=(p,d)=>/^(8|11) /.test(d)?({al:"all’",dal:"dall’",Dal:"Dall’",del:"dell’",il:"l’"})[p]+d:p+' '+d;        // al 7, all'8
 const pct=x=>x<1?'<1%':x>99?'>99%':Math.round(x)+'%';
-// le date del voto stanno in dati/calendario.json: qui si riscrivono quelle dei testi
-const dateVoto=c=>c&&document.querySelectorAll('[data-cal]').forEach(e=>e.textContent=gm(c[e.dataset.cal],e.dataset.cal=='primo'?{day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'long'}));
+// le date del voto stanno in dati/calendario.json: qui si riscrivono quelle dei testi, con l'articolo che le precede (il 25, l'11)
+const dateVoto=c=>c&&document.querySelectorAll('[data-cal]').forEach(e=>{
+  const d=e.textContent=gm(c[e.dataset.cal],e.dataset.cal=='primo'?{day:'numeric',month:'long',year:'numeric'}:{day:'numeric',month:'long'}),p=e.previousSibling;
+  if(p?.nodeType==3)p.data=p.data.replace(/(del |dell’|il |l’)$/,x=>pre(x[0]=='d'?'del':'il',d).slice(0,-d.length))});
 const larga=box=>Math.max(260,Math.min(1080,box.clientWidth||880));
 function tabella(box,testa,righe,classe){
   const t=el('table',null,classe),h=el('tr');testa.forEach(x=>h.append(el('th',x)));const a=el('thead');a.append(h);

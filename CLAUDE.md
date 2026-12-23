@@ -4,7 +4,7 @@ Modello previsionale per le elezioni francesi 2027. Autore: Daniele Angrisani. T
 ## Stato
 - Pronto: raccolta e verifica dei sondaggi (`scripts/`, `.github/workflows/sondaggi.yml`), controllo incrociato con Wikipedia (punto 1: in `aggiorna.py`, differenze in `dati/wikipedia.csv`), media del primo turno con effetto istituto (punto 2: `scripts/media.py`, 4 scenari con Le Pen o Bardella; riferimento: `ampia`), simulazione del primo turno e coppie al ballottaggio (punto 3: `scripts/simula.py`, tarata sugli errori delle presidenziali 2002-2022 raccolti da `scripts/storico.py`), secondo turno (punto 4: `scripts/secondo.py`, usato da `simula.py`), test retrospettivo delle presidenziali (punto 5: `simula.py --taratura`), pagina pubblica a fasi (`index.html`, `pagina.js`, `pagina.css`; parti comuni al pannello in `comune.js` e `comune.css`) e pannello riservato cifrato (`riservato/`), entrambi alimentati da `scripts/pubblica.py`.
 - Sospeso (scelta di Daniele, 17 dicembre 2026): 7) modulo legislative (577 collegi), con il suo test sul 2024. Non c'e' una data: l'Assemblea scade nel 2029 e si voterebbe prima solo con uno scioglimento, 20-40 giorni dopo il decreto. Riprenderlo quando c'e' una data.
-- Prossimo, gia' deciso da Daniele (17 dicembre 2026), da fare prima del 18 aprile 2027: recupero automatico del risultato del primo turno e seconda pagina sui risultati, sul modello di quella della Spagna.
+- Prossimo, gia' deciso da Daniele (17 dicembre 2026), da fare prima dell'11 aprile 2027: recupero automatico del risultato del primo turno e seconda pagina sui risultati, sul modello di quella della Spagna.
 
 ## Regole sui dati
 - Sondax segnala, la scheda della Commission des sondages (o il rapporto dell'istituto) decide. L'accordo tra Sondax e Wikipedia non e' una prova: il primo deriva dalla seconda.
@@ -69,7 +69,9 @@ Modello previsionale per le elezioni francesi 2027. Autore: Daniele Angrisani. T
 - Segnali e confronti nel tempo valgono solo tra previsioni con la stessa lista di candidati (`offerte` nell'archivio). `storia` in `pubblico.json` si ricostruisce da sola se cambiano gli scenari.
 
 ## Calendario
-- Le date del voto stanno solo in `dati/calendario.json`: le leggono `simula.py`, il pannello, il flusso e le pagine (`data-cal` nei testi). Al 17 dicembre 2026 non sono ufficiali: l'alternativa e' 11 e 25 aprile. Con il decreto (entro il 7 febbraio 2027) mettere `ufficiale: true`, aggiornare le date se servono e rivedere le `tappe` (quelle su Le Pen comprese), ognuna con la sua fonte.
+- Le date del voto stanno solo in `dati/calendario.json`: le leggono `simula.py`, il pannello, il flusso e le pagine (`data-cal` nei testi). Il 23 dicembre 2026 l'Eliseo ha anticipato il voto di una settimana: 11 e 25 aprile 2027 (prima 18 aprile e 2 maggio); manca il decreto. Con il decreto (entro il 31 gennaio 2027) mettere `ufficiale: true` e rivedere le `tappe` (quelle su Le Pen comprese), ognuna con la sua fonte. Le date precise scritte in questo file prima del 23 dicembre e legate alla distanza dal voto (tendenza dal 18 febbraio, esempi della prova) si anticipano di sette giorni: il codice le calcola da solo.
+- «Le date da ricordare» (`#s8`, `calendario` in `pagina.js`, 23 dicembre 2026, richiesta di Daniele): un riquadro per ogni mese con delle date, griglia dei giorni sopra e scadenze sotto con lo stesso cerchio numerato: blu le scadenze, bianco i giorni del voto, tratteggiato le date approssimative (`circa`). I mesi passati spariscono; quelli senza date in mezzo sono nominati in una riga. Fino a 560 px le spiegazioni si aprono con un tocco, la prossima e' gia' aperta.
+- Davanti a una data serve l'articolo giusto (l'11, il 25): `pre` in `comune.js`, `con` in `consigli.py`; `dateVoto` corregge da solo quello prima di `data-cal`.
 - Dalle 20 francesi del giorno del voto la pagina sospende da sola la previsione, anche se il flusso non e' ancora passato.
 
 ## Pagina e immagini

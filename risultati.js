@@ -90,7 +90,7 @@ function kpi(){
 // ---------- voto nazionale ----------
 function nazionale(){
   const u=tur().ufficiale,r=u.riga,n=nv(r),ord=[...Array(n).keys()].sort((a,b)=>r[5+b]-r[5+a]);
-  $('tnaz').textContent=`Il voto nazionale, ${T?'ballottaggio':'primo turno'} del ${giorno(E.date[T])}`;
+  $('tnaz').textContent=`Il voto nazionale, ${T?'ballottaggio':'primo turno'} ${pre('del',giorno(E.date[T]))}`;
   $('snaz').textContent=T?'I due candidati più votati al primo turno si sfidano al ballottaggio, due settimane dopo.':`${quanti(n,'candidato','candidati')}. Se nessuno supera la metà dei voti validi, i primi due vanno al ballottaggio.`;
   $('t3naz').textContent='Risultato ufficiale';
   const f=$('fnaz');f.replaceChildren('Tutta la Francia, con l’oltremare e l’estero. Fonte: ',Object.assign(el('a','Consiglio costituzionale'),{href:u.url,target:'_blank',rel:'noopener'}));
@@ -104,7 +104,7 @@ function nazionale(){
   c.replaceChildren(riga('Iscritti',mil(r[0])),riga('Votanti',mil(r[1]),num(affl(r),2)+'%'),
     r[2]==null?riga('Bianche e nulle',mil(r[3]),num(100*r[3]/r[1],2)+'% dei votanti'):riga('Bianche',mil(r[2]),num(100*r[2]/r[1],2)+'% dei votanti'),
     ...(r[2]==null?[]:[riga('Nulle',mil(r[3]),num(100*r[3]/r[1],2)+'% dei votanti')]),riga('Voti validi',mil(r[4])));
-  esporta('inaz',`presidenziali-${tag()}`,`Presidenziali ${qui()}`,()=>immagineR(`Presidenziali ${qui()}`,`Risultato ufficiale del ${giorno(E.date[T])} · affluenza ${num(affl(r),1)}%`,[['',barreSvg(ord,r)]]));
+  esporta('inaz',`presidenziali-${tag()}`,`Presidenziali ${qui()}`,()=>immagineR(`Presidenziali ${qui()}`,`Risultato ufficiale ${pre('del',giorno(E.date[T]))} · affluenza ${num(affl(r),1)}%`,[['',barreSvg(ord,r)]]));
 }
 function barreSvg(ord,r){   // le barre nazionali in SVG, per l'immagine da salvare
   const h=34,W=900,s=sv('svg',{viewBox:`0 0 ${W} ${ord.length*h+4}`,width:W,height:ord.length*h+4});

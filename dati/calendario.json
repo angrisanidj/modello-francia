@@ -1,16 +1,16 @@
 {
- "primo": "2027-04-18",
- "secondo": "2027-05-02",
+ "primo": "2027-04-11",
+ "secondo": "2027-04-25",
  "ufficiale": false,
- "nota": "Il calendario riportato di seguito si basa sulle date stabilite a luglio. Il governo sta valutando la possibilità di anticipare le elezioni di una settimana, all’11 e al 25 aprile. In questo caso cambierebbero anche le altre scadenze. I partiti, consultati il 15 dicembre, hanno espresso posizioni divergenti.",
- "nota_fonte": "https://www.franceinfo.fr/elections/vers-de-nouvelles-dates-pour-la-presidentielle-on-vous-explique-pourquoi-les-partis-recus-ce-mardi-par-laurent-nunez-sont-divises-sur-le-calendrier_8328471.html",
+ "nota": "Il 23 dicembre l’Eliseo ha anticipato le elezioni di una settimana: si voterà l’11 e il 25 aprile, non più il 18 aprile e il 2 maggio. Manca ancora il decreto che convoca gli elettori.",
+ "nota_fonte": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-les-dates-de-l-election-avancees-d-une-semaine-suivez-les-reactions-politiques_8341616.html",
  "tappe": [
   {
-   "data": "2027-02-07",
-   "quando": "Entro il 7 febbraio",
+   "data": "2027-01-31",
+   "quando": "Entro il 31 gennaio",
    "titolo": "Il decreto di convocazione degli elettori",
    "testo": "Il decreto rende ufficiali le date delle elezioni. Da quel momento gli amministratori e i rappresentanti eletti autorizzati a sostenere una candidatura ricevono il modulo necessario e possono trasmettere la propria firma al Consiglio costituzionale.",
-   "fonte": "https://blog.landot-avocats.net/2026/11/30/parrainages-2027-la-chasse-aux-500-signatures-est-ouverte-ou-presque-2/"
+   "fonte": "https://www.francemag.fr/article/4513/presidentielle-2027-dates-deux-tours-officiellement-avancees-voici-francais-voteront"
   },
   {
    "data": "2027-03-04",
@@ -20,25 +20,25 @@
    "fonte": "https://www.leclubdesjuristes.com/en-bref/presidentielle-2027-la-cour-de-cassation-rejette-les-onze-qpc-de-marine-le-pen-19121/"
   },
   {
-   "data": "2027-03-12",
-   "quando": "12 marzo",
+   "data": "2027-03-05",
+   "quando": "5 marzo",
    "titolo": "Scadenza per la raccolta delle 500 firme",
    "testo": "Per presentarsi alle elezioni presidenziali occorre ottenere il sostegno di almeno 500 rappresentanti eletti, tra cui sindaci e parlamentari. Le firme devono pervenire entro le ore 18.",
-   "fonte": "https://blog.landot-avocats.net/2026/11/30/parrainages-2027-la-chasse-aux-500-signatures-est-ouverte-ou-presque-2/"
+   "fonte": "https://www.franceinfo.fr/elections/direct-presidentielle-2027-les-dates-de-l-election-avancees-d-une-semaine-suivez-les-reactions-politiques_8341616.html"
   },
   {
-   "data": "2027-03-26",
-   "quando": "Entro il 26 marzo",
+   "data": "2027-03-19",
+   "quando": "Entro il 19 marzo",
    "titolo": "La pubblicazione della lista ufficiale dei candidati",
    "testo": "Spetta al Consiglio costituzionale stabilire l’elenco dei candidati ammessi alle elezioni e pronunciarsi anche sull’ammissibilità della candidatura di Marine Le Pen.",
    "fonte": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-calendrier-judiciaire-de-marine-le-pen-laisse-au-conseil-constitutionnel-le-soin-de-trancher-la-question-de-son-ineligibilite"
   },
   {
-   "data": "2027-04-05",
+   "data": "2027-04-01",
    "circa": true,
-   "quando": "Inizio aprile",
+   "quando": "Intorno al 1° aprile",
    "titolo": "La decisione della Cassazione",
-   "testo": "La pronuncia è attesa circa un mese dopo l’udienza, quando la lista ufficiale dei candidati dovrebbe essere già stata pubblicata.",
+   "testo": "La pronuncia è attesa circa quattro settimane dopo l’udienza: una decina di giorni prima del voto e con la lista ufficiale dei candidati già pubblicata.",
    "fonte": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-calendrier-judiciaire-de-marine-le-pen-laisse-au-conseil-constitutionnel-le-soin-de-trancher-la-question-de-son-ineligibilite"
   }
  ]

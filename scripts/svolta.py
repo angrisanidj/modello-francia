@@ -58,8 +58,8 @@ def prompt(oggi,giorni,F1,F2,evo,ver,ball,avvisi,cons,tar,test,rif,scenario,nome
     av='\n'.join(f"- {a['titolo']}. {a['testo']}" for a in avvisi) or '- Nessun segnale attivo: dimmi comunque se nei dati vedi qualcosa che il modello non sta cogliendo.'
     return f"""Sei un analista elettorale esperto di sondaggi francesi e di modelli previsionali. Devi dirmi se sta succedendo qualcosa che il mio modello non coglie, e proporre una soluzione. Rispondi in italiano, in modo chiaro e senza gergo.
 
-# Situazione al {giorno(oggi)} {oggi.year}
-Presidenziali francesi: primo turno il {giorno(SI.VOTO27)} {SI.VOTO27.year} (mancano {giorni} giorni), ballottaggio il {giorno(SI.BALL27)}.
+# Situazione, {giorno(oggi)} {oggi.year}
+Presidenziali francesi: primo turno {giorno(SI.VOTO27)} {SI.VOTO27.year} (mancano {giorni} giorni), ballottaggio {giorno(SI.BALL27)}.
 Scenario di riferimento: «{scenario}», con {nome(M.CANDIDATO_RN)} per il Rassemblement National.
 
 # Segnali di svolta
