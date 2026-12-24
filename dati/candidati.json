@@ -109,7 +109,7 @@
    "programma_stato": "parziale",
    "temi": {
     "lavoro": {
-     "t": "Introdurre una componente pensionistica a capitalizzazione, obbligatoria e individuale. Lasciare ai lavoratori la scelta dell’età pensionabile, sulla base dei contributi versati.",
+     "t": "Introdurre una componente pensionistica a capitalizzazione, obbligatoria e individuale. Lasciare ai lavoratori la scelta dell’età pensionabile, sulla base dei contributi versati. Il sito del suo partito, secondo Les Echos, prevede invece un’età legale di 65 anni per tutti.",
      "u": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
      "d": "2026-12-14"
     },
@@ -353,7 +353,11 @@
      "u": "https://www.rts.ch/info/monde/2026/article/presidentielle-francaise-eric-zemmour-annonce-sa-candidature-29412325.html",
      "d": "2026-11-10"
     },
-    "europa": null
+    "europa": {
+     "t": "Porre fine a ogni forma di sostegno all’Ucraina e puntare sulla diplomazia per arrivare alla pace.",
+     "u": "https://www.publicsenat.fr/actualites/international/aide-a-lukraine-que-proposent-les-candidats-a-la-presidentielle",
+     "d": "2026-11-16"
+    }
    },
    "rivisto": "2026-12-17"
   },
@@ -508,9 +512,9 @@
     },
     "sicurezza": null,
     "europa": {
-     "t": "Non ha presentato misure precise. Ha dichiarato di non voler più destinare all’Ucraina risorse finanziarie di cui, a suo giudizio, la Francia non dispone, senza chiarire se intenda ridurre gli aiuti.",
-     "u": "https://fr.news.yahoo.com/semaine-horribilis-teddy-riner-douloureux-130129554.html",
-     "d": "2026-11-29"
+     "t": "Non ha presentato misure precise. A novembre ha chiesto di smettere di dare all’Ucraina denaro che, a suo giudizio, la Francia non ha; il 10 dicembre ha scritto di voler «continuare ad accompagnare» il Paese, senza precisare con quali mezzi.",
+     "u": "https://entrevue.fr/politique/presidentielle-2027/ukraine-teddy-riner-veut-continuer-daccompagner-kiev-et-reprend-son-hashtag/",
+     "d": "2026-12-11"
     }
    },
    "rivisto": "2026-12-17"

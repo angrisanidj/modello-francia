@@ -23,7 +23,7 @@ function griglie(P,C){
     clearTimeout(attesa);const c=C.find(x=>x.id==b.dataset.c),d=P.temi.flatMap(t=>t.domande).find(x=>x.q==b.dataset.q),r=P.risposte[c.id]?.[d.q];
     const n=[el('strong',c.nome),el('div',d.testo,'m'),el('div',r?ESITO[r.r]:'Non si esprime','es '+(r?.r||'nd'))];
     if(r){const q=el('q',r.cit);q.lang=r.lingua||'fr';n.push(q);if(r.it){const t=el('p',null,'tr');t.append(el('span','Traduzione: ','m'),el('q',r.it));n.push(t)}if(r.nota)n.push(el('p',r.nota));const f=el('p','Fonte: ','m');f.append(ext(sito(r.url),r.url),', '+quando(r.data));n.push(f)}
-    else n.push(el('p',`Non abbiamo trovato una posizione esplicita in programmi, siti della campagna, interviste o risposte scritte dal ${lungo(P.dal)}.`));
+    else n.push(el('p',`Non abbiamo trovato una posizione esplicita in programmi, siti e materiali della campagna, interviste o risposte scritte dal ${lungo(P.dal)}.`));
     tip.replaceChildren(...n);tip.hidden=false;box.querySelectorAll('.pos[aria-expanded=true]').forEach(x=>x.setAttribute('aria-expanded','false'));b.setAttribute('aria-expanded','true');
     const g=box.getBoundingClientRect(),q=b.getBoundingClientRect(),w=tip.offsetWidth;
     tip.style.left=Math.max(8,Math.min(g.width-w-8,q.left-g.left+q.width/2-w/2))+'px';
@@ -227,7 +227,7 @@ async function immagineGriglia(P,C,T){
     for(let i=p.length-3;i>2;i--){if(x.measureText(p.slice(0,i)+'-').width>w)continue;if(!k)k=i;if((voc(p[i-1])&&!voc(p[i])&&voc(p[i+1]))||(!voc(p[i-1])&&p[i-1]==p[i])){k=i;break}}
     return k?[p.slice(0,k)+'-',...spezza(p.slice(k),f,w)]:[p]};
   const capo=(t,f,w)=>{if(t.includes('\n'))return t.split('\n');x.font=f;const r=[];t.split(' ').flatMap(p=>n>6?spezza(p,f,w):[p]).forEach(p=>{const u=r.at(-1);if(u!=null&&!u.endsWith('-')&&x.measureText(u+' '+p).width<=w)r[r.length-1]=u+' '+p;else r.push(p)});return r};
-  const ff=`400 21px ${SANS}`,fr=righe(`${C[0]==TU?'La prima riga riporta le mie risposte al test «Con chi sono più d’accordo». ':''}Posizioni dichiarate dal ${lungo(P.dal)} in programmi, siti della campagna, interviste e risposte scritte. Ogni posizione ha la sua fonte, nella pagina dei candidati. Aggiornato ${pre('al',lungo(P.aggiornato))}.`,ff,W-2*M),yf=H-112-(fr.length-1)*28;
+  const ff=`400 21px ${SANS}`,fr=righe(`${C[0]==TU?'La prima riga riporta le mie risposte al test «Con chi sono più d’accordo». ':''}Posizioni dichiarate dal ${lungo(P.dal)} in programmi, siti e materiali della campagna, interviste e risposte scritte. Ogni posizione ha la sua fonte, nella pagina dei candidati. Aggiornato ${pre('al',lungo(P.aggiornato))}.`,ff,W-2*M),yf=H-112-(fr.length-1)*28;
   const X0=M+262,X1=W-M,w=(X1-X0)/n,y0=262,hT=118,h=(yf-46-y0-hT)/C.length,fh=`600 ${n>6?17:19}px ${SANS}`;
   Q.forEach((d,i)=>{const cx=X0+w*i+w/2,r=capo(d.breve,fh,w-10),g=n>6?17:19;x.font=fh;const k=Math.min(1,(w-4)/Math.max(...r.map(l=>x.measureText(l).width))),fc=`600 ${Math.max(14,Math.floor(g*k))}px ${SANS}`;
     r.forEach((l,j)=>scrivi(l,cx,y0+hT-14-(r.length-1-j)*(n>6?20:22),fc,V.fg,'center'))});
