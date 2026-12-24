@@ -203,7 +203,7 @@ N=1000000;N_STORIA=200000;QUOTA_PROVA=4                                         
 MARGINE=(0,2.5,16);QUOTA=(50,2,15)                                                # centro, larghezza e numero di barre per parte
 PASSI=tuple(range(-10,11));LARGHEZZE=(60,100,140,180);PASSI3=tuple(x/2 for x in range(-12,13))   # comandi della pagina: punti spostati, ampiezza dell'errore in %
 # pulsanti «Come…»: per ogni posto, in ordine di preferenza; il primo con uno scarto nel verso giusto, di almeno 2 punti e dentro il cursore. Lontano dal voto Melenchon e Pecresse 2022 escono dal cursore
-ESEMPI=((1,((2002,'le-pen','Le Pen nel 2002'),)),(1,((2022,'melenchon','Mélenchon nel 2022'),(2017,'macron','Macron nel 2017'))),
+ESEMPI=((1,((2002,'le-pen','Jean-Marie Le Pen nel 2002'),)),(1,((2022,'melenchon','Mélenchon nel 2022'),(2017,'macron','Macron nel 2017'))),
         (-1,((2002,'jospin','Jospin nel 2002'),)),(-1,((2022,'pecresse','Pécresse nel 2022'),(2017,'fillon','Fillon nel 2017'))))
 def esempi(giorni):
     """quanto si sono mossi davvero, da questa distanza al voto, alcuni candidati del passato: [(testo, punti)]"""

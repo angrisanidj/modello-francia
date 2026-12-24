@@ -42,7 +42,7 @@ const ridisegna=(box,...n)=>{const a=[...box.querySelectorAll('details')].map(d=
 // istogramma delle simulazioni. v: percentuali per barra, meta' per lato; la riga sta al centro.
 // sx e dx: {nome,n,sotto,colore}; tacca(i): etichetta del bordo i; dice(i): descrizione della barra i
 function istogramma(v,sx,dx,{tacca,dice,centro,sotto,ogni=5,W=340,titolo,alto=96}){
-  const B=sotto?42:24,T=8,k=v.length,c=k/2,a=Math.max(...v),w=W/k,x=i=>i*w,s=sv('svg',{viewBox:`0 0 ${W} ${alto+T+B}`,role:'img','aria-label':[sx,dx].map(q=>`${q.nome}: ${q.n} simulazioni su 100`).join('; ')}),g=el('div',null,'g'),d=el('div'),e=el('div',null,'esiti');
+  const B=sotto?42:24,T=8,k=v.length,c=k/2,a=Math.max(...v),w=W/k,x=i=>i*w,s=sv('svg',{viewBox:`0 0 ${W} ${alto+T+B}`,role:'img','aria-label':[sx,dx].map(q=>`${q.nome}: ${quanti(q.n,'simulazione','simulazioni')} su 100`).join('; ')}),g=el('div',null,'g'),d=el('div'),e=el('div',null,'esiti');
   [sx,dx].forEach(q=>{const b=el('div'),h=el('span',q.nome,'ch'),n=el('strong',q.n),r=el('small','su 100');h.style.setProperty('--c',q.colore);n.append(r);b.append(h,el('br'),n,el('span',q.sotto,'m'));e.append(b)});
   v.forEach((p,i)=>{const h=p/a*alto;if(p>0)s.append(sv('rect',{x:x(i)+.75,y:T+alto-Math.max(h,1),width:w-1.5,height:Math.max(h,1),fill:(i<c?sx:dx).colore}))});
   s.append(sv('line',{x1:0,x2:W,y1:T+alto,y2:T+alto,stroke:'var(--line)'}),sv('line',{x1:W/2,x2:W/2,y1:0,y2:T+alto+5,stroke:'var(--fg)','stroke-width':1.5}));
@@ -62,9 +62,9 @@ function volti(box,righe){const b=el('div',null,'b volti');righe.forEach(([id,n,
 const quanti=(n,uno,molti)=>`${n} ${n=='1'?uno:molti}`;                              // anche '1' scritto come testo
 const su100=x=>x<1?'<1':x>99?'>99':String(Math.round(x));
 // un candidato: di quanto supera, o manca, la soglia per il ballottaggio
-function isMargine(nome,id,passa,v){const p=Math.round(passa);return istogramma(v,{nome:'Eliminato',n:passa<1?'>99':passa>99?'<1':String(100-p),sotto:'simulazioni',colore:'var(--no)'},{nome:'Al ballottaggio',n:su100(passa),sotto:'simulazioni',colore:`var(${COL[id]||'--alt'})`},{titolo:chi(id,nome),ogni:4,centro:'0',sotto:'Soglia di qualificazione',tacca:i=>i%32?`${i>16?'+':'−'}${Math.abs(i-16)*2.5}`:'oltre',dice:i=>{const d=i<16?15-i:i-16;return(d==15?'oltre 37,5':`${num(d*2.5)}–${num(d*2.5+2.5)}`)+` punti ${i<16?'sotto':'sopra'} la soglia per il ballottaggio`}})}
+function isMargine(nome,id,passa,v){const p=Math.round(passa);return istogramma(v,{nome:'Resta fuori',n:passa<1?'>99':passa>99?'<1':String(100-p),sotto:'simulazioni',colore:'var(--no)'},{nome:'Al ballottaggio',n:su100(passa),sotto:'simulazioni',colore:`var(${COL[id]||'--alt'})`},{titolo:chi(id,nome),ogni:4,centro:'0',sotto:'Soglia di qualificazione',tacca:i=>i%32?`${i>16?'+':'−'}${Math.abs(i-16)*2.5}`:'oltre',dice:i=>{const d=i<16?15-i:i-16;return(d==15?'oltre 37,5':`${num(d*2.5)}–${num(d*2.5+2.5)}`)+` punti ${i<16?'sotto':'sopra'} la soglia per il ballottaggio`}})}
 // ballottaggio: quota di a; a sinistra le simulazioni vinte da a, come in una sfida a due
-function isSfida(a,b,ca,cb,vinceA,v,W=340){const r=[...v].reverse(),q=i=>80-i*2;return istogramma(r,{nome:a,n:su100(vinceA),sotto:'simulazioni vinte',colore:`var(${ca})`},{nome:b,n:vinceA<1?'>99':vinceA>99?'<1':String(100-Math.round(vinceA)),sotto:'simulazioni vinte',colore:`var(${cb})`},{W,centro:'50',tacca:i=>i<15?q(i):100-q(i),dice:i=>i<15?`${a} tra ${q(i)-2} e ${q(i)}%${i==0?' o più':''}`:`${b} tra ${100-q(i)} e ${102-q(i)}%${i==29?' o più':''}`})}
+function isSfida(a,b,ca,cb,vinceA,v,W=340){const r=[...v].reverse(),q=i=>80-i*2;return istogramma(r,{nome:a,n:su100(vinceA),sotto:'simulazioni vinte',colore:`var(${ca})`},{nome:b,n:vinceA<1?'>99':vinceA>99?'<1':String(100-Math.round(vinceA)),sotto:'simulazioni vinte',colore:`var(${cb})`},{W,centro:'50',tacca:i=>i<15?q(i):100-q(i),dice:i=>i<15?i==0?`${a} con almeno il ${q(i)-2}%`:`${a} tra ${q(i)-2} e ${q(i)}%`:i==29?`${b} con almeno il ${100-q(i)}%`:`${b} tra ${100-q(i)} e ${102-q(i)}%`})}
 
 // linee nel tempo: serie {id:[valori]}; nomi in fondo alle linee, legenda e tabella
 function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia}={}){
@@ -102,8 +102,8 @@ function linee(box,date,serie,nomi,{max,min=0,dec=1,punti,scelti,cambia}={}){
 // forchette: righe {nome,min90,min50,mediana,max50,max90,nota}
 function forchette(box,righe,{min=0,max,riga,passo=10,segno}={}){
   const W=larga(box),L=112,R=16,P=34,H=righe.length*P+26;max??=Math.ceil(Math.max(...righe.map(r=>r.max90))/10)*10;
-  const x=v=>L+(v-min)/(max-min)*(W-L-R),s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Forchette di previsione. I valori sono nella tabella.'}),g=el('div',null,'g');
-  for(let v=min;v<=max;v+=passo)s.append(sv('line',{x1:x(v),x2:x(v),y1:0,y2:H-22,stroke:'var(--line)'}),sv('text',{x:x(v),y:H-6,'text-anchor':'middle'},(segno&&v>0?'+':'')+v));
+  const x=v=>L+(v-min)/(max-min)*(W-L-R),s=sv('svg',{viewBox:`0 0 ${W} ${H}`,role:'img','aria-label':'Intervalli di incertezza. I valori sono nella tabella.'}),g=el('div',null,'g');
+  for(let v=min;v<=max;v+=passo)s.append(sv('line',{x1:x(v),x2:x(v),y1:0,y2:H-22,stroke:'var(--line)'}),sv('text',{x:x(v),y:H-6,'text-anchor':'middle'},(segno&&v>0?'+':v<0?'−':'')+Math.abs(v)));
   if(riga!=null)s.append(sv('line',{x1:x(riga),x2:x(riga),y1:0,y2:H-22,stroke:'var(--mut)','stroke-width':1.5,'stroke-dasharray':'6 4'}));
   righe.forEach((r,i)=>{
     const y=i*P+P/2;s.append(sv('text',{x:0,y:y+4,class:'n'},r.nome),sv('line',{x1:x(r.min90),x2:x(r.max90),y1:y,y2:y,stroke:'var(--bar)','stroke-width':3,'stroke-linecap':'round',opacity:r.spento?.45:.9}));
@@ -118,7 +118,7 @@ function forchette(box,righe,{min=0,max,riga,passo=10,segno}={}){
 const STATO={};
 // senza: i numeri vengono dalla simulazione senza correzione, e i testi non devono chiamarla previsione
 function allaProva(box,P,k,n,misure,senza=false){
-  const G=P.griglia[k];box.hidden=!G;if(!G)return;const ks=k+(senza?' senza':''),PR=senza?'della simulazione senza correzione':'della previsione del modello';if(STATO.k===ks)return;STATO.k=ks;   // un ridimensionamento non deve rifare i cursori mentre si trascinano
+  const G=P.griglia[k];box.hidden=!G;if(!G)return;const ks=k+(senza?' senza':''),PR=senza?'nella simulazione senza correzione':'nella previsione del modello';if(STATO.k===ks)return;STATO.k=ks;   // un ridimensionamento non deve rifare i cursori mentre si trascinano
   const zero=P.passi.indexOf(0),cento=P.larghezze.indexOf(100),duello=!G.chi,S=STATO;
   S.p??=zero;S.l??=cento;
   if(!duello&&!G.chi.includes(S.c)){                                             // il candidato non c'e' in questo scenario: si riparte da zero, salvo Le Pen e Bardella
@@ -136,10 +136,10 @@ function allaProva(box,P,k,n,misure,senza=false){
     A.i.setAttribute('aria-valuetext',segno(d));B.i.setAttribute('aria-valuetext',P.larghezze[S.l]+'%');bot.forEach(([b,x])=>b.setAttribute('aria-pressed',x==d));
     const barra=righe=>{const b=el('div',null,'b lungo');righe.forEach(([c,v,o,id])=>{const t=el('div',null,'t'),i=el('i'),u=el('u'),q=el('b',pct(v));i.style.width=v+'%';i.style.setProperty('--c',colore(id));u.style.left=o+'%';t.append(i,u);if(Math.round(v)!=Math.round(o))q.append(el('small',` (${pct(o)})`));b.append(el('span',c),t,q)});return b};
     if(duello){const v=G.vince[S.l][S.p],o=G.vince[cento][zero];ris.replaceChildren(barra([[n[G.a],Math.round(v),Math.round(o),G.a],[n[G.b],100-Math.round(v),100-Math.round(o),G.b]]));
-      frase.textContent=mosso?`${n[G.a]} vince in ${quanti(su100(v),'simulazione','simulazioni')} su 100, rispetto alle ${su100(o)} della previsione del modello.`:'Questi sono i risultati della previsione del modello, senza modifiche.'}
+      frase.textContent=mosso?`${n[G.a]} vince in ${quanti(su100(v),'simulazione','simulazioni')} su 100, contro ${su100(o)} nella previsione del modello.`:'Questi sono i risultati della previsione del modello, senza modifiche.'}
     else{const j=G.chi.indexOf(S.c),v=G.passa[S.l][j][S.p][j],o=G.passa[cento][j][zero][j];
       ris.replaceChildren(...misure.flatMap(([q,te])=>{const a=G[q][S.l][j][S.p],z=G[q][cento][j][zero];return[...(te?[el('h3',te)]:[]),barra(ord.map(i=>[n[G.chi[i]],a[i],z[i],G.chi[i]]))]}));
-      frase.textContent=mosso?`${n[S.c]} si qualifica in ${quanti(su100(v),'simulazione','simulazioni')} su 100, rispetto alle ${su100(o)} ${PR}.`:senza?'Questi sono i risultati della simulazione senza correzione. Non hai ancora modificato nulla.':'Questi sono i risultati della previsione del modello, senza modifiche.'}};
+      frase.textContent=mosso?`${n[S.c]} si qualifica in ${quanti(su100(v),'simulazione','simulazioni')} su 100, contro ${su100(o)} ${PR}.`:senza?'Questi sono i risultati della simulazione senza correzione. Non hai ancora modificato nulla.':'Questi sono i risultati della previsione del modello, senza modifiche.'}};
   corpo.append(cmd,es,frase,ris,el('p',`La tacca indica ${senza?'la simulazione senza correzione':'la previsione ufficiale del modello'}, il cui valore è riportato tra parentesi quando differisce da quello dello scenario modificato.`,'m'));box.querySelector('.qui').replaceChildren(corpo);disegna()}
 
 // ---------- immagini da salvare ----------
@@ -203,7 +203,7 @@ const puoCopiare=!!(window.ClipboardItem&&navigator.clipboard?.write&&isSecureCo
 function pulsanteCopia(b,testo,fare){
   if(!puoCopiare)return;let c=b._copia;
   if(!c){c=el('button',testo);c.type='button';c.className=b.className;conIcona(c,'copia');const w=el('span',null,'azioni');b.before(w);w.append(b,c);b._copia=c}
-  c.onclick=async()=>{c.disabled=true;let m='Copiata';try{await navigator.clipboard.write([new ClipboardItem({'image/png':fare()})])}catch(e){console.error(e);m='Non riuscito'}
+  c.onclick=async()=>{c.disabled=true;let m='Copiata';try{await navigator.clipboard.write([new ClipboardItem({'image/png':fare()})])}catch(e){console.error(e);m='Non riuscita'}
     mostraEsito(c,m);c.disabled=false}}
 
 // Ritorno alla pagina principale: un pulsante fisso compare quando il link in alto esce dallo schermo. Se si arriva
