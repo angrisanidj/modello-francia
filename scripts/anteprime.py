@@ -49,7 +49,7 @@ def impronta(*S):
     for i,_,s in sorted(A+B):
         if not s:h.update((IMG/f'{i}.webp').read_bytes())
     return h.hexdigest()[:16]
-TR=('Come ha votato la Francia','Le presidenziali dal 1965: dipartimenti, comuni e, dal 2002, i singoli seggi.','Il primo al primo turno, dipartimento per dipartimento')   # pagina dei risultati
+TR=('Come ha votato la Francia','Le presidenziali dal 1965: dipartimenti, comuni e, dal 2002, i singoli seggi.','Il più votato al primo turno, dipartimento per dipartimento')   # pagina dei risultati
 FC={'cen':'#cc8f27','exd':'#3a63d6','sin':'#e0564e','eco':'#3e9f63','des':'#5c9fe6','soc':'#d2689f','esd':'#9b1c31','sov':'#9479d6','alt':'#8a93a8'}   # come in risultati.js
 CORTI={'des':'Destra','soc':'Socialisti','cen':'Centro','exd':'Estrema destra','sin':'Sinistra radicale','esd':'Estrema sinistra','eco':'Ecologisti','sov':'Destra sovranista','alt':'Altri'}
 def mappe():
@@ -105,7 +105,7 @@ def main():
         for *_,n,_ in F:shutil.copyfile(Path(d)/n,IMG/n)
     n=[c for _,c,_ in A];scrivi('index.html',description=T[4],og_title=T[2],og_description=T[3],og_image_alt=f"{T[0]}{'' if T[0][-1]=='?' else '.'} I volti di {', '.join(n[:-1])} e {n[-1]}")
     scrivi('candidati.html',og_title=tc[0],og_image_alt=tc[0]+': i volti dei candidati')
-    scrivi('test.html',og_title=TT[0],og_image_alt=TT[0]+': i volti dei candidati')
+    scrivi('test.html',og_title=TT[0],og_image_alt=TT[0]+' I volti dei candidati')
     scrivi('risultati.html',og_image_alt=f'{TR[0]}: undici piccole mappe della Francia, una per ogni presidenziale dal 1965, con il primo classificato in ogni dipartimento')
     NOTA.write_text(json.dumps(dict(impronta=h))+'\n',encoding='utf-8',newline='\n');print(f'immagini per i social rifatte: fase {f}, {len(B)} candidati')
 if __name__=='__main__':main()

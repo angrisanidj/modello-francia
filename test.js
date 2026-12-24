@@ -11,7 +11,7 @@ Promise.all([prendi('dati/candidati.json'),prendi('dati/posizioni.json'),prendi(
   // Compare solo mentre si scorrono le domande e sparisce quando il risultato e' sullo schermo. Nulla viene salvato.
   const barra=$('qbarra'),vai=$('qvai');
   MIE.avanza=(n,f)=>{$('qfatte').textContent=f;$('qriemp').style.width=(100*f/TOT)+'%';const pronto=n>=MINIMO;vai.disabled=!pronto;vai.classList.toggle('pieno',pronto);
-    vai.textContent=pronto?'Vedi il risultato ↓':n?`Ancora ${MINIMO-n} per il risultato`:`Risultato dopo ${MINIMO} risposte`;
+    vai.textContent=pronto?'Vedi il risultato ↓':n?`Ancora ${quanti(MINIMO-n,'risposta','risposte')}`:`Risultato dopo ${MINIMO} risposte`;
     vai.title=pronto?'':'Il risultato compare dopo almeno cinque risposte (sì o no)'};
   vai.onclick=()=>{const r=$('qris');r.scrollIntoView({block:'start'});r.focus({preventScroll:true})};
   // chi puo' arrivare al ballottaggio secondo la previsione ufficiale (scenario di riferimento, con la correzione): almeno una simulazione su 100, come nella home;

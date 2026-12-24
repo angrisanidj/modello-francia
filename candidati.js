@@ -11,7 +11,7 @@ function frase(c,k,nome){
 function scheda(c,J,T){
   const s=el('article',null,'card scheda');s.id=c.id;const sx=el('div'),dx=el('div',null,'prog'),capo=el('div',null,'capo'),n=el('div');
   n.append(el('h3',c.nome),el('p',c.partito,'m'));if(PARTITI[c.id]?.[1])n.append(logo(c.id));capo.append(foto(c),n);sx.append(capo);
-  const eta=c.nascita?`Nat${c.f?'a':'o'} nel ${c.nascita}`:'',prec=c.precedenti?(c.precedenti.length?`si è già candidat${c.f?'a':'o'} nel ${c.precedenti.join(', ').replace(/, (?=[^,]*$)/,' e ')}`:'alla prima candidatura all’Eliseo'):'';
+  const eta=c.nascita?`Nat${c.f?'a':'o'} nel ${c.nascita}`:'',prec=c.precedenti?(c.precedenti.length?`si è già candidat${c.f?'a':'o'} ${elenco(c.precedenti.map(a=>'nel '+a))}`:'alla prima candidatura all’Eliseo'):'';
   if(c.incarico||eta)sx.append(el('p',[c.incarico,[eta,prec].filter(Boolean).join(', ')].filter(Boolean).map(x=>x.replace(/\.$/,'')).join('. ')+'.'));
   const f=el('dl',null,'fatti'),v=(t,d,i)=>{const b=el('div',null,i?'intero':null);b.append(el('dt',t),el('dd',d));f.append(b)};
   v('Candidatura annunciata',c.data?lungo(c.data):'Data da confermare',c.media!=null||c.passa==null);if(c.media!=null)v('Media dei sondaggi',num(c.media)+'%');if(c.passa!=null)v('Probabilità di ballottaggio',su100(c.passa)+' su 100');sx.append(f);

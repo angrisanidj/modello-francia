@@ -14,7 +14,9 @@ const ESITO={si:'Lo propone',no:'Lo respinge'};
 const sito=u=>{try{return new URL(u).hostname.replace(/^www\./,'')}catch{return'fonte'}};
 const quando=d=>!d?'pagina senza data':d.length==7?gm(d+'-15',{month:'long',year:'numeric'}):lungo(d);
 const testa=s=>s.replace(/-\n/g,'').replace(/\n/g,' ');
+const elenco=l=>l.join(', ').replace(/, (?=[^,]*$)/,' e ');   // «Attal, Philippe e Lisnard»
 function griglie(P,C){
+  const ap=(o,k)=>{if(o[k])o[k]=o[k].replace(/'/g,'’')};P.temi.forEach(t=>t.domande.forEach(d=>ap(d,'testo')));Object.values(P.risposte).forEach(r=>Object.values(r).forEach(x=>['cit','it','nota'].forEach(k=>ap(x,k))));
   const box=$('gbox'),tip=el('div',null,'gtip');tip.hidden=true;tip.id='gtip';let tema=P.temi[0].id,fissa=null,attesa;
   const chiudi=()=>{clearTimeout(attesa);tip.hidden=true;tip.classList.remove('fissa');box.querySelectorAll('.pos[aria-expanded=true]').forEach(b=>b.setAttribute('aria-expanded','false'));fissa=null};
   function apri(b){
@@ -49,13 +51,13 @@ function griglie(P,C){
   $('gtemi').replaceChildren(...P.temi.map(t=>{const x=el('button',t.t);x.type='button';x.dataset.t=t.id;x.onclick=()=>{tema=t.id;disegna()};return x}));
   const T=()=>P.temi.find(t=>t.id==tema);conIcona($('gsalva'),'scarica');$('gsalva').onclick=async()=>{try{await consegna(await immagineGriglia(P,C,T()),'chi-propone-cosa-'+tema,'Chi propone cosa: '+T().t)}catch(e){console.error(e)}};
   pulsanteCopia($('gsalva'),'Copia l’immagine',()=>immagineGriglia(P,C,T()));
-  $('gpiede').textContent=`Posizioni verificate ${pre('al',lungo(P.aggiornato))}. Ogni pallino ha la sua fonte; il trattino non significa che il candidato sia indifferente, ma che non ne ha parlato in modo esplicito.`;
+  $('gpiede').textContent=`Posizioni verificate ${pre('al',lungo(P.aggiornato))}. Ogni pallino ha la sua fonte; il trattino non significa che il candidato sia indifferente al tema, ma che non ne ha parlato in modo esplicito.`;
   MIE.griglia=disegna;if($('gmiac'))$('gmiac').onchange=e=>{MIE.vedi=e.target.checked;disegna()};
   disegna();$('posizioni').hidden=false}
 // «Con chi sei più d'accordo?»: le stesse domande della griglia. Si confrontano solo le domande con una risposta sì/no da entrambe le parti;
 // peso 1, +1 se il tema e' tra quelli scelti, +1 se la domanda «conta di più»; sotto MINIMO domande in comune il candidato non entra in classifica. Nulla esce dalla pagina.
 let TOT=26;   // numero delle domande, letto da posizioni.json
-const minuscola=s=>s[0].toLowerCase()+s.slice(1),MINIMO=5,MIE={R:{},vedi:false,griglia:()=>{},avanza:()=>{}},TU={id:'_tu',nome:'Le tue risposte'};   // MIE: le risposte del lettore, anche per la sua riga nella griglia; avanza(risposte, affrontate) lo usa la pagina del test
+const MINIMO=5,MIE={R:{},vedi:false,griglia:()=>{},avanza:()=>{}},TU={id:'_tu',nome:'Le tue risposte'};   // MIE: le risposte del lettore, anche per la sua riga nella griglia; avanza(risposte, affrontate) lo usa la pagina del test
 const mieRisposte=()=>Object.keys(MIE.R).length>0;
 // l'anello attorno alla foto del risultato, sulle risposte date: d'accordo (a), in disaccordo (d, a righe), vuoto dove il candidato non ha preso posizione
 function anello(a,d){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 100 100');s.setAttribute('aria-hidden','true');
@@ -74,7 +76,7 @@ function questionario(P,C,B){
   const peso=q=>1+(T[temaDi[q].id]?1:0)+(W[q]?1:0),sc=el('div',null,'qscelta'),gt=el('div',null,'gr');
   gt.setAttribute('role','group');gt.setAttribute('aria-label','Temi che contano di più');
   gt.append(...P.temi.map(t=>{const b=el('button',t.t);b.type='button';b.setAttribute('aria-pressed','false');b.onclick=()=>{T[t.id]=!T[t.id];b.setAttribute('aria-pressed',!!T[t.id]);aggiorna()};return b}));
-  sc.append(el('span','Facoltativo','qk'),el('h3','Quali temi contano di più per te?'),el('p','Scegline quanti vuoi, anche nessuno: le loro domande pesano di più nel confronto. Con la stella ☆ accanto ai pulsanti puoi segnare anche le singole domande che contano di più per te.','m'),gt);
+  sc.append(el('span','Facoltativo','qk'),el('h3','Quali temi contano di più per te?'),el('p','Scegline quanti vuoi, anche nessuno: le domande dei temi scelti pesano di più nel confronto. Con la stella ☆ accanto ai pulsanti puoi segnare anche le singole domande che contano di più per te.','m'),gt);
   // le domande, tema per tema: un riquadro per tema con il conto delle risposte; ogni domanda mostra se e' stata risposta o saltata
   const dom=P.temi.map((t,i)=>{const s=el('section',null,'qtema'),h=el('div',null,'qth'),h3=el('h3',t.t),o=el('ol',null,'qlista');h3.id='qh-'+t.id;s.setAttribute('aria-labelledby',h3.id);
     h.append(el('span',`Tema ${i+1} di ${P.temi.length}`,'qk'),h3,el('span',null,'qconta'));o.start=k+1;s.append(h,o);
@@ -107,19 +109,19 @@ function questionario(P,C,B){
       return{c,det,u,pc:t?Math.round(100*a/t):0}});
     const ok=L.filter(x=>x.det.length>=MINIMO).sort((a,b)=>b.pc-a.pc||b.det.length-a.det.length||cmp(a,b)),
       pochi=L.filter(x=>x.det.length<MINIMO).sort((a,b)=>b.det.length-a.det.length||cmp(a,b)),scelti=P.temi.filter(t=>T[t.id]);
-    if(!ok.length){ris.replaceChildren(...[fl,el('p','Nessun candidato ha ancora abbastanza domande in comune con le tue risposte: prova a rispondere ad altre domande.','m')].filter(Boolean));return}
+    if(!ok.length){ris.replaceChildren(...[fl,el('p','Nessun candidato ha ancora abbastanza domande in comune con te: prova a rispondere ad altre domande.','m')].filter(Boolean));return}
     const pari=ok.filter(x=>x!=ok[0]&&x.pc==ok[0].pc),top=el('div',null,'qtop'),tt=el('div');
-    tt.append(el('span','Sei più d’accordo con','qk'),el('strong',ok[0].c.nome),PARTITI[ok[0].c.id]?.[1]?logo(ok[0].c.id):'',el('span',`${ok[0].c.partito}${pari.length?` · a pari merito con ${pari.map(x=>cognome(x.c)).join(', ')}`:''}`,'m'));
+    tt.append(el('span','Sei più d’accordo con','qk'),el('strong',ok[0].c.nome),PARTITI[ok[0].c.id]?.[1]?logo(ok[0].c.id):'',el('span',`${ok[0].c.partito}${pari.length?` · a pari merito con ${elenco(pari.map(x=>cognome(x.c)))}`:''}`,'m'));
     top.style.setProperty('--c',`var(${COL[ok[0].c.id]||'--line2'})`);const o0=ok[0],an=el('span',null,'qanello'+(visto?'':' attesa')),tb=el('div',null,'qtre');an.append(foto(o0.c),anello(Math.round(100*o0.u/n),Math.round(100*(o0.det.length-o0.u)/n)));
     tb.append(treParti(o0,n),el('span',`Sulle tue ${n} risposte: ${contiTre(o0,n)}`,'m'));
-    top.append(an,tt,el('b',o0.pc+'%'),el('span',`d’accordo sulle ${quanti(o0.det.length,'domanda','domande')} in cui ${cognome(o0.c)} ha preso posizione`,'m qsotto'),tb);
+    top.append(an,tt,el('b',o0.pc+'%'),el('span',`d’accordo sulle ${quanti(o0.det.length,'domanda','domande')} su cui ${cognome(o0.c)} ha preso posizione`,'m qsotto'),tb);
     const az=el('div',null,'qaz'),sb=el('button','Scarica l’immagine','bot'),vg=el('button','Vedi le tue risposte nella griglia','bot');sb.type=vg.type='button';az.append(sb,vg);
     const dati=()=>({ok,n,scelti,pari,pochi,solo:solo&&(tre?3:1)});sb.onclick=async()=>{try{await consegna(await immagineRisultato(dati()),'con-chi-sono-d-accordo','Con chi sono più d’accordo')}catch(e){console.error(e)}};
     vg.onclick=()=>{MIE.vedi=true;$('gmiac').checked=true;MIE.griglia();$('posizioni').scrollIntoView()};
     const fuori=B?C.filter(c=>!B.ids.has(c.id)).length:0,
-      nota=solo?(tre?` Qui solo i due candidati al ballottaggio; gli altri ${fuori} con «Tutti i candidati».`:` Qui solo chi arriva al ballottaggio in almeno una simulazione su 100 (previsione ${pre('del',lungo(B.data))}); gli altri ${fuori} con «Tutti i candidati».`):'';
+      nota=solo?(tre?` Qui vedi solo i due candidati al ballottaggio; per vedere anche gli altri ${fuori} scegli «Tutti i candidati».`:` Qui vedi solo chi arriva al ballottaggio in almeno una simulazione su 100 (previsione ${pre('del',lungo(B.data))}); per vedere anche gli altri ${fuori} scegli «Tutti i candidati».`):'';
     const legenda=()=>{const p=el('p',null,'m qleg');p.append(el('span','Le barre, sulle tue risposte:'));[['si','d’accordo'],['no','in disaccordo'],['vu','il candidato non ha preso posizione']].forEach(([k,t])=>{const s=el('span');s.append(simbolo(k),t);p.append(s)});return p};
-    const out=[...(fl?[fl]:[]),top,az,el('h3',solo?(tre?'I due candidati al ballottaggio':'Chi può arrivare al ballottaggio'):'Tutti i candidati'),el('p',`Hai risposto a ${quanti(n,'domanda','domande')}. La percentuale conta solo le domande su cui il candidato ha preso posizione${date.some(([q])=>peso(q)>1)?`, con più peso ${[scelti.length?'ai temi scelti ('+scelti.map(t=>minuscola(t.t)).join(', ')+')':'',Object.values(W).some(Boolean)?'alle domande che contano di più':''].filter(Boolean).join(' e ')}`:''}. Tocca un nome per il confronto domanda per domanda.${nota}`,'m'),legenda()];
+    const out=[...(fl?[fl]:[]),top,az,el('h3',solo?(tre?'I due candidati al ballottaggio':'Chi può arrivare al ballottaggio'):'Tutti i candidati'),el('p',`Hai risposto a ${quanti(n,'domanda','domande')}. La percentuale conta solo le domande su cui il candidato ha preso posizione${date.some(([q])=>peso(q)>1)?`, dando più peso ${[scelti.length?'ai temi scelti ('+scelti.map(t=>'«'+t.t+'»').join(', ')+')':'',Object.values(W).some(Boolean)?'alle domande che contano di più':''].filter(Boolean).join(' e ')}`:''}. Tocca un nome per il confronto domanda per domanda.${nota}`,'m'),legenda()];
     ok.forEach(({c,det,u,pc})=>{const d=el('details',null,'qr'),s=el('summary'),nm=el('div'),corpo=el('div',null,'qdet');
       const bar=treParti({u,det},n);nm.append(el('strong',c.nome),el('span',c.partito,'m qpa'),contiBrevi({u,det},n));bar.style.setProperty('--c',`var(${COL[c.id]||'--line2'})`);
       s.append(foto(c),nm,el('b',pc+'%'),bar);
@@ -161,7 +163,7 @@ async function immagineRisultato({ok,n,scelti,pari,pochi=[],solo=0}){
     scelti.forEach((t,i)=>{if(cx+cw[i]>W-M){cx=M;y+=48}x.strokeStyle=V.line2;x.lineWidth=1.5;x.beginPath();x.roundRect(cx,y-28,cw[i],40,20);x.stroke();scrivi(t.t,cx+15,y,fe,V.fg);cx+=cw[i]+10})}
   // il primo: foto grande, nome, percentuale e la stessa barra degli altri
   const o=ok[0],X=M+292,wt=W-M-36-X,fn=`600 52px ${SERIF}`,nr=righe(o.c.nome,fn,wt).slice(0,2);
-  const pr=pari.length?righe(`A pari merito con ${pari.map(q=>q.c.nome).join(', ')}`,`600 22px ${SANS}`,wt):[];
+  const pr=pari.length?righe(`A pari merito con ${elenco(pari.map(q=>q.c.nome))}`,`600 22px ${SANS}`,wt):[];
   const hh=Math.max(280,58+nr.length*56+34+96+84+(pr.length?pr.length*32:0)+30);
   // spazio per gli altri; chi ha troppe poche domande in comune compare in una riga sotto, se c'e' posto; con pochi nomi il blocco centrale scende verso il centro
   const piede=H-178,fq=`400 20px ${SANS}`,np=pochi.length?righe(`Meno di ${MINIMO} domande in comune, nessun confronto: ${pochi.map(q=>cognome(q.c)).join(', ')}.`,fq,W-2*M).slice(0,2):[];
@@ -182,7 +184,7 @@ async function immagineRisultato({ok,n,scelti,pari,pochi=[],solo=0}){
   if(LG){const h=26,w=Math.min(110,LG.width*h/LG.height);x.fillStyle='#fff';x.beginPath();x.roundRect(X,ty-26,w+12,h+8,4);x.fill();x.drawImage(LG,X+6,ty-22,w,h);px=X+w+24}
   scrivi(taglia(o.c.partito,`400 23px ${SANS}`,wt-(px-X)),px,ty,`400 23px ${SANS}`,V.mut);
   ty+=92;const pw=scrivi(o.pc+'%',X-4,ty,`700 92px ${SANS}`,V.acc);
-  scrivi('d’accordo dove si è espresso',X+pw+20,ty-38,`600 25px ${SANS}`,V.fg);scrivi(`${o.u} su ${quanti(o.det.length,'domanda','domande')}`,X+pw+20,ty-8,`400 23px ${SANS}`,V.mut);
+  scrivi('d’accordo dove si esprime',X+pw+20,ty-38,`600 25px ${SANS}`,V.fg);scrivi(`${o.u} su ${quanti(o.det.length,'domanda','domande')}`,X+pw+20,ty-8,`400 23px ${SANS}`,V.mut);
   // la stessa barra delle righe sotto, con la legenda: vale per tutte
   ty+=30;barra(X,ty,wt,14,o,o.c);ty+=48;{const fl=`400 20px ${SANS}`;let lx=X;
     [[colore(o.c),`d’accordo ${o.u}`],[righine,`in disaccordo ${o.det.length-o.u}`],[V.trk,`senza posizione ${n-o.det.length}`]].forEach(([c,t])=>{x.fillStyle=c;x.beginPath();x.roundRect(lx,ty-15,22,16,4);x.fill();lx+=30+scrivi(t,lx+30,ty,fl,V.mut)+22})}
@@ -190,7 +192,7 @@ async function immagineRisultato({ok,n,scelti,pari,pochi=[],solo=0}){
   // gli altri: nome e partito sopra, barra lunga sotto, percentuale a destra; nessuna linea in mezzo, il ritmo lo danno le barre
   y=y0+hh+58;
   if(altri.length){const X1=M+80,BX=W-M-128,r=Math.min(27,rh/2-7);
-    scrivi(solo==3?'L’ALTRO CANDIDATO AL BALLOTTAGGIO':solo?'GLI ALTRI CHE POSSONO ARRIVARE AL BALLOTTAGGIO':'GLI ALTRI CANDIDATI',M,y,`700 20px ${SANS}`,V.mut);scrivi('D’ACCORDO',W-M,y,`700 20px ${SANS}`,V.mut,'right');y+=12;
+    scrivi(solo==3?'L’ALTRO NOME AL BALLOTTAGGIO':solo?'GLI ALTRI CHE POSSONO ARRIVARE AL BALLOTTAGGIO':'GLI ALTRI CANDIDATI',M,y,`700 20px ${SANS}`,V.mut);scrivi('D’ACCORDO',W-M,y,`700 20px ${SANS}`,V.mut,'right');y+=12;
     altri.forEach((q,i)=>{const cy=y+rh*i+rh/2,fn2=`600 28px ${SANS}`,fp=`400 21px ${SANS}`;
       tondo(F[i+1],M+29,cy,r,q.c);const nome=taglia(q.c.nome,fn2,BX-X1);const nw=scrivi(nome,X1,cy-4,fn2,V.fg);
       const cnt=` · ${q.u} su ${q.det.length}`,spazio=BX-X1-nw-14;if(spazio>largo('…'+cnt,fp))scrivi(taglia(q.c.partito,fp,spazio-largo(cnt,fp))+cnt,X1+nw+14,cy-4,fp,V.mut);
@@ -198,7 +200,7 @@ async function immagineRisultato({ok,n,scelti,pari,pochi=[],solo=0}){
   if(conNota)np.forEach((l,i)=>scrivi(l,M,y+i*28,fq,V.mut));
   // piede: l'avvertenza resta sempre visibile, poi l'invito e l'indirizzo
   const f=`400 21px ${SANS}`,av='Non è un consiglio di voto.';let yz=H-130;const aw=scrivi(av,M,yz,`700 21px ${SANS}`,V.fg);
-  righe(`Il confronto riguarda ${TOT} proposte e solo le posizioni dichiarate dai candidati dal 1° gennaio 2026.`,f,W-2*M).forEach((l,i)=>{if(!i&&aw+8+largo(l,f)<W-2*M){scrivi(l,M+aw+8,yz,f,V.mut)}else{yz+=28;scrivi(l,M,yz,f,V.mut)}});
+  righe(`Il confronto riguarda ${TOT} proposte e solo le posizioni dichiarate dai candidati dal 1º gennaio 2026.`,f,W-2*M).forEach((l,i)=>{if(!i&&aw+8+largo(l,f)<W-2*M){scrivi(l,M+aw+8,yz,f,V.mut)}else{yz+=28;scrivi(l,M,yz,f,V.mut)}});
   x.fillStyle=V.line;x.fillRect(M,H-78,W-2*M,1);scrivi('Fai anche tu il test',M,H-38,`600 24px ${SANS}`,V.fg);scrivi('angrisanidj.github.io/modello-francia/test.html',W-M,H-38,`400 21px ${SANS}`,V.mut,'right');
   return new Promise(ok=>cv.toBlob(ok,'image/png'))}
 // la stessa griglia in un'immagine 1080x1350 per i social, disegnata nel browser con le foto della pagina
@@ -225,7 +227,7 @@ async function immagineGriglia(P,C,T){
     for(let i=p.length-3;i>2;i--){if(x.measureText(p.slice(0,i)+'-').width>w)continue;if(!k)k=i;if((voc(p[i-1])&&!voc(p[i])&&voc(p[i+1]))||(!voc(p[i-1])&&p[i-1]==p[i])){k=i;break}}
     return k?[p.slice(0,k)+'-',...spezza(p.slice(k),f,w)]:[p]};
   const capo=(t,f,w)=>{if(t.includes('\n'))return t.split('\n');x.font=f;const r=[];t.split(' ').flatMap(p=>n>6?spezza(p,f,w):[p]).forEach(p=>{const u=r.at(-1);if(u!=null&&!u.endsWith('-')&&x.measureText(u+' '+p).width<=w)r[r.length-1]=u+' '+p;else r.push(p)});return r};
-  const ff=`400 21px ${SANS}`,fr=righe(`${C[0]==TU?'La prima riga riporta le mie risposte al test «Con chi sono più d’accordo». ':''}Proposte dichiarate dal ${lungo(P.dal)} in programmi, siti della campagna e interviste. Ogni risposta ha la sua fonte, nella pagina dei candidati. Aggiornato ${pre('al',lungo(P.aggiornato))}.`,ff,W-2*M),yf=H-112-(fr.length-1)*28;
+  const ff=`400 21px ${SANS}`,fr=righe(`${C[0]==TU?'La prima riga riporta le mie risposte al test «Con chi sono più d’accordo». ':''}Posizioni dichiarate dal ${lungo(P.dal)} in programmi, siti della campagna, interviste e risposte scritte. Ogni posizione ha la sua fonte, nella pagina dei candidati. Aggiornato ${pre('al',lungo(P.aggiornato))}.`,ff,W-2*M),yf=H-112-(fr.length-1)*28;
   const X0=M+262,X1=W-M,w=(X1-X0)/n,y0=262,hT=118,h=(yf-46-y0-hT)/C.length,fh=`600 ${n>6?17:19}px ${SANS}`;
   Q.forEach((d,i)=>{const cx=X0+w*i+w/2,r=capo(d.breve,fh,w-10),g=n>6?17:19;x.font=fh;const k=Math.min(1,(w-4)/Math.max(...r.map(l=>x.measureText(l).width))),fc=`600 ${Math.max(14,Math.floor(g*k))}px ${SANS}`;
     r.forEach((l,j)=>scrivi(l,cx,y0+hT-14-(r.length-1-j)*(n>6?20:22),fc,V.fg,'center'))});

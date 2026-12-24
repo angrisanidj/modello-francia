@@ -2,7 +2,7 @@
  "controllo": "2026-12-24",
  "temi": {
   "lavoro": "Lavoro e pensioni",
-  "tasse": "Fisco e spesa pubblica",
+  "tasse": "Tasse e spesa pubblica",
   "sicurezza": "Immigrazione e sicurezza",
   "europa": "Europa e politica estera"
  },
@@ -17,7 +17,7 @@
    "canale": "Le Monde",
    "fonte": "https://fr.euronews.com/my-europe/2026/07/07/je-suis-candidate-a-lelection-presidentielle-annonce-marine-le-pen-sur-tf1",
    "nota_fonte": "https://www.publicsenat.fr/actualites/politique/presidentielle-2027-le-calendrier-judiciaire-de-marine-le-pen-laisse-au-conseil-constitutionnel-le-soin-de-trancher-la-question-de-son-ineligibilite",
-   "nota": "La condanna in appello non esclude la possibilità di una sua candidatura. Un ex alto magistrato sostiene tuttavia che Le Pen rimanga ineleggibile fino alla decisione sul ricorso, un’interpretazione che il procuratore generale della Cassazione non condivide. Spetterà al Consiglio costituzionale pronunciarsi sull’ammissibilità della candidatura, in occasione della pubblicazione della lista ufficiale entro il 26 marzo. La Cassazione dovrebbe esaminare il ricorso il 4 marzo e pronunciarsi circa un mese dopo.",
+   "nota": "La condanna in appello non esclude la possibilità di una sua candidatura. Un ex alto magistrato sostiene tuttavia che Le Pen rimanga ineleggibile fino alla decisione sul ricorso, un’interpretazione che il procuratore generale della Cassazione non condivide. Spetterà al Consiglio costituzionale pronunciarsi sull’ammissibilità della candidatura, in occasione della pubblicazione della lista ufficiale entro il 19 marzo. La Cassazione dovrebbe esaminare il ricorso il 4 marzo e pronunciarsi circa un mese dopo.",
    "nascita": 1968,
    "incarico": "Deputata del Pas-de-Calais",
    "precedenti": [
@@ -39,7 +39,7 @@
      "d": "2026-10-06"
     },
     "sicurezza": {
-     "t": "Indire un referendum costituzionale sull’immigrazione subito dopo le elezioni. Abolire lo ius soli, ossia l’acquisizione della cittadinanza per nascita sul territorio nazionale nelle forme previste dalla legislazione vigente, come promesso durante un comizio a Mayotte.",
+     "t": "Indire un referendum costituzionale sull’immigrazione subito dopo le elezioni. Abolire lo ius soli, cioè la cittadinanza per chi nasce in Francia nei casi previsti dalla legge, come promesso durante un comizio a Mayotte.",
      "u": "https://la1ere.franceinfo.fr/mayotte/fregate-en-mer-fin-du-droit-du-sol-plus-de-crise-de-l-eau-dans-18-mois-les-annonces-de-marine-le-pen-lors-de-son-meeting-a-boueni-1767023.html",
      "d": "2026-12-13"
     },
@@ -114,7 +114,7 @@
      "d": "2026-12-14"
     },
     "tasse": {
-     "t": "Ridurre la spesa pubblica di 80 miliardi di euro nel 2028 ed eliminare 450.000 posti di lavoro nel settore pubblico in cinque anni. Ridurre di tre punti la CSG, un contributo sociale prelevato sui redditi, per chi lavora.",
+     "t": "Ridurre la spesa pubblica di 80 miliardi di euro nel 2028 ed eliminare 450.000 posti di lavoro nel settore pubblico in cinque anni. Ridurre di tre punti, per chi lavora, la CSG, un contributo sociale prelevato sui redditi.",
      "u": "https://lcp.fr/actualites/presidentielle-2027-retraites-immigration-sante-que-propose-david-lisnard-446793",
      "d": "2026-12-14"
     },
@@ -147,7 +147,7 @@
    "programma_stato": "parziale",
    "temi": {
     "lavoro": {
-     "t": "Portare, nell’arco di meno di dieci anni, l’età pensionabile a 65 anni e il requisito contributivo a 45 anni. Introdurre una forma collettiva di previdenza a capitalizzazione per tutti i lavoratori dipendenti.",
+     "t": "Portare, in meno di dieci anni, l’età pensionabile a 65 anni e il requisito contributivo a 45 anni. Introdurre una forma collettiva di previdenza a capitalizzazione per tutti i lavoratori dipendenti.",
      "u": "https://www.edouardphilippe.fr/programme/retraites",
      "d": "2026-11-18"
     },
@@ -238,7 +238,7 @@
      "d": "2026-11-30"
     },
     "europa": {
-     "t": "Disapplicare le norme e le sentenze europee ritenute contrarie alla Costituzione francese o eccedenti le competenze attribuite dai trattati, senza lasciare l’Unione europea.",
+     "t": "Non applicare le norme e le sentenze europee ritenute contrarie alla Costituzione francese o al di fuori delle competenze previste dai trattati, senza lasciare l’Unione europea.",
      "u": "https://www.avecretailleau.fr/projet/mesure/investir-toutes-les-autorites-publiques-francaises-du",
      "d": "2026-09-22"
     }
@@ -444,7 +444,7 @@
    "nome": "Nathalie Arthaud",
    "partito": "Lutte ouvrière",
    "data": "2025-12-08",
-   "come": "Ha annunciato la candidatura durante una conferenza stampa a Parigi. Non abbiamo individuato un video dell’annuncio: quello riportato qui risale al 1° luglio 2026.",
+   "come": "Ha annunciato la candidatura durante una conferenza stampa a Parigi. Non abbiamo individuato un video dell’annuncio: quello riportato qui risale al 1º luglio 2026.",
    "video": "https://www.youtube.com/watch?v=6ImKLQtD09Q",
    "canale": "canale della candidata",
    "fonte": "https://www.franceinfo.fr/politique/nathalie-arthaud/presidentielle-2027-nathalie-arthaud-porte-parole-de-lutte-ouvriere-annonce-sa-candidature_7665874.html",
@@ -541,7 +541,7 @@
      "d": "2026-12"
     },
     "sicurezza": {
-     "t": "Prevedere l’immediata detenzione già alla prima condanna per reati violenti o narcotraffico. Consentire il ricongiungimento familiare soltanto dopo cinque anni di residenza.",
+     "t": "Prevedere la detenzione immediata già alla prima condanna per reati violenti o narcotraffico. Consentire il ricongiungimento familiare soltanto dopo cinque anni di residenza.",
      "u": "https://www.npolony.fr/projet/mesures",
      "d": "2026-12"
     },
@@ -570,7 +570,7 @@
    "partito": "Parti socialiste",
    "dal": "2026-06-09",
    "ritiro": "2026-12-03",
-   "testo": "Si è ritirato dalla corsa per sostenere la candidatura di Glucksmann.",
+   "testo": "Ha rinunciato per sostenere Glucksmann.",
    "fonte": "https://lcp.fr/actualites/presidentielle-2027-karim-bouamrane-le-maire-ps-de-saint-ouen-retire-sa-candidature-et"
   },
   {
@@ -579,7 +579,7 @@
    "partito": "Debout",
    "dal": null,
    "ritiro": "2026-11-21",
-   "testo": "Si è ritirato dalla corsa, dichiarando che la sua campagna elettorale era arrivata a un punto morto.",
+   "testo": "Ha rinunciato, dichiarando che la sua campagna elettorale era arrivata a un punto morto.",
    "fonte": "https://www.bfmtv.com/politique/elections/presidentielle/presidentielle-2027-francois-ruffin-prend-acte-de-l-impasse-de-sa-campagne-et-annonce-retirer-sa-candidature_AD-202611210380.html"
   },
   {
