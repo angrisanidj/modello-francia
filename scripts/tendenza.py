@@ -33,7 +33,7 @@ def calcola(oggi,rif,n=S.N,forza=False):
     if q<=0:return out
     j=json.loads(FILE.read_text(encoding='utf-8'));prima=[max(.0,m[c]-mov[c]) if c in mov else None for c in nomi];mc=S.correggi(sposta(v,prima,q),nomi,giorni,j['sinistra']);o=np.argsort(-mc,kind='stable');nomi=[nomi[i] for i in o];mc=mc[o]
     if (mc>=S.SOGLIA).sum()>len(nomi)-2:return out
-    extra=np.array([max(0,e[c]**2-.8**2)**.5 if c=='bardella' else 0. for c in nomi]);T=S.primi_due(V.simula(mc,None,giorni,(j['a'],j['b']),n,extra))
+    extra=np.array([max(0,e[c]**2-.8**2)**.5 if c=='bardella' else 0. for c in nomi]);T=S.passano(V.simula(mc,None,giorni,(j['a'],j['b']),n,extra))
     out['passa']={c:round(100*float((T==i).any(1).mean()),1) for i,c in enumerate(nomi)};return out
 
 if __name__=='__main__':

@@ -5,6 +5,18 @@
   "vm": -0.5,
   "vs": -0.93
  },
+ "ultimi": {
+  "sondaggi": 5,
+  "coppia": -1.16,
+  "vincitore": -0.54,
+  "errore": 4.48,
+  "pari": true
+ },
+ "fasce": {
+  "4-8": 97,
+  "8-20": 72,
+  "20+": 100
+ },
  "copertura": {
   "1": {
    "50": 51,
@@ -23,27 +35,35 @@
    "cs": -5.03,
    "vm": -0.63,
    "vs": -2.27,
+   "c5": -3.29,
+   "v5": -0.78,
    "copertura": 84
   },
   "2007": {
-   "cm": -0.3,
+   "cm": -0.31,
    "cs": -0.56,
    "vm": -0.54,
    "vs": -0.5,
+   "c5": -0.29,
+   "v5": -0.65,
    "copertura": 100
   },
   "2012": {
-   "cm": -0.35,
+   "cm": -0.36,
    "cs": -0.56,
    "vm": -0.42,
    "vs": -0.34,
+   "c5": -0.35,
+   "v5": -0.34,
    "copertura": 100
   },
   "2017": {
-   "cm": -1.13,
+   "cm": -1.14,
    "cs": -1.17,
    "vm": -0.72,
    "vs": -1.2,
+   "c5": -1.12,
+   "v5": -0.71,
    "copertura": 98
   },
   "2022": {
@@ -51,6 +71,8 @@
    "cs": -1.02,
    "vm": -0.19,
    "vs": -0.34,
+   "c5": -0.73,
+   "v5": -0.21,
    "copertura": 60
   }
  },
@@ -207,17 +229,17 @@
     "semplice": false
    },
    "2007": {
-    "coppia": 74,
+    "coppia": 73,
     "vince": 63,
     "semplice": true
    },
    "2012": {
-    "coppia": 65,
+    "coppia": 64,
     "vince": 61,
     "semplice": true
    },
    "2017": {
-    "coppia": 37,
+    "coppia": 36,
     "vince": 48,
     "semplice": true
    },
@@ -235,12 +257,12 @@
     "semplice": false
    },
    "2007": {
-    "coppia": 79,
+    "coppia": 78,
     "vince": 64,
     "semplice": true
    },
    "2012": {
-    "coppia": 59,
+    "coppia": 58,
     "vince": 57,
     "semplice": true
    },
@@ -263,12 +285,12 @@
     "semplice": false
    },
    "2007": {
-    "coppia": 85,
+    "coppia": 83,
     "vince": 57,
     "semplice": true
    },
    "2012": {
-    "coppia": 54,
+    "coppia": 53,
     "vince": 54,
     "semplice": true
    },
@@ -291,12 +313,12 @@
     "semplice": false
    },
    "2007": {
-    "coppia": 85,
+    "coppia": 81,
     "vince": 53,
     "semplice": true
    },
    "2012": {
-    "coppia": 58,
+    "coppia": 57,
     "vince": 54,
     "semplice": true
    },
@@ -319,12 +341,12 @@
     "semplice": false
    },
    "2007": {
-    "coppia": 81,
+    "coppia": 78,
     "vince": 53,
     "semplice": true
    },
    "2012": {
-    "coppia": 56,
+    "coppia": 55,
     "vince": 54,
     "semplice": true
    },

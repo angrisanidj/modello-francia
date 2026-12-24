@@ -67,7 +67,7 @@ def calcola(oggi,rif,t,n=S.N,uguali=False):
     m,e,cur=x;giorni=(S.VOTO27-oggi).days;nomi=sorted(m,key=lambda c:-m[c]);mc=S.correggi([m[c] for c in nomi],nomi,giorni,t['sinistra']);o=np.argsort(-mc,kind='stable');nomi=[nomi[i] for i in o];mc=mc[o]
     if (mc>=S.SOGLIA).sum()>len(nomi)-2:return None                               # serve un gruppo dei piccoli
     rw=np.array([curva_di(cur,c).par[0] for c in nomi]);extra=np.array([max(0,e[c]**2-.8**2)**.5 if c=='bardella' else 0. for c in nomi])
-    j=json.loads(FILE.read_text(encoding='utf-8'));X=simula(mc,None if uguali else rw,giorni,(t['a'],t['b']) if uguali else (j['a'],j['b']),n,extra);T=S.primi_due(X);k=int((mc>=S.SOGLIA).sum())
+    j=json.loads(FILE.read_text(encoding='utf-8'));X=simula(mc,None if uguali else rw,giorni,(t['a'],t['b']) if uguali else (j['a'],j['b']),n,extra);T=S.passano(X);k=int((mc>=S.SOGLIA).sum())
     return dict(giorni=giorni,passa={c:round(100*float((T==i).any(1).mean()),1) for i,c in enumerate(nomi)},velocita={c:round(float(x),2) for c,x in zip(nomi,pesi(rw[:k]))})
 
 if __name__=='__main__':

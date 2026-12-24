@@ -86,6 +86,9 @@ def consiglia(oggi,ver,F1,F2,evo,test,fase,tar=None):
     # 9. limiti noti
     if test:
         if test['copertura']['1']['90']<85 or test['punteggi']['cm']<=test['punteggi']['cs'] or test['punteggi']['vm']<=test['punteggi']['vs']:ag('intervento','Il test retrospettivo non è superato',f"Forchette al 90%: {test['copertura']['1']['90']}%.",'Non pubblicare altre previsioni finché non si corregge.')
+        u=test.get('ultimi');F=test.get('fasce')
+        if u:ag('attenzione' if u['pari'] else 'intervento',f"Una media degli ultimi {u['sondaggi']} sondaggi {'fa quasi lo stesso' if u['pari'] else 'fa meglio'}",f"Con la stessa stima dell'errore, sulla coppia ottiene {it(u['coppia'],2)} contro {it(test['punteggi']['cm'],2)} del modello; sul vincitore {it(u['vincitore'],2)} contro {it(test['punteggi']['vm'],2)}; errore tipico {it(u['errore'],2)} punti contro {it(test['errore'][1],2)}.",'Differenze dentro il rumore: non sostenere che la media del modello indovina meglio i finalisti.' if u['pari'] else 'Rivedere la media del modello prima di pubblicare altre previsioni.')
+        if F and F['8-20']<85:ag('attenzione',"Forchette strette tra l'8 e il 20%",f"Sul passato quelle al 90% hanno contenuto il risultato {F['8-20']} volte su cento tra l'8 e il 20% nei sondaggi, {F['20+']} sopra il 20%.",'Dichiararlo prima di attivare la fase 2. Allargarle in quella fascia è stato provato sulle elezioni straniere e non aiuta.')
         if test['copertura']['2']['90']>=98:ag('attenzione','Secondo turno: forchette forse larghe',f"Nel test quelle al 90% hanno contenuto il risultato nel {test['copertura']['2']['90']}% dei casi, ma le elezioni sono solo quattro: può essere un caso.",'Non le restringerei: quattro elezioni non bastano a dirlo.')
         e=test.get('per_elezione')
         if e:
@@ -101,6 +104,7 @@ def pronti(ver,cons,test,fase):
     """condizioni per passare dalla fase 1 (solo chi passa il turno) alla fase 2 (previsione del primo turno)"""
     s=V.sintesi(ver,1) or dict(sondaggi=0,copertura=0,errore=9,errore_media5=0);t=test or dict(copertura={'1':{'90':0}},punteggi=dict(cm=0,cs=0))
     x=[(t['copertura']['1']['90']>=85 and t['punteggi']['cm']>t['punteggi']['cs'],f"Test sulle elezioni passate superato (forchette al 90%: {t['copertura']['1']['90']}%, minimo 85%)"),
+       (bool(t.get('ultimi',{}).get('pari')),f"Non peggio di una media degli ultimi {t.get('ultimi',{}).get('sondaggi',5)} sondaggi, entro il margine del caso"),
        (s['sondaggi']>=40,f"Almeno 40 sondaggi nuovi confrontati (ora {s['sondaggi']})"),(85<=s['copertura']<=98,f"Sondaggi nuovi nei margini al 90% tra l'85 e il 98% dei casi (ora {s['copertura']}%)"),
        (s['errore']<s['errore_media5'],f"Errore minore di una media semplice ({it(s['errore'],2)} contro {it(s['errore_media5'],2)})"),
        (not any(c['livello']=='intervento' for c in cons),'Nessun intervento aperto tra i consigli')]

@@ -12,7 +12,7 @@ Il pannello si apre con la chiave della variabile MODELLO_CHIAVE (su GitHub un "
 pubblica. MODELLO_TOKEN (facoltativo) e' il permesso GitHub che fa funzionare il pulsante del pannello: puo' solo avviare i flussi di questo repository.
 Il file cifrato contiene anche l'archivio delle previsioni fatte giorno per giorno: perdere la chiave significa perderlo.
 Non stampa probabilita': i registri di GitHub Actions sono pubblici."""
-import base64,collections as C,csv,datetime as dt,gzip,json,os,sys
+import base64,collections as C,csv,datetime as dt,gzip,hashlib,json,os,sys
 from cryptography.exceptions import InvalidTag
 from cryptography.hazmat.primitives.ciphers.aead import AESGCM
 from cryptography.hazmat.primitives.hashes import SHA256
@@ -20,7 +20,7 @@ from cryptography.hazmat.primitives.kdf.pbkdf2 import PBKDF2HMAC
 import processi                                                                  # prima di numpy
 import media as M,secondo as Z,simula as S,verifica as V
 from consigli import NOMI,SCENARI,consiglia,giorno,it,nome,pronti
-import confronto,ombra,svolta,tendenza,veloci
+import confronto,gara,ombra,svolta,tendenza,veloci
 D=M.D;PUB=D/'pubblico.json';RIS=M.Q/'riservato'/'dati.json';GIRI=600000;MINIMA=16
 b64=lambda b:base64.b64encode(b).decode()
 def chiave(parola,sale,giri):return PBKDF2HMAC(SHA256(),32,sale,giri).derive(parola.encode('utf-8'))
@@ -76,22 +76,26 @@ def istituti(an):
         if r['candidat_id']=='le-pen' and M.CANDIDATO_RN=='bardella':r['candidat_id']='bardella'   # ricavato da Le Pen: le differenze tra istituti sono le sue
         if r['candidat_id'] in an.get(r['scenario'],{}).get('serie',{}) and int(r['sondaggi'])>=2:out.setdefault(r['scenario'],{}).setdefault(r['candidat_id'],[]).append([r['institut'],int(r['sondaggi']),round(float(r['effetto']),2),round(float(r['errore']),2)])
     return {s:{c:sorted(v[c],key=lambda x:-x[2]) for c in an[s]['serie'] if c in v} for s,v in out.items()}
+def base():
+    """impronta di cio' che, oltre ai sondaggi, decide le probabilita': data del voto, taratura e regole di calcolo. Se cambia, la serie si ricostruisce alle stesse date"""
+    return hashlib.sha256(json.dumps([str(S.VOTO27),S.REGOLE,leggi(D/'taratura.json',None)],sort_keys=True).encode()).hexdigest()[:12]
 def probabilita(oggi,F1,vecchio,t,prima=None):
-    """come sono cambiate le probabilita' di passare il turno. Continua la serie gia' pubblicata; se manca, o se e' cambiata l'offerta, la ricostruisce. prima: la serie da continuare, se non e' quella della previsione"""
-    off={k:sorted(v) for k,v in M.SCENARI.items()};prima=vecchio.get('storia') if prima is None else prima;ok=prima and vecchio.get('offerta')==off;P=C.defaultdict(dict)
+    """come sono cambiate le probabilita' di passare il turno. Continua la serie gia' pubblicata; se manca, o se sono cambiati l'offerta, il calendario o la taratura, la ricostruisce. prima: la serie da continuare, se non e' quella della previsione"""
+    off={k:sorted(v) for k,v in M.SCENARI.items()};prima=vecchio.get('storia') if prima is None else prima;ok=prima and vecchio.get('offerta')==off and vecchio.get('base')==base();P=C.defaultdict(dict)
     if ok:
         for k,v in prima.items():
             for c,z in v['serie'].items():
                 for d,x in zip(v['date'],z):
                     if x is not None:P[k,d][c]=x
     else:
-        for r in S.ricostruisci(oggi,t):P[f'{r[0]}/{r[1]}',str(r[2])][r[4]]=round(float(r[11]),1)
+        date=sorted({dt.date.fromisoformat(d) for v in (prima or {}).values() for d in v['date'] if d<str(oggi)});date=[d for i,d in enumerate(date) if i%7==0 or (oggi-d).days<=14] if len(date)>30 else date
+        for r in S.ricostruisci(oggi,t,date):P[f'{r[0]}/{r[1]}',str(r[2])][r[4]]=round(float(r[11]),1)
     for k in {k for k,d in P if d==str(oggi)}:del P[k,str(oggi)]
     for r in F1:P[f'{r[0]}/{r[1]}',str(oggi)][r[4]]=round(float(r[11]),1)
     out={}
     for k in sorted({k for k,_ in P}):
         d=sorted(d for q,d in P if q==k);out[k]=dict(date=d,serie={c:[P[k,x].get(c) for x in d] for c in P[k,d[-1]] if max(P[k,x].get(c,0) for x in d)>=5})
-    return dict(storia=out,offerta=off,ricostruita=vecchio.get('ricostruita') if ok else str(oggi))
+    return dict(storia=out,offerta=off,base=base(),ricostruita=vecchio.get('ricostruita') if ok else str(oggi))
 def griglia(IS,f,tutto=False):
     return {k:v if tutto or f==3 else {x:v[x] for x in('chi','passa')} for k,v in IS['prova'].items()}
 def righe1(F1,IS,f):
@@ -111,7 +115,7 @@ def senza_correzione(oggi,fase,t,vecchio):
     t0={**t,'sinistra':{k:[0.]*len(v) for k,v in t['sinistra'].items()}};F1,_,IS=S.previsione(oggi,t0,prova=True,insieme=True);F1=[list(map(str,r)) for r in F1];f=fase['fase'];p=righe1(F1,IS,f)
     passa=C.defaultdict(dict)
     for r in F1:passa[r[0]+'/'+r[1]][r[4]]=round(float(r[11]))
-    return dict(previsioni=p,griglia=griglia(IS,f),storia=probabilita(oggi,F1,vecchio,t0,(vecchio.get('senza') or {}).get('storia') or {})['storia']),passa
+    return dict(previsioni=p,eletto=IS['eletto'],griglia=griglia(IS,f),storia=probabilita(oggi,F1,vecchio,t0,(vecchio.get('senza') or {}).get('storia') or {})['storia']),passa
 def comandi(oggi,IS,f,tutto=False):
     """scenari per i comandi «metti alla prova»; al pubblico, prima del primo turno, solo le probabilita' di passare"""
     return dict(passi=S.PASSI3 if f==3 else S.PASSI,larghezze=S.LARGHEZZE,esempi=[] if f==3 else S.esempi((S.VOTO27-oggi).days),griglia=griglia(IS,f,tutto))
@@ -121,7 +125,7 @@ def pubblico(oggi,fase,F1,F2,IS,piu):
         for r in F2:b[r[0]+'/'+r[1]].append(dict(a=r[3],b=r[4],media=float(r[6]),min90=float(r[7]),mediana=float(r[8]),max90=float(r[9]),quota=IS['quota'][r[0]+'/'+r[1]].get(r[3]+'/'+r[4])))
     ids={x['id'] for v in s.values() for x in v};bl=ballottaggi(oggi);an=andamento(oggi);ids|={c for x in bl for c in(x['a'],x['b'])}|{c for v in an.values() for c in v['serie']}
     T=leggi(D/'test.json',{});righe=T.get('righe',[]);righe=righe if f==3 else [{a:x if a=='giorni' else {k:y for k,y in x.items() if k!='vince'} for a,x in r.items()} for r in righe]
-    return controlla(dict(data=str(oggi),copertura=leggi(D/'test.json',dict(copertura={'1':{'90':None}}))['copertura']['1']['90'],copertura_peggiore=min(([v['copertura'],a] for a,v in leggi(D/'test.json',{}).get('per_elezione',{}).items()),default=None),fase=f,giorni=(S.VOTO27-oggi).days,riferimento=fase['riferimento'],rn=M.CANDIDATO_RN,**attuale(oggi),calendario=S.CAL,medie=medie_oggi(oggi),sondaggi=sorted({r['sondage_id'] for r in csv.DictReader((D/'sondaggi.csv').open(encoding='utf-8')) if r['stato']=='verificato'}),fuori=sorted(M.FUORI),copertura2=T.get('copertura',{}).get('2',{}).get('90') if f==3 else None,correzione_rn=round(-leggi(D/'taratura.json',dict(rn=0))['rn'],1) if f==3 else None,nomi={c:nome(c) for c in sorted(ids)},scenari=nomi_scenari(),previsioni=s,ballottaggio=b,prova=comandi(oggi,IS,f) if f else None,andamento=an,ballottaggi=bl,test=dict(righe=righe),
+    return controlla(dict(data=str(oggi),copertura=leggi(D/'test.json',dict(copertura={'1':{'90':None}}))['copertura']['1']['90'],copertura_peggiore=min(([v['copertura'],a] for a,v in leggi(D/'test.json',{}).get('per_elezione',{}).items()),default=None),fase=f,giorni=(S.VOTO27-oggi).days,riferimento=fase['riferimento'],rn=M.CANDIDATO_RN,**attuale(oggi),calendario=S.CAL,medie=medie_oggi(oggi),sondaggi=sorted({r['sondage_id'] for r in csv.DictReader((D/'sondaggi.csv').open(encoding='utf-8')) if r['stato']=='verificato'}),fuori=sorted(M.FUORI),copertura2=T.get('copertura',{}).get('2',{}).get('90') if f==3 else None,correzione_rn=round(-leggi(D/'taratura.json',dict(rn=0))['rn'],1) if f==3 else None,nomi={c:nome(c) for c in sorted(ids)},scenari=nomi_scenari(),previsioni=s,eletto=IS.get('eletto',{}) if f in(1,2) else {},ballottaggio=b,prova=comandi(oggi,IS,f) if f else None,andamento=an,ballottaggi=bl,test=dict(righe=righe,**({x:T[x] for x in('ultimi','fasce') if x in T} if f==2 else dict(confronto=[T['punteggi']['cm'],T['ultimi']['coppia']]) if f==1 and 'ultimi' in T else {})),
         **({} if f in(0,3) else dict(istituti=istituti(an),**piu))))
 def attuale(oggi):
     """chi e' misurato davvero per il RN e quali scenari sono rimasti indietro"""
@@ -157,6 +161,8 @@ def main():
     bl=ballottaggi(oggi);av=[] if fase['fase']==3 else svolta.svolte(oggi,F1,evo,bl,rif,nome,it,giorno)
     om=None if fase['fase']==3 else ombra.calcola(oggi,rif);x=ombra.avviso(om,nome,it)   # modello ombra: solo un avviso nel pannello
     if x:av.append(x)
+    ga=None if fase['fase']==3 else gara.calcola(oggi,evo,rif);x=gara.avviso(ga,nome,it)          # gara concentrata su due nomi o voto diviso: solo un indicatore
+    if x:av.append(x)
     print('modello ombra:','non calcolato' if not om else f"fattore {om['fattore']:g}, differenza massima {abs(om['scarto']):g} punti, avviso {'si' if om['avviso'] else 'no'}")
     ve=None if fase['fase']==3 else veloci.calcola(oggi,rif,t)                      # secondo modello ombra: resta nell'archivio, per confrontarlo con il voto
     if ve:
@@ -172,7 +178,7 @@ def main():
     print('modello ombra delle velocita\':','calcolato' if ve else 'non calcolato')
     pr=None if fase['fase']==3 or not test else svolta.prompt(oggi,(S.VOTO27-oggi).days,F1,F2,arch['evoluzione'],arch['verifica'],bl,av,cons,t,test,rif,nomi_scenari()[rif],nome,it,giorno,ultimi(oggi))
     ids={r[4] for r in F1}|{c for r in arch['verifica'] for c in r[4].split('/')}|{c for r in arch['coppie'] for c in r[3:5]}
-    RIS.parent.mkdir(exist_ok=True);scrivi(RIS,cifra(dict(data=str(oggi),ora=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),giorni=(S.VOTO27-oggi).days,fase=fase,azione=dict(repo=os.environ.get('GITHUB_REPOSITORY','angrisanidj/modello-francia'),token=os.environ.get('MODELLO_TOKEN','').strip()),nomi={c:nome(c) for c in ids},scenari=nomi_scenari(),senza=passa0,candidati=F1,coppie=F2,istogrammi={k:IS[k] for k in('margine','quota')},prova=comandi(oggi,IS,fase['fase'],True),svolte=av,ombra=om,veloci=ve,tendenza=te,modelli=gm,prompt=pr,consigli=cons,condizioni=pronti(arch['verifica'],cons,test,fase),
+    RIS.parent.mkdir(exist_ok=True);scrivi(RIS,cifra(dict(data=str(oggi),ora=dt.datetime.now(dt.timezone.utc).isoformat(timespec='minutes'),giorni=(S.VOTO27-oggi).days,fase=fase,azione=dict(repo=os.environ.get('GITHUB_REPOSITORY','angrisanidj/modello-francia'),token=os.environ.get('MODELLO_TOKEN','').strip()),nomi={c:nome(c) for c in ids},scenari=nomi_scenari(),senza=passa0,candidati=F1,coppie=F2,istogrammi={k:IS[k] for k in('margine','quota')},prova=comandi(oggi,IS,fase['fase'],True),svolte=av,ombra=om,veloci=ve,tendenza=te,modelli=gm,gara=ga,prompt=pr,consigli=cons,condizioni=pronti(arch['verifica'],cons,test,fase),
         sintesi=[V.sintesi(arch['verifica'],1),V.sintesi(arch['verifica'],2)],test=test,risultato=S.risultato() if S.PRIMO.exists() else None,archivio=arch),parola));print(f"pannello riservato: {len(av)} avvisi, {len(cons)} consigli, {len(arch['verifica'])} valori verificati, {RIS.stat().st_size//1024} KB")
 def imposta(f):
     """cambia la fase pubblica: la usa il flusso quando si preme il pulsante del pannello"""

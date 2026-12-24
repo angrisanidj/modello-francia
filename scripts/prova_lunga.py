@@ -20,7 +20,7 @@ def main():
                 if h>DAL.get(a,999):continue
                 v=[(c,float(m or 0),float(r)) for *_,c,m,r in S.errore((a,h))];g=[x for x in v if x[1]>=S.SOGLIA]
                 m=np.array([x[1] for x in g]+[max(.5,100-sum(x[1] for x in g))]);r=np.array([x[2] for x in g]);mc=S.correggi(m,[x[0] for x in g],h,sp)
-                X=S.simula(mc,h,(t['a'],t['b']))[:,:-1];vera=sorted(np.argsort(-r)[:2]);riga.append(float((S.primi_due(X)==vera).all(1).mean()))
+                X=S.simula(mc,h,(t['a'],t['b']))[:,:-1];vera=sorted(np.argsort(-r)[:2]);riga.append(float((S.passano(X)==vera).all(1).mean()))
                 lo,hi=np.percentile(X,[5,95],axis=0);dentro+=list((r>=lo)&(r<=hi));giusti+=sorted(np.argsort(-mc[:-1])[:2])==vera;err.append(np.mean((mc[:-1]-r)**2))
             tutte+=dentro
             print(f"  {a}: coppia vera {' '.join(f'{100*x:.0f}' for x in riga)} (a {S.GIORNI[0]}-{S.GIORNI[len(riga)-1]} giorni) | punteggio {np.mean([S.logp(x) for x in riga]):.2f} | primi due giusti {giusti} su {len(riga)} | errore {np.mean(err)**.5:.1f} | forchette al 90%: {100*np.mean(dentro):.0f}%")

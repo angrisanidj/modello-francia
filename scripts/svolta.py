@@ -70,7 +70,7 @@ Scenario di riferimento: «{scenario}», con {nome(M.CANDIDATO_RN)} per il Rasse
 - Simulazione del voto con errori grandi quanto quelli dei sondaggi alla stessa distanza dal voto nelle presidenziali 2002-2022.
 - Correzioni GIÀ comprese nella previsione, da non applicare due volte: al primo turno una spinta a Mélenchon e un freno a Glucksmann, che svaniscono vicino al voto; al ballottaggio {it(-tar['rn'])} punti in meno al candidato RN.
 - Errore tipico al primo turno nelle elezioni passate: {it(test['errore'][1],2)} punti. Le forchette al 90% hanno contenuto il risultato {test['copertura']['1']['90']} volte su cento.
-- Già provate e scartate, perché peggiorano o non migliorano le elezioni escluse dal calcolo: prolungare la tendenza recente, ritorno verso la media, correzione dell'estrema destra al primo turno. Una media più reattiva aiuta pochissimo.
+- Già provate e scartate, perché peggiorano o non migliorano le elezioni escluse dal calcolo: prolungare la tendenza recente, ritorno verso la media, correzione dell'estrema destra al primo turno, media delle due versioni con e senza la spinta a Mélenchon, errore più ampio tra l'8 e il 20%, popolarità dei candidati (cote d'avenir Sofres). Una media più reattiva aiuta pochissimo.
 
 # Previsione di oggi (primo turno, %)
 {tab(['Candidato','Media sondaggi','Previsione','Forchetta 50%','Forchetta 90%','Passa il turno','Vince'],[[nome(r[4]),r[5],r[8],f'{r[7]}-{r[9]}',f'{r[6]}-{r[10]}',f'{float(r[11]):.0f}%',f'{float(r[13]):.0f}%'] for r in qui])}
