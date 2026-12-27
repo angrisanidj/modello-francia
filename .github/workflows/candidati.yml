@@ -13,11 +13,32 @@ concurrency:
   group: ${{ github.event_name == 'issue_comment' && (github.event.comment.user.login != github.repository_owner || !contains(github.event.issue.labels.*.name, 'candidati')) && github.run_id || 'candidati' }}
   queue: max
 jobs:
+  # le attivita' a orario finiscono con il ballottaggio ('secondo' in dati/calendario.json; scelta di Daniele, 27 dicembre 2026).
+  # I giri lanciati a mano e le risposte agli avvisi funzionano sempre. Se il calendario non si legge si va avanti
+  voto:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: read}
+    outputs:
+      finito: ${{ steps.c.outputs.finito }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          s=$(gh api "repos/$REPO/contents/dati/calendario.json?ref=main" -H 'Accept: application/vnd.github.raw' --jq .secondo)
+          oggi=$(TZ=Europe/Paris date +%F)
+          if [[ -n "$s" && "$oggi" > "$s" ]]; then echo "Il ballottaggio c'e' gia' stato ($s): questo giro non serve piu'."; echo finito=si >> "$GITHUB_OUTPUT"
+          else echo "Si va avanti fino al $s."; echo finito=no >> "$GITHUB_OUTPUT"; fi
   aggiorna:
+    needs: voto
     if: >-
-      github.event_name != 'issue_comment' ||
-      (github.event.comment.user.login == github.repository_owner &&
-       contains(github.event.issue.labels.*.name, 'candidati'))
+      !cancelled() && needs.voto.outputs.finito != 'si' &&
+      (github.event_name != 'issue_comment' ||
+       (github.event.comment.user.login == github.repository_owner &&
+        contains(github.event.issue.labels.*.name, 'candidati')))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     defaults:

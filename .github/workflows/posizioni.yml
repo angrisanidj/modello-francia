@@ -1,9 +1,10 @@
 name: Nuove posizioni dei candidati
-# una volta alla settimana Claude cerca nuove dichiarazioni dei candidati sulle domande di «Chi propone cosa» e le propone in un avviso;
+# una volta alla settimana, due da marzo, Claude cerca nuove dichiarazioni dei candidati sulle domande di «Chi propone cosa» e le propone in un avviso;
 # dati/posizioni.json cambia solo quando Daniele risponde nell'avviso (scripts/posizioni.py)
 on:
   schedule:
-    - cron: '23 5 * * 1'   # lunedi' mattina
+    - cron: '23 5 * * 1'       # lunedi' mattina
+    - cron: '23 5 * 3,4 4'     # da marzo anche il giovedi' (scelta di Daniele, 27 dicembre 2026)
   workflow_dispatch:
   issue_comment:
     types: [created]
@@ -14,8 +15,28 @@ concurrency:
   group: ${{ github.event_name == 'issue_comment' && (github.event.comment.user.login != github.repository_owner || !contains(github.event.issue.labels.*.name, 'posizioni')) && github.run_id || 'posizioni' }}
   queue: max
 jobs:
+  # le attivita' a orario finiscono con il ballottaggio ('secondo' in dati/calendario.json; scelta di Daniele, 27 dicembre 2026).
+  # I giri lanciati a mano e le risposte agli avvisi funzionano sempre. Se il calendario non si legge si va avanti
+  voto:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: {contents: read}
+    outputs:
+      finito: ${{ steps.c.outputs.finito }}
+    steps:
+      - id: c
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          s=$(gh api "repos/$REPO/contents/dati/calendario.json?ref=main" -H 'Accept: application/vnd.github.raw' --jq .secondo)
+          oggi=$(TZ=Europe/Paris date +%F)
+          if [[ -n "$s" && "$oggi" > "$s" ]]; then echo "Il ballottaggio c'e' gia' stato ($s): questo giro non serve piu'."; echo finito=si >> "$GITHUB_OUTPUT"
+          else echo "Si va avanti fino al $s."; echo finito=no >> "$GITHUB_OUTPUT"; fi
   cerca:
-    if: github.event_name != 'issue_comment'
+    needs: voto
+    if: "!cancelled() && github.event_name != 'issue_comment' && needs.voto.outputs.finito != 'si'"
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions:
@@ -33,7 +54,7 @@ jobs:
         env:
           HA_ACCESSO: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN != '' }}
         run: |
-          if [ "$HA_ACCESSO" != true ]; then echo "::warning::Manca il segreto CLAUDE_CODE_OAUTH_TOKEN: nessuna ricerca questa settimana."; exit 0; fi
+          if [ "$HA_ACCESSO" != true ]; then echo "::warning::Manca il segreto CLAUDE_CODE_OAUTH_TOKEN: nessuna ricerca in questo giro."; exit 0; fi
           python3 scripts/posizioni.py prepara /tmp/posizioni && echo "pronta=1" >> "$GITHUB_OUTPUT"
       # Claude puo' solo cercare e leggere pagine web: niente file, niente comandi. La sua risposta e' solo una proposta
       - name: Claude cerca le dichiarazioni
@@ -43,8 +64,8 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
-          npm install -g --silent @anthropic-ai/claude-code@2.1.345
-          claude -p --restricted --permission-mode dontAsk --strict-mcp-config --no-session-persistence --model opus \
+          npm install -g --silent @anthropic-ai/claude-code@2.1.358
+          claude -p --restricted --permission-mode dontAsk --strict-mcp-config --no-session-persistence --model claude-sonnet-5-6 \
             --tools WebSearch,WebFetch --allowedTools WebSearch WebFetch \
             --json-schema "$(python3 "$GITHUB_WORKSPACE/scripts/posizioni.py" schema)" --output-format json \
             < richiesta.md > risposta.json \
