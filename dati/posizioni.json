@@ -1,5 +1,5 @@
 {
- "aggiornato": "2026-12-20",
+ "aggiornato": "2026-12-28",
  "dal": "2026-01-01",
  "temi": [
   {
@@ -306,6 +306,14 @@
     "url": "https://la1ere.franceinfo.fr/reunion/marine-le-pen-a-la-reunion-la-candidate-du-rassemblement-national-est-l-invitee-du-jt-de-reunion-la-1ere-1767677.html",
     "data": "2026-12-15",
     "nota": "Intervista al telegiornale di Réunion La 1ère. Al posto dell'aumento propone che le imprese possano alzare volontariamente i salari del 10%, con esenzione dai contributi per cinque anni."
+   },
+   "F5": {
+    "r": "si",
+    "cit": "L’ensemble de ces politiques de rationalisation aura pour conséquence une diminution du nombre d’agents publics nécessaires",
+    "it": "L'insieme di queste politiche di razionalizzazione avrà come conseguenza una diminuzione del numero di dipendenti pubblici necessari",
+    "url": "https://acteurspublics.fr/articles/la-reforme-de-letat-et-des-collectivites-au-coeur-des-economies-programmees-par-le-rn/",
+    "data": "2026-10-06",
+    "nota": "Dichiarazione alla presentazione del contro-bilancio del RN; l'articolo riporta che una parte degli agenti non sarebbe sostituita al momento del pensionamento. La fonte è Acteurs Publics, testata specializzata non compresa tra gli esempi dell'elenco."
    }
   },
   "melenchon": {
@@ -1281,6 +1289,14 @@
     "url": "https://www.sudradio.fr/linvite-politique/eric-zemmour-ce-nest-plus-du-maintien-de-lordre-cest-du-maintien-de-la-horde",
     "data": "2026-06-01",
     "nota": "Intervista a Sud Radio dopo le violenze seguite alla vittoria del PSG: chiede di estendere la revoca a reati come il traffico di droga o lo stupro, e poi di espellere chi ha la doppia cittadinanza."
+   },
+   "I5": {
+    "r": "si",
+    "cit": "Réserver les aides sociales non-contributives, les allocations familiales et le logement social aux Français.",
+    "it": "Riservare ai francesi gli aiuti sociali non contributivi, gli assegni familiari e l'edilizia sociale.",
+    "url": "https://www.ericzemmour.fr/priorites",
+    "data": "2026-12-28",
+    "nota": "Pagina delle priorità del sito ufficiale, senza data di pubblicazione: la data indicata è quella di consultazione."
    }
   },
   "roussel": {
