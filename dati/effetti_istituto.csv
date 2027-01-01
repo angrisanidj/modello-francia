@@ -39,9 +39,9 @@ ampia,Harris,attal,8,0.41,0.29
 ampia,Harris,villepin,5,-0.27,0.23
 ampia,Harris,riner,3,-0.01,0.15
 ampia,Ifop,le-pen,10,0.63,0.50
-ampia,Ifop,melenchon,10,0.10,0.41
+ampia,Ifop,melenchon,10,0.10,0.42
 ampia,Ifop,glucksmann,10,-0.58,0.43
-ampia,Ifop,zemmour,10,-0.14,0.20
+ampia,Ifop,zemmour,10,-0.13,0.20
 ampia,Ifop,roussel,10,0.14,0.18
 ampia,Ifop,dupont-aignan,10,-0.30,0.21
 ampia,Ifop,arthaud,10,-0.27,0.13
@@ -49,7 +49,7 @@ ampia,Ifop,lisnard,8,0.19,0.32
 ampia,Ifop,philippe,10,0.34,0.37
 ampia,Ifop,retailleau,10,-0.40,0.26
 ampia,Ifop,attal,10,0.09,0.27
-ampia,Ifop,villepin,7,-0.09,0.22
+ampia,Ifop,villepin,7,-0.08,0.22
 ampia,Ifop,riner,4,0.03,0.14
 ampia,Ipsos,le-pen,5,-0.83,0.50
 ampia,Ipsos,melenchon,5,0.00,0.42
@@ -143,7 +143,7 @@ lisnard-philippe,Ifop,glucksmann,11,-0.34,0.45
 lisnard-philippe,Ifop,zemmour,11,-0.32,0.26
 lisnard-philippe,Ifop,roussel,11,0.08,0.17
 lisnard-philippe,Ifop,dupont-aignan,11,-0.44,0.27
-lisnard-philippe,Ifop,arthaud,11,-0.23,0.15
+lisnard-philippe,Ifop,arthaud,11,-0.22,0.15
 lisnard-philippe,Ifop,lisnard,8,-0.15,0.45
 lisnard-philippe,Ifop,philippe,11,0.53,0.42
 lisnard-philippe,Ifop,villepin,7,-0.08,0.27
@@ -213,7 +213,7 @@ solo-lisnard,Harris,lisnard,5,0.04,0.40
 solo-lisnard,Ifop,le-pen,7,0.34,0.56
 solo-lisnard,Ifop,melenchon,7,-0.11,0.60
 solo-lisnard,Ifop,glucksmann,7,-0.36,0.58
-solo-lisnard,Ifop,zemmour,7,-0.10,0.23
+solo-lisnard,Ifop,zemmour,7,-0.09,0.23
 solo-lisnard,Ifop,roussel,7,0.43,0.26
 solo-lisnard,Ifop,dupont-aignan,7,-0.10,0.30
 solo-lisnard,Ifop,arthaud,7,-0.14,0.13
